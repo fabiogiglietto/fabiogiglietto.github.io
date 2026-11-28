@@ -450,9 +450,15 @@ async function collect() {
   } catch (error) {
     console.error('Error collecting ORA UNIURB data:', error.message);
 
-    // Return empty result structure on error
-    results.error = error.message;
-    return results;
+    // Return null, never a zero-publication result. collect-all.js writes any
+    // truthy value, so publishing the empty `results` here overwrites
+    // public/data/ora.json with 0 records on a transient upstream error — a
+    // Cloudflare 522 did exactly that on 2026-11-28 and destroyed 109 records.
+    // The empty file then becomes the next run's incremental baseline, which
+    // harvests only the last 7 days, finds nothing and republishes 0, so the
+    // collector never recovers on its own. Returning null keeps the last good
+    // file, as scripts/collectors/README.md requires.
+    return null;
   }
 }
 
