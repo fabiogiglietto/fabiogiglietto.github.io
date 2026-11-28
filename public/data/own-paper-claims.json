@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T15:03:08.035Z",
+  "lastUpdated": "2026-11-28T15:54:56.217Z",
   "source": "https://raw.githubusercontent.com/fabiogiglietto/fg-zettelkasten/main/data/state.json",
   "papers": [
     {
@@ -54,23 +54,23 @@
       "title": "From the Wild West to the Walled Garden",
       "year": 2026,
       "doi": "10.5204/mcj.3257",
-      "Summary": "Giglietto and Puschmann trace two decades of academic data access to Twitter/X, arguing that the platform's trajectory — from an open API \"Wild West\" (2006–2020), through the brief \"Golden Age\" of the Academic API (2020–2023), to the current commercial paywall era — exemplifies a broader structural pattern across major social media platforms rather than an idiosyncratic Musk-era rupture. They contend that voluntary, platform-led access regimes are inherently fragile, and that the EU's Digital Services Act, particularly Article 40, represents a paradigm shift from discretionary \"data philanthropy\" to a regulatory right — though one hampered by uneven implementation, information asymmetries, and geographic limits. The core argument is that independent platform research must be treated as a public good sustained by institutional infrastructure, not corporate goodwill.",
+      "Summary": "This article offers a historical-analytical account of how academic access to Twitter/X data has evolved over roughly two decades, situating that trajectory within broader cross-platform trends. Giglietto and Puschmann periodize this history into three phases: an open \"Wild West\" API era (2006–2020), a brief \"Golden Age\" anchored by the Academic API (2020–2023), and the post-Musk commercial paywall era (2023–present). Against this backdrop, they examine how the EU's Digital Services Act—particularly Article 40—attempts to reframe data access as a regulatory right rather than discretionary platform philanthropy. Their central argument is that progress toward research transparency is non-linear and fragile, contingent on a contested negotiation between platforms, regulators, and researchers, and that independent platform research should be treated as a public good sustained by institutional infrastructure rather than corporate generosity.",
       "KeyContributions": [
-        "A synthesized three-phase periodization of Twitter/X data access spanning two decades.",
-        "Generalization of the Twitter case into a cross-platform structural pattern (Meta/CrowdTangle, Reddit, TikTok).",
-        "An early empirical assessment of DSA Article 40 implementation, drawing on EDMO reports and Commission enforcement actions.",
-        "Concrete forward-looking proposals: academic consortia for collective bargaining, public data intermediaries/trusts, multi-method resilience, and extension of DSA-like frameworks beyond the EU.",
-        "A normative reframing of platform research access as public infrastructure rather than platform philanthropy."
+        "A synthesized two-decade periodization of Twitter/X data access useful for platform governance and digital methods scholarship.",
+        "Generalization of the Twitter/X case into a structural cross-platform pattern (Meta's CrowdTangle closure, Reddit's API pricing, TikTok's restrictions).",
+        "An early empirical assessment of DSA Article 40 implementation challenges, drawing on EDMO findings and enforcement actions.",
+        "Concrete forward-looking proposals: academic consortia for collective bargaining, public investment in data intermediaries/trusts, multi-method resilience, and extension of DSA-like frameworks beyond the EU.",
+        "Reframing of platform research access as a public good requiring durable institutional support."
       ],
       "Findings": [
-        "Early \"data philanthropy\" (Facebook's 61-million-person experiment, Emotional Contagion, Twitter Data Grants, Yahoo Webscope) was opaque and relationship-based — \"independence by permission.\"",
-        "The 2014 Data Grants and 2020 Academic API briefly created sanctioned, merit-based access hailed as best-practice.",
-        "Musk's 2023 closure of the Academic API and disbanding of policy/trust teams returned access to a financially-determined regime.",
-        "DSA implementation is highly uneven: response times of 2 to 100+ days, boilerplate denials, conflation of access tracks, and offers of scraping whitelists instead of structured data.",
-        "The Commission has opened formal proceedings against X, TikTok, and Meta; 2025 preliminary findings held that TikTok and Meta breached Article 40.12.",
-        "The DSA's EU-only reach creates a two-tier global research system, disproportionately excluding Global South researchers, early-career scholars, and civil society, while data donations, browser-based collection, and scraping remain limited workarounds."
+        "Early \"data philanthropy\" (Facebook's emotional-contagion and 61-million-person experiments, Twitter Data Grants, Yahoo Webscope) was opaque and relationship-based, exemplifying \"independence by permission.\"",
+        "The 2014 Data Grants and 2020 Academic API briefly offered sanctioned, merit-based access hailed as best practice.",
+        "Musk's 2023 closure of the Academic API and disbanding of policy teams returned access to a financially determined regime.",
+        "DSA implementation is highly uneven: response times from 2 to 100+ days, boilerplate denials, conflation of access tracks, and whitelisting-for-scraping offered in lieu of structured data.",
+        "The European Commission has opened proceedings against X, TikTok, and Meta; preliminary 2025 findings found TikTok and Meta in breach of Article 40.12.",
+        "The DSA's EU-only reach creates a two-tier global research system, pushing researchers toward limited alternatives like data donation, browser-based collection, and scraping—deepening a \"data abyss\" for Global South and early-career scholars."
       ],
-      "contentHash": "946cdaf1a586f653b55b2920324849e62e5ea2fcf52dac5ee41fdeb430edc583"
+      "contentHash": "6366542548a6695d2e09b4bcf6f7ede62ba864b13744ea7da61dc4f0664d789d"
     },
     {
       "bibtexKey": "Giglietto2025-1765bb4f",
@@ -165,23 +165,21 @@
       "title": "Integrating Large Language Models in Political Discourse Studies on Social Media: Challenges of Validating an LLMs-in-the-loop Pipeline",
       "year": 2024,
       "doi": "10.6092/issn.1971-8853/19524",
-      "Summary": "This methodological essay documents the design and validation of an \"LLMs-in-the-loop\" pipeline for studying political discourse on Italian Facebook during the 2018 and 2022 general elections. The authors integrate OpenAI models at three distinct pipeline stages — a fine-tuned GPT-3 Curie binary political classifier, `text-embedding-3-large` embeddings feeding k-means clustering, and GPT-4-turbo cluster labeling — and propose a three-phase, task-specific human validation protocol. Their central argument is that fully LLM-integrated pipelines demand novel validation strategies distinct from those developed for fine-tuned transformer models, because LLMs are general-purpose, produce narratives at variable granularity, and often surpass low-skilled crowd workers, forcing reliance on expert annotators.",
+      "Summary": "This methodological essay documents the design and validation of a fully LLM-integrated (\"LLMs-in-the-loop\") research pipeline for analyzing political content shared on Facebook during the 2018 and 2022 Italian general elections. Marino and Giglietto embed OpenAI models at three distinct pipeline stages — fine-tuning a binary political classifier, generating embeddings for link clustering, and producing descriptive cluster labels — and argue that such workflows demand novel, task-specific validation protocols rather than the single evaluation step used for conventional fine-tuned transformers. The paper is less about substantive findings than about the methodological reckoning that comes with building research infrastructure atop general-purpose generative models, especially in a non-English context.",
       "KeyContributions": [
-        "An end-to-end, reproducible LLMs-in-the-loop pipeline applied to a non-English (Italian) political communication corpus of ~85k URLs.",
-        "A three-phase validation protocol matched to each LLM-integrated task (classification, clustering coherence, label accuracy), with publicly shared codebooks and rubrics.",
-        "Articulation of three generalizable validation challenges: LLM general-purposeness, variable narrative granularity, and the limits of crowdsourced human evaluation.",
-        "Reusable prompt templates and annotation guidelines for researchers adopting similar workflows.",
-        "A methodological argument for early, competent adoption of LLMs by political communication scholars as a counterweight to manipulative uses."
+        "Presents a concrete, end-to-end LLMs-in-the-loop pipeline for political discourse analysis on social media in a non-English (Italian) setting.",
+        "Proposes a three-phase, task-specific validation protocol with publicly shared codebooks for cluster coherence and label accuracy.",
+        "Articulates three core validation challenges — the general-purposeness of LLMs, the variable granularity of generated narratives, and the limits of human assessment — and offers practical responses to each.",
+        "Supplies reusable annotation guidelines and prompt templates for researchers adopting similar pipelines."
       ],
       "Findings": [
-        "Binary classifier reached F1 = 0.897 (precision 0.911, recall 0.883) on held-out data.",
-        "54% of 2018 posts and 53% of 2022 posts were classified as political.",
-        "`text-embedding-3-large` outperformed `text-embedding-ada-002` and `e5-mistral-7b-instruct` on internal metrics for Italian political news.",
-        "Resulting clusters spanned drastically different levels of granularity, from broad policy domains to individual news events, motivating a multi-level coherence rubric.",
-        "Fiverr/MTurk-style crowd annotators were deemed inadequate because LLM outputs already exceed their quality on nuanced political tasks; PhD-level expert coders were required.",
-        "Labeling all 397 clusters via the GPT-4-turbo API cost roughly $30."
+        "The fine-tuned classifier achieved F1 = 0.897 (precision 0.911, recall 0.883), identifying roughly 54% of 2018 and 53% of 2022 posts as political.",
+        "`text-embedding-3-large` outperformed alternatives on internal clustering metrics for Italian political news, yielding ~199 clusters per election.",
+        "Cluster granularity varied substantially — from broad policy areas to single journalistic stories — necessitating a multi-level coherence rubric and complicating the theoretical definition of \"narrative.\"",
+        "Crowdsourced annotators (initially considered via Fiverr) were deemed inadequate because LLMs surpass low-skilled workers on nuanced political-context tasks; PhD-level expert coders were used instead.",
+        "The full labeling task for 397 clusters cost approximately $30 in API fees."
       ],
-      "contentHash": "58c9266ae6ab0d3c874b86ecbf35f3e8f813d2d829f7797de3c65c71459b7973"
+      "contentHash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
     },
     {
       "bibtexKey": "Giglietto2023-fa71a001",
@@ -255,23 +253,23 @@
       "title": "The power of Alternative Influence Networks (AIN) for spreading Covid-19 problematic information on Facebook during a year of pandemic",
       "year": 2023,
       "doi": "10.1445/106772",
-      "Summary": "This paper maps how Alternative Influence Networks (AIN) circulated problematic Covid-19 information on Italian Facebook during the pandemic's first year (March 2020–March 2021). Working from a dataset of 175,228 posts by previously identified covid-skeptic accounts, the authors extract mentioned public figures, cluster them into five categories, and analyse engagement patterns and content. They argue that an \"Intellectual Dark Web\" (IDW) subset of influencers produces disproportionately shareable content, that legacy media outlets and journalists remain central conduits for these voices, and that *remediation* — the recycling of expert statements from TV and newspapers — is a key mechanism by which AIN actors amplify covid-skeptic narratives while evading fact-checking.",
+      "Summary": "This paper maps how Alternative Influence Networks (AIN) amplified problematic Covid-19 information on Italian Facebook during the first pandemic year (March 2020–March 2021). Working from a corpus of 175,228 posts drawn from previously identified covid-skeptic accounts, the authors extract and classify the public figures mentioned, cluster them, and analyze engagement patterns and content. They argue that a distinct \"Intellectual Dark Web\" (IDW) subset of influencers produces highly shareable content, that legacy media outlets and journalists remain central conduits for these voices, and that **remediation** — recycling expert statements originally aired on TV and in newspapers — is a key mechanism for laundering and amplifying covid-skeptic and conspiracy narratives while evading fact-checking.",
       "KeyContributions": [
-        "Empirical mapping of the Italian AIN during Covid-19, identifying an IDW subnetwork with a distinctive share-heavy engagement signature.",
-        "Analytical use of a comments/shares ratio metric to distinguish hyperpartisan amplification from contested debate.",
-        "Extension of remediation theory to alternative media, showing how AIN actors weaponise legacy-media-produced expert statements.",
-        "Contribution to inter-media agenda-setting research by documenting co-production of visibility across AIN, alternative outlets, and legacy media.",
-        "A replicable mixed-methods workflow combining coordinated-behaviour detection, named-entity extraction, clustering, engagement metrics, and stratified content analysis."
+        "Empirical mapping of the Italian AIN during Covid-19, identifying an IDW subnetwork with distinct engagement signatures.",
+        "Demonstrates the analytical value of a **comments/shares ratio** metric for distinguishing hyperpartisan amplification (share-heavy) from contested debate (comment-heavy).",
+        "Extends remediation theory to alternative media, showing how AIN actors leverage legacy-media-produced expert statements to amplify problematic information.",
+        "Contributes to inter-media agenda-setting literature by documenting how AIN, alternative outlets, and legacy media co-produce news visibility in a hybrid system.",
+        "Offers a replicable mixed-methods workflow: coordinated-behavior detection → named-entity extraction → clustering → engagement metrics → stratified content analysis."
       ],
       "Findings": [
         "Five clusters emerged: Politicians, Other Public Figures, Journalists, Doctors/Scientists/Experts, and IDW Influencers.",
-        "IDW Influencers had the lowest comments/shares ratio (−0.28), indicating pure amplification; Doctors/Scientists/Experts also skewed to shares (−0.21).",
-        "Journalist-related posts had the highest ratio (+0.16), indicating contested/commented framings; Politicians produced the most posts (9,879) with moderate engagement.",
-        "Despite low volume, IDW Influencers (1,649 posts) and Other Public Figures (1,958 posts) achieved the highest mean interactions (1,030 and 983).",
-        "Top amplifying pages were dominated by mainstream-affiliated journalists (Nicola Porro, Gianluigi Paragone) and right-wing newspapers (*La Verità*, *Libero*); covid-skeptic micro-celebrities (Montanari, Messora) appeared further down.",
-        "Recurring themes: immigration and anti-government framings among politicians; judicial scandals among Other Public Figures; covid-skepticism citing figures like Zangrillo or Tarro in the science cluster; and conspiracy narratives (microchips, global tyranny) in the IDW cluster, often sourced from TV talk-show clips."
+        "The IDW Influencer cluster had the lowest comments/shares ratio (−0.28), signaling share-driven amplification; Doctors/Scientists/Experts also skewed toward shares (−0.21).",
+        "Journalists' posts had the highest ratio (0.16), indicating contested/commented content; Politicians were the most prolific (9,879 posts) with moderate engagement.",
+        "Despite low post volume, IDW Influencers (1,649 posts) and Other Public Figures (1,958 posts) achieved high mean interactions (1,030 and 983 respectively).",
+        "Top amplifying pages were dominated by mainstream-affiliated journalists (Nicola Porro, Gianluigi Paragone) and right-wing newspapers (La Verità, Libero), with covid-skeptic micro-celebrities appearing further down.",
+        "Recurring content themes: immigration and anti-government framings (political clusters), judicial scandals (Other Public Figures), covid-skepticism quoting figures like Zangrillo or Tarro (science cluster), and conspiracy narratives (microchips, global tyranny) often sourced from TV talk show clips (IDW cluster)."
       ],
-      "contentHash": "7fe0a3fc99f8cebc6b18df207c4c78ab25786851770b644bfbd99e7546ab5fa9"
+      "contentHash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
     },
     {
       "bibtexKey": "Giglietto2022-b30e8b4e",
@@ -408,24 +406,24 @@
       "title": "Diverging patterns of interaction around news on social media: insularity and partisanship during the 2018 Italian election campaign",
       "year": 2019,
       "doi": "10.1080/1369118X.2019.1629692",
-      "Summary": "This paper investigates how partisan communities engaged with political news on social media during Italy's 2018 general election. Combining Twitter data to classify news sources by partisan attention and Facebook engagement metrics on 84,815 political news stories, the authors introduce an \"insularity\" measure and examine how it shapes patterns of sharing versus commenting. They find that sources favored by supporters of populist parties (Five Star Movement/M5S and the League) are more insular; insular sources are amplified through shares while cross-partisan sources become sites of comment-based contestation; and M5S uniquely benefits from a strategic pattern where positive stories are amplified and negative stories contested. The authors argue that populist success rests on both ideological affinity with fragmented hybrid media and long-term investment in digital infrastructure, exemplified by M5S as an \"anti-elitist cyber party.\"",
+      "Summary": "This paper investigates how partisan communities interact with political news on social media during the 2018 Italian general election campaign, offering a non-US, multiparty vantage point on debates over selective exposure and echo chambers. Combining Twitter data (to estimate the partisan attention and \"insularity\" of news sources) with Facebook engagement metrics (comments, shares, reactions) across 84,815 political news stories, the authors show that sources favored by supporters of populist parties—the Five Star Movement (M5S) and the League—are more insular, and that insularity shapes *how* audiences engage: insular sources are amplified via shares, while cross-partisan sources become arenas of comment-based contestation. M5S emerges as uniquely effective at strategically shaping the social media attention economy, a capacity the authors attribute to the fusion of populist ideology with long-term investment in digital infrastructure (the \"anti-elitist cyber party\").",
       "KeyContributions": [
-        "Extends Faris et al.'s Media Partisanship Attention Score (MPAS) into a Multi-Party MPAS (MP-MPAS) applicable to multiparty systems beyond the US two-party context.",
-        "Introduces a novel source-level \"insularity\" index combining maximum partisan attention with a Gini coefficient of partisan dispersion.",
-        "Triangulates Twitter (for partisan attention estimation) with Facebook (for engagement patterns), offering a methodological template that navigates platform data-access constraints.",
-        "Provides empirical evidence from a polarized-pluralist multiparty system, complementing the mostly US-based literature.",
-        "Nuances the echo-chamber thesis by showing cross-partisan sources are loci of contestation, not merely absent from partisan diets.",
-        "Advances a \"cyber party\" argument linking populism with strategic exploitation of social media attention economies."
+        "Extends the Media Partisanship Attention Score (MPAS) from a two-party (US) design into a Multi-Party MPAS (MP-MPAS) suited to multiparty systems.",
+        "Introduces a novel \"insularity\" index for news sources, combining maximum partisan attention with the Gini coefficient of a source's partisan-attention distribution.",
+        "Demonstrates a triangulation strategy using Twitter for partisan attention and Facebook for engagement, working within contemporary data-access constraints.",
+        "Provides empirical evidence from a polarized-pluralist multiparty context, addressing the US-centric bias of the echo-chamber literature.",
+        "Nuances the echo-chamber thesis: insular sources drive amplification while cross-partisan sources host contestation.",
+        "Identifies a distinctive \"cyber party\" effect for M5S linking populism to attention-economy tactics."
       ],
       "Findings": [
-        "Median insularity: M5S sources = 0.73, League = 0.67, LeU = 0.63, PD = 0.63 (system mean 0.65); M5S significantly higher than all others (p < .001).",
-        "Attribution of 634 sources: League 33.9%, M5S 27.9%, cross-partisan 19.1%, PD 9.5%, LeU 7.7%; Forza Italia and FdI attracted almost no adjudicated sources.",
-        "Insularity is negatively correlated with the comments/shares ratio (Spearman ρ = -.31, p < .001): insular sources are amplified via shares; cross-partisan sources attract commenting.",
-        "M5S: positive stories → more shares per comment; negative stories → more comments per share (p < .001).",
-        "PD, Forza Italia, League: the opposite pattern — negative stories were amplified, positive stories contested.",
-        "Cross-partisan, low-insularity sources functioned as arenas of contestation rather than echo-chamber amplification."
+        "Median insularity: M5S = 0.73, League = 0.67, LeU = 0.63, PD = 0.63 (system mean 0.65); M5S significantly higher than all others (p < .001).",
+        "Of 634 adjudicated sources, 33.9% attributed to the League, 27.9% to M5S, 19.1% cross-partisan, 9.5% to PD, 7.7% to LeU; Forza Italia and FdI received almost none.",
+        "Insularity correlates negatively with the comments/shares ratio (Spearman rho = −.31, p < .001): more insular → more shares per comment; less insular → more comments per share.",
+        "For M5S, positive stories received more shares per comment and negative stories more comments per share (p < .001).",
+        "For PD, Forza Italia, and the League, the opposite pattern held.",
+        "Cross-partisan, low-insularity sources functioned as arenas for comment-based contestation rather than amplification."
       ],
-      "contentHash": "050e8a793fb5b64f8c03fe3c4c01cd58c552ef47579ad40298f49d961734be80"
+      "contentHash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
     },
     {
       "bibtexKey": "Giglietto2019-e9be81c1",
