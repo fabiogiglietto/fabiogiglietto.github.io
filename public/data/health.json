@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28T13:02:56.232Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/46145662587",
+  "updatedAt": "2026-11-28T15:06:29.688Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/46157773309",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,18 +9,18 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
     "scholar": {
       "kind": "source",
       "label": "Google Scholar",
-      "status": "ok",
-      "count": 164,
+      "status": "failed",
+      "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 0,
-      "consecutiveOk": 3,
+      "consecutiveBad": 1,
+      "consecutiveOk": 0,
       "degraded": false,
       "since": null
     },
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 12,
+      "consecutiveOk": 13,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 31,
+      "consecutiveOk": 32,
       "degraded": false,
       "since": null
     },
@@ -61,10 +61,10 @@
       "kind": "source",
       "label": "Web mentions",
       "status": "ok",
-      "count": 6,
-      "lastOkCount": 6,
+      "count": 5,
+      "lastOkCount": 5,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -97,7 +97,7 @@
       "count": 102,
       "lastOkCount": 102,
       "consecutiveBad": 0,
-      "consecutiveOk": 6,
+      "consecutiveOk": 7,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 331,
       "lastOkCount": 331,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "empty",
       "count": 0,
       "lastOkCount": 109,
-      "consecutiveBad": 1,
+      "consecutiveBad": 2,
       "consecutiveOk": 0,
       "degraded": false,
       "since": null
@@ -127,10 +127,10 @@
       "kind": "source",
       "label": "Research Radio",
       "status": "ok",
-      "count": 193,
-      "lastOkCount": 193,
+      "count": 194,
+      "lastOkCount": 194,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -138,10 +138,10 @@
       "kind": "source",
       "label": "fg-zettelkasten",
       "status": "ok",
-      "count": 374,
-      "lastOkCount": 374,
+      "count": 375,
+      "lastOkCount": 375,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -149,10 +149,10 @@
       "kind": "source",
       "label": "Own paper claims",
       "status": "ok",
-      "count": 29,
-      "lastOkCount": 29,
+      "count": 28,
+      "lastOkCount": 28,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 51,
+      "consecutiveOk": 52,
       "degraded": false,
       "since": null
     }

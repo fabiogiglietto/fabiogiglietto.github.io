@@ -241,7 +241,7 @@
         "scholar": 0,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 119
+        "semanticScholar": 120
       },
       "source_urls": {
         "orcid": null,
@@ -260,7 +260,7 @@
         "ora": null
       },
       "metrics": {
-        "total_citations": 119,
+        "total_citations": 120,
         "citation_sources": 2
       },
       "influentialCitations": 5,
@@ -324,7 +324,7 @@
         "scholar": 71,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 35
+        "semanticScholar": 36
       },
       "source_urls": {
         "orcid": null,
@@ -1160,7 +1160,7 @@
         "scholar": 17,
         "wos": null,
         "scopus": 5,
-        "semanticScholar": 5
+        "semanticScholar": 6
       },
       "source_urls": {
         "orcid": "https://doi.org/10.1177/0011392119837573",
@@ -3336,8 +3336,8 @@
     {
       "title": "An Italian Network of Memes, News, Spam Pages, and Dietary Supplements",
       "type": "other",
-      "venue": null,
-      "authors": "F Giglietto, M Terenzi, G Marino, N Righetti, L Rossi",
+      "venue": "SSRN Electronic Journal",
+      "authors": "Giglietto, Fabio; Terenzi, Massimo; Marino, Giada; Righetti, Nicola; Rossi, Luca",
       "year": 2020,
       "month": 1,
       "day": 1,
@@ -3355,7 +3355,8 @@
         "wos": null,
         "scopus": null,
         "semanticScholar": "https://www.semanticscholar.org/paper/6f0fa3a797172bd417fd2e48fcad6137a3304ae4",
-        "ora": null
+        "ora": null,
+        "crossref": "https://doi.org/10.2139/ssrn.3743531"
       },
       "source_ids": {
         "orcid": 133838359,
@@ -3369,6 +3370,8 @@
         "total_citations": 2,
         "citation_sources": 2
       },
+      "crossref_type": "journal-article",
+      "publisher": "Elsevier BV",
       "influentialCitations": 0,
       "isOpenAccess": false,
       "openAccessPdf": null,
@@ -6748,7 +6751,7 @@
   ],
   "metrics": {
     "total_publications": 169,
-    "total_citations": 2605,
+    "total_citations": 2606,
     "h_index": 23,
     "i10_index": 38,
     "citation_sources": {
@@ -6756,9 +6759,9 @@
       "with_wos": 0,
       "with_scopus": 25,
       "with_semanticScholar": 94,
-      "with_crossref": 71,
+      "with_crossref": 72,
       "with_ora": 11
     }
   },
-  "lastUpdated": "2026-11-28T12:39:18.757Z"
+  "lastUpdated": "2026-11-28T15:03:36.257Z"
 }
