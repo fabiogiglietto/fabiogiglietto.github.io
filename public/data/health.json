@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28T15:56:50.959Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/46162329947",
+  "updatedAt": "2026-11-29T15:06:35.860Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/46276301166",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -19,10 +19,10 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 2,
+      "consecutiveBad": 3,
       "consecutiveOk": 0,
-      "degraded": false,
-      "since": null
+      "degraded": true,
+      "since": "2026-11-29T15:06:35.860Z"
     },
     "university": {
       "kind": "source",
@@ -31,18 +31,18 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
     "github": {
       "kind": "source",
       "label": "GitHub",
-      "status": "ok",
-      "count": 25,
+      "status": "failed",
+      "count": null,
       "lastOkCount": 25,
-      "consecutiveBad": 0,
-      "consecutiveOk": 14,
+      "consecutiveBad": 1,
+      "consecutiveOk": 0,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 33,
+      "consecutiveOk": 34,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 6,
       "lastOkCount": 6,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -86,18 +86,18 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
     "semanticScholar": {
       "kind": "source",
       "label": "Semantic Scholar",
-      "status": "failed",
-      "count": null,
+      "status": "ok",
+      "count": 102,
       "lastOkCount": 102,
-      "consecutiveBad": 1,
-      "consecutiveOk": 0,
+      "consecutiveBad": 0,
+      "consecutiveOk": 1,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 331,
       "lastOkCount": 331,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "empty",
       "count": 0,
       "lastOkCount": 109,
-      "consecutiveBad": 3,
+      "consecutiveBad": 4,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 194,
       "lastOkCount": 194,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 375,
       "lastOkCount": 375,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 28,
       "lastOkCount": 28,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 53,
+      "consecutiveOk": 54,
       "degraded": false,
       "since": null
     }
