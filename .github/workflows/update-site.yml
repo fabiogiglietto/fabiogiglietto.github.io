@@ -57,6 +57,11 @@ jobs:
           LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
           LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          # Authenticates scripts/collectors/github.js. Without it Octokit runs
+          # unauthenticated and shares the runner IP's 60 req/hour limit, which
+          # 403s. The job token only reads public profile/repo data here, so
+          # the permissions block above needs no extra scope for it.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SKIP_ABOUT_GENERATION: 'true'
           SKIP_TEACHING_GENERATION: 'true'
         run: |
