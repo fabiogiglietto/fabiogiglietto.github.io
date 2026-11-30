@@ -1,22 +1,35 @@
-- date: '2026-11-18'
+- date: '2026-11-28'
   content: >-
-    A landmark study examining over 180 million Facebook users in The Journal of
-    Politics highlights patterns of cross-cutting political unfriending,
-    revealing that highly engaged partisans disproportionately sever connections
-    with opponents during major political events.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7528864622095835136
+    Recent research in the Journal of Information Technology & Politics examines
+    political campaign engagement across major social platforms, revealing
+    distinct platform dynamics where negative out-group messaging boosted
+    Facebook engagement while informative content decreased it during election
+    cycles.
+  url: https://doi.org/10.1080/19331681.2026.2767282
   platforms:
     - BlueSky
     - LinkedIn
     - Mastodon
   toread: true
-- date: '2026-11-24'
+- date: '2026-11-18'
   content: >-
-    Insights from the Generative AI and News Report 2026 indicate that weekly AI
-    usage in high-income democracies has reached 51%, with most encounters
-    occurring incidentally through existing information infrastructures rather
-    than dedicated apps.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7530787666402009089
+    A landmark study published in The Journal of Politics analyzing data from
+    over 180 million Facebook users demonstrates that while general unfriending
+    remains rare, users disproportionately sever cross-ideological connections
+    during high-profile political events.
+  url: https://doi.org/10.1086/744929
+  platforms:
+    - BlueSky
+    - LinkedIn
+    - Mastodon
+  toread: true
+- date: '2026-11-08'
+  content: >-
+    Emerging computational methods present a novel framework for pre-peak
+    misinformation triage, offering streaming pipelines capable of predicting
+    the virality of false narratives up to 23 hours before maximum spread
+    occurs.
+  url: https://doi.org/10.1145/3799682.3840688
   platforms:
     - BlueSky
     - LinkedIn
@@ -24,23 +37,11 @@
   toread: true
 - date: '2026-11-02'
   content: >-
-    New research published in Social Science Computer Review introduces a
-    practical workflow for instructing open-weight large language models to
-    automate content analysis, using a 'Judge agent' to achieve inter-coder
-    reliability scores comparable to human experts.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522813418509340672
-  platforms:
-    - BlueSky
-    - LinkedIn
-    - Mastodon
-  toread: true
-- date: '2026-11-03'
-  content: >-
-    A computational study reframes social media coordination detection around
-    statistical detectability, offering a critique of standard
-    similarity-network clustering methods that frequently surface false
-    positives in co-activity patterns.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7523455632449155072
+    A practical methodology introduced in Social Science Computer Review
+    demonstrates how researchers can instruct open-weight large language models
+    for automated content analysis, achieving reliability scores comparable to
+    expert human coders.
+  url: https://doi.org/10.1177/08944393251349541
   platforms:
     - BlueSky
     - LinkedIn
