@@ -12,6 +12,16 @@
   },
   "repositories": [
     {
+      "name": "research-radio",
+      "description": "Convert academic papers into AI podcast episodes with Anthropic Claude and Google Gemini. Powers FG's Research Radio.",
+      "url": "https://github.com/fabiogiglietto/research-radio",
+      "language": "Python",
+      "stars": 5,
+      "forks": 1,
+      "created_at": "2025-12-29T17:46:10Z",
+      "updated_at": "2026-11-30T16:31:58Z"
+    },
+    {
       "name": "CooRnet",
       "description": "Given a set of URLs, this packages detects coordinated link sharing behavior on social media and outputs the network of entities that performed such behaviour.",
       "url": "https://github.com/fabiogiglietto/CooRnet",
@@ -60,16 +70,6 @@
       "forks": 1,
       "created_at": "2025-04-21T09:41:33Z",
       "updated_at": "2026-11-12T16:45:16Z"
-    },
-    {
-      "name": "research-radio",
-      "description": "Convert academic papers into AI podcast episodes with Anthropic Claude and Google Gemini. Powers FG's Research Radio.",
-      "url": "https://github.com/fabiogiglietto/research-radio",
-      "language": "Python",
-      "stars": 4,
-      "forks": 1,
-      "created_at": "2025-12-29T17:46:10Z",
-      "updated_at": "2026-11-12T16:42:15Z"
     },
     {
       "name": "mcl-political-reach-study",
@@ -288,21 +288,21 @@
       "activity": {}
     },
     {
+      "name": "research-radio",
+      "description": "Convert academic papers into AI podcast episodes with Anthropic Claude and Google Gemini. Powers FG's Research Radio.",
+      "url": "https://github.com/fabiogiglietto/research-radio",
+      "stars": 5,
+      "forks": 1,
+      "activity": {}
+    },
+    {
       "name": "tiktok_csbn",
       "description": "TikTok coordinated account live map",
       "url": "https://github.com/fabiogiglietto/tiktok_csbn",
       "stars": 5,
       "forks": 2,
       "activity": {}
-    },
-    {
-      "name": "research-radio",
-      "description": "Convert academic papers into AI podcast episodes with Anthropic Claude and Google Gemini. Powers FG's Research Radio.",
-      "url": "https://github.com/fabiogiglietto/research-radio",
-      "stars": 4,
-      "forks": 1,
-      "activity": {}
     }
   ],
-  "lastUpdated": "2026-11-29T15:57:31.734Z"
+  "lastUpdated": "2026-11-30T18:24:13.221Z"
 }

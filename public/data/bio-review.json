@@ -1,38 +1,38 @@
 {
-  "reviewedAt": "2026-11-23T17:29:48.694Z",
+  "reviewedAt": "2026-11-30T18:27:01.415Z",
   "model": "claude-fable-5",
   "effort": "medium",
-  "summary": "Tightened the prose, corrected present-tense framing of concluded teaching, project and expert roles, removed an invented pedagogical claim, and added the omitted impact of the 2025 Meta working paper (European Parliament written question and Italian media coverage).",
+  "summary": "Tightened the prose, corrected the misdirected written-question claim (to the European Commission, not the Parliament), stated the concluded EACEA, vera.ai and PROMPT roles in the past tense with dates, replaced vague descriptions of the Meta study with the paper's own quantified findings, toned down 'widespread' coverage, and restored the omitted doctorate.",
   "flags": [
     {
-      "claim": "In his teaching, he offers courses on Generative AI and Media alongside Digital Social Network Analysis",
-      "issue": "The authoritative biography says his teaching 'has included' these courses; stating he currently offers them asserts a currency the source does not. Revised to 'has included'.",
+      "claim": "acting as an evaluator for the European Education and Culture Executive Agency",
+      "issue": "The authoritative biography stamps this appointment as running to September 2026, a date that has passed given the most recent source activity (November 2026); the role is therefore concluded and must be stated in the past tense, not as an ongoing activity. It also omits that he was appointed rapporteur as well as evaluator. Fixed in the revision.",
       "severity": "overstated"
     },
     {
-      "claim": "guiding students to critically examine how emerging media technologies and platform mechanics reconfigure modern public discourse",
-      "issue": "No source describes his pedagogical approach; this is invented embellishment. Removed.",
-      "severity": "unsupported"
-    },
-    {
-      "claim": "Giglietto's international collaborative research includes recent roles leading Work Package 4 on the Horizon Europe vera.ai project and serving as a partner on PROMPT",
-      "issue": "Both projects concluded (vera.ai in October 2025, PROMPT in February 2026) per the authoritative biography; the present-tense 'includes' framing blurs that. Revised to past tense with a note that both have concluded.",
+      "claim": "cited in a written question submitted to the European Parliament",
+      "issue": "The authoritative biography states the paper was cited in a written question to the European Commission (European Parliament document E-10-2026-000086). The question was addressed to the Commission, not to the Parliament. Corrected in the revision.",
       "severity": "overstated"
     },
     {
-      "claim": "Beyond academic research, Giglietto contributes to regulatory oversight and enterprise initiatives",
-      "issue": "The JRC expert-group role is a completed engagement (summary reports delivered in 2026) and the present-tense 'contributes' overstates its currency. Revised to past tense.",
+      "claim": "This study attracted widespread national news coverage",
+      "issue": "The authoritative biography asserts national media coverage in four named Italian outlets between January and April 2026; 'widespread' is an intensifier no source supports. Changed to 'national media coverage'.",
       "severity": "overstated"
     },
     {
-      "claim": "(entire biography)",
-      "issue": "The biography omitted the impact of his 2025 Meta working paper, which the authoritative biography states was cited in a written question to the European Commission and received national Italian media coverage. Added a paragraph covering this.",
-      "severity": "omission"
-    },
-    {
-      "claim": "an institutional umbrella framing his ongoing empirical inquiries into platform dynamics, health communication, and election integrity",
-      "issue": "Vague abstraction ('framing his ongoing empirical inquiries') replaced with the authoritative description of MINE's focus on Italian media coverage and social media's impact on elections, public opinion and health information.",
+      "claim": "revealed significant reach penalties for elected officials on Facebook",
+      "issue": "Vague where his own paper is precise: OWN RESEARCH FINDINGS quantifies a 72% peak-to-trough decline for re-elected MPs and documents that extremists offset a smaller per-post decline by posting more often. Replaced the vague phrasing with the paper's own quantification.",
       "severity": "style"
+    },
+    {
+      "claim": "His recent European research roles include serving as Work Package 4 Leader on the Horizon Europe project vera.ai ... and as a partner on the PROMPT initiative",
+      "issue": "Both projects are concluded per the authoritative biography (vera.ai October 2025; PROMPT February 2026); the original phrasing leaves their status ambiguous and could read as ongoing. Conclusion dates added in the revision.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "Fabio Giglietto is Full Professor of Internet Studies at the Department of Communication Sciences, Humanities and International Studies at the University of Urbino Carlo Bo.",
+      "issue": "The authoritative biography states he earned his doctorate at the same institution, a relevant biographical fact the draft dropped. Restored in the revision.",
+      "severity": "omission"
     }
   ]
 }
