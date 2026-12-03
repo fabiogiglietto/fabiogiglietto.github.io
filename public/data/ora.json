@@ -2,12 +2,38 @@
   "source": "ORA UNIURB",
   "repository": "https://ora.uniurb.it",
   "oaiEndpoint": "https://ora.uniurb.it/oai/request",
-  "collectedAt": "2026-12-03T06:15:50.161Z",
+  "collectedAt": "2026-12-03T08:32:49.489Z",
   "author": "Fabio Giglietto",
-  "publications": [],
+  "publications": [
+    {
+      "title": "Amplifying extremes: the interplay of social media and traditional media in shaping political polarization",
+      "authors": "Giglietto, Fabio",
+      "authorsList": [
+        "Giglietto, Fabio"
+      ],
+      "year": 2026,
+      "doi": "10.4337/9781035325047.00023",
+      "publisherUrl": "https://www.elgaronline.com/edcollchap/book/9781035325047/chapter14.xml",
+      "handle": "11576/2777591",
+      "type": "chapter",
+      "abstract": "This chapter examines how social media platforms' content distribution systems shape political discourse, focusing on Facebook's algorithmic evolution and its impact on polarization. Through three analytical dimensions—tracing Facebook's transformation from simple hyperlink sharing to sophisticated algorithmic curation, synthesizing findings from the 2020 US Election studies, and presenting original analysis using the Facebook URL Shares Dataset—we reveal a paradoxical finding: while content sharing generally amplifies visibility, this effect diminishes significantly for ideologically intense content regardless of partisan direction. This \"intensity penalty\" stems from two mechanisms: extreme content's tendency to circulate within insular network clusters and potential algorithmic constraints on polarizing material. Our analysis challenges assumptions about social media uniformly amplifying extreme voices, suggesting instead that Facebook's ecosystem contains mechanisms—whether intentional or emergent—that limit such content's reach. These findings have critical implications for understanding platform governance, algorithmic accountability, and democratic discourse in digitally mediated public spheres.",
+      "publisher": "Edward Elgar Publishing",
+      "journal": null,
+      "pages": null,
+      "language": "eng",
+      "oaiIdentifier": "oai:ora.uniurb.it:11576/2777591",
+      "datestamp": "2026-12-02T13:50:43Z",
+      "url": "https://ora.uniurb.it/handle/11576/2777591",
+      "oaPdfUrl": null
+    }
+  ],
   "stats": {
-    "total": 0,
-    "byType": {},
-    "byYear": {}
+    "total": 1,
+    "byType": {
+      "chapter": 1
+    },
+    "byYear": {
+      "2026": 1
+    }
   }
 }

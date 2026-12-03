@@ -20320,107 +20320,107 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-03T06:15:50.881Z",
+  "lastUpdated": "2026-12-03T08:32:50.150Z",
   "logs": {
-    "timestamp": "2026-12-03T06:15:50.108Z",
+    "timestamp": "2026-12-03T08:32:49.442Z",
     "steps": [
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "start",
         "message": "Starting ORCID data collection"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "info",
         "message": "Getting OAuth token for ORCID API access..."
       },
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "info",
         "message": "Attempting to use public API without authentication"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "info",
         "message": "OAuth token response received: {\n  \"status\": 200,\n  \"data\": {\n    \"access_token\": \"public_endpoint_no_token_needed\"\n  }\n}"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "info",
         "message": "Obtained access token: public_end..."
       },
       {
-        "timestamp": "2026-12-03T06:15:50.108Z",
+        "timestamp": "2026-12-03T08:32:49.443Z",
         "type": "info",
         "message": "Attempting to fetch ORCID record with JSON format..."
       },
       {
-        "timestamp": "2026-12-03T06:15:50.802Z",
+        "timestamp": "2026-12-03T08:32:50.065Z",
         "type": "info",
         "message": "Successfully retrieved record in JSON format"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.802Z",
+        "timestamp": "2026-12-03T08:32:50.066Z",
         "type": "info",
         "message": "Retrieved ORCID record in JSON format"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.802Z",
+        "timestamp": "2026-12-03T08:32:50.066Z",
         "type": "info",
         "message": "Response content type: application/json;charset=UTF-8"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.802Z",
+        "timestamp": "2026-12-03T08:32:50.066Z",
         "type": "info",
         "message": "Trying to fetch works directly from /works endpoint for comparison..."
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Works endpoint returned 159 works"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Processing JSON response"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Found person data with keys: last-modified-date, name, other-names, biography, researcher-urls, emails, addresses, keywords, external-identifiers, path"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Record endpoint response structure differs from expected format"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Works endpoint has 159 works, record endpoint has 0 works"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "warning",
         "message": "DISCREPANCY: Works endpoint has 159 works, but record endpoint has 0 works"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Using 159 works from /works endpoint instead of /record endpoint"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.881Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Sample work structure: {\"keys\":[\"last-modified-date\",\"external-ids\",\"work-summary\"],\"hasSummary\":true,\"summaryCount\":1,\"summaryKeys\":[\"put-code\",\"created-date\",\"last-modified-date\",\"source\",\"title\",\"external-ids\",\"url\",\"type\",\"publication-date\",\"journal-title\",\"visibility\",\"path\",\"display-index\"],\"title\":\"Ten months of continuous coordinated-behaviour monitoring on Facebook: the VERA-AI Alert system and its empirical yield\",\"type\":\"preprint\",\"pubDate\":\"2026-08-13\"}"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.881Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "info",
         "message": "Collection completed successfully with 159 works"
       },
       {
-        "timestamp": "2026-12-03T06:15:50.881Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "type": "complete",
         "message": "Collection completed with 159 works retrieved"
       }
@@ -20428,7 +20428,7 @@
     "errors": [],
     "warnings": [
       {
-        "timestamp": "2026-12-03T06:15:50.880Z",
+        "timestamp": "2026-12-03T08:32:50.150Z",
         "message": "Works count discrepancy: /works endpoint: 159, /record endpoint: 0"
       }
     ],
@@ -20446,7 +20446,7 @@
         "contentType": "application/json;charset=UTF-8",
         "status": 200,
         "headers": {
-          "date": "Thu, 03 Dec 2026 06:15:50 GMT",
+          "date": "Thu, 03 Dec 2026 08:32:50 GMT",
           "content-type": "application/json;charset=UTF-8",
           "transfer-encoding": "chunked",
           "connection": "keep-alive",
@@ -20460,12 +20460,12 @@
           "x-frame-options": "DENY",
           "x-content-type-options": "nosniff",
           "vary": "accept-encoding",
-          "x-target": "reg-prod-papi-use2-b1",
+          "x-target": "reg-prod-papi-use2-a1",
           "x-via": "b2-newvpc",
           "cf-cache-status": "DYNAMIC",
           "cf-apo-via": "origin,host",
-          "set-cookie": "__cf_bm=m44TYq6P.CMfBT8GQ77rB_31uQZBKKkg566W_1kk_cs-1796278550.2188227-1.0.1.1-oMSS17e8Pp7OS_Kf_6dK0Y_pikdkfE4exlySNz9YzzadveY7lWVJ9FBoEeTDTrPH_jg1PEOpz.bpV66RaGCfO_YuHe2NNsjN0d2G.9l0c6I1NFpdhQbnMTv9Rft0ezrY; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=orcid.org; Expires=Thu, 03 Dec 2026 06:45:50 GMT",
-          "cf-ray": "a640706add12ed19-MSP"
+          "set-cookie": "__cf_bm=kieY.KuynZpzNH0oV2S4wK2ql9o9PXondnytSaNcBTs-1796286769.7816172-1.0.1.1-vwSh.Aoj.TZga9mYSv_cOuaxNhP6NLJTpxn7BZZcxbfau.I6dZoRfvquzDrMjnCnYbRfvWiCoS.l5bRelejqqXGx5vGZXFeZtpenq0i20dNOZ_Pc0nEexnf.XkCrqeQb; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=orcid.org; Expires=Thu, 03 Dec 2026 09:02:50 GMT",
+          "cf-ray": "a64139172bd7fc40-IAD"
         },
         "dataKeys": [
           "orcid-identifier",

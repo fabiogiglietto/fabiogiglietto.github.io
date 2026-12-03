@@ -3209,50 +3209,6 @@
       "publisher": "Center for Open Science"
     },
     {
-      "title": "Using Facebook’s Advertising Platform for Recruiting Online Survey Respondents",
-      "type": "book-chapter",
-      "venue": "SAGE Publications, Ltd.",
-      "authors": "Marino, Giada; Giglietto, Fabio; Iannelli, Laura",
-      "year": 2022,
-      "month": 1,
-      "day": 1,
-      "publicationDate": "2022-01-01",
-      "doi": "10.4135/9781529601886",
-      "citations": {
-        "scholar": 2,
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": 1
-      },
-      "source_urls": {
-        "orcid": "https://ora.uniurb.it/handle/11576/2705550",
-        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:mWEH9CqjF64C",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "https://www.semanticscholar.org/paper/72382eac0956d36291e3bf5d33e4f691aed75556",
-        "ora": null,
-        "crossref": "https://doi.org/10.4135/9781529601886"
-      },
-      "source_ids": {
-        "orcid": 133838372,
-        "scholar": "mWEH9CqjF64C",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "72382eac0956d36291e3bf5d33e4f691aed75556",
-        "ora": null
-      },
-      "metrics": {
-        "total_citations": 2,
-        "citation_sources": 2
-      },
-      "crossref_type": "book",
-      "publisher": "SAGE Publications, Ltd.",
-      "influentialCitations": 0,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
-      "fieldsOfStudy": []
-    },
-    {
       "title": "Widespread Low-Quality News Sources, Ethnic and Religious Divisions: An Analysis of the Drivers Propelling Coordinated Circulation of Problematic Health Information in Nigeria",
       "type": "preprint",
       "venue": "Elsevier BV",
@@ -3733,6 +3689,50 @@
         "total_citations": 1,
         "citation_sources": 1
       }
+    },
+    {
+      "title": "Using Facebook’s Advertising Platform for Recruiting Online Survey Respondents",
+      "type": "book-chapter",
+      "venue": "SAGE Publications, Ltd.",
+      "authors": "Marino, Giada; Giglietto, Fabio; Iannelli, Laura",
+      "year": 2022,
+      "month": 1,
+      "day": 1,
+      "publicationDate": "2022-01-01",
+      "doi": "10.4135/9781529601886",
+      "citations": {
+        "scholar": 1,
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": 1
+      },
+      "source_urls": {
+        "orcid": "https://ora.uniurb.it/handle/11576/2705550",
+        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:mWEH9CqjF64C",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/72382eac0956d36291e3bf5d33e4f691aed75556",
+        "ora": null,
+        "crossref": "https://doi.org/10.4135/9781529601886"
+      },
+      "source_ids": {
+        "orcid": 133838372,
+        "scholar": "mWEH9CqjF64C",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "72382eac0956d36291e3bf5d33e4f691aed75556",
+        "ora": null
+      },
+      "metrics": {
+        "total_citations": 1,
+        "citation_sources": 2
+      },
+      "crossref_type": "book",
+      "publisher": "SAGE Publications, Ltd.",
+      "influentialCitations": 0,
+      "isOpenAccess": false,
+      "openAccessPdf": null,
+      "fieldsOfStudy": []
     },
     {
       "title": "Il patchwork mediale",
@@ -4269,7 +4269,7 @@
         "wos": null,
         "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=105055708516&origin=inward",
         "semanticScholar": null,
-        "ora": null,
+        "ora": "https://ora.uniurb.it/handle/11576/2777591",
         "crossref": "https://doi.org/10.4337/9781035325047.00023"
       },
       "source_ids": {
@@ -4278,12 +4278,16 @@
         "wos": null,
         "scopus": "105055708516",
         "semanticScholar": null,
-        "ora": null
+        "ora": "11576/2777591"
       },
       "metrics": {
         "total_citations": 0,
         "citation_sources": 2
       },
+      "oraHandle": "11576/2777591",
+      "oaPdfUrl": null,
+      "abstract": "This chapter examines how social media platforms' content distribution systems shape political discourse, focusing on Facebook's algorithmic evolution and its impact on polarization. Through three analytical dimensions—tracing Facebook's transformation from simple hyperlink sharing to sophisticated algorithmic curation, synthesizing findings from the 2020 US Election studies, and presenting original analysis using the Facebook URL Shares Dataset—we reveal a paradoxical finding: while content sharing generally amplifies visibility, this effect diminishes significantly for ideologically intense content regardless of partisan direction. This \"intensity penalty\" stems from two mechanisms: extreme content's tendency to circulate within insular network clusters and potential algorithmic constraints on polarizing material. Our analysis challenges assumptions about social media uniformly amplifying extreme voices, suggesting instead that Facebook's ecosystem contains mechanisms—whether intentional or emergent—that limit such content's reach. These findings have critical implications for understanding platform governance, algorithmic accountability, and democratic discourse in digitally mediated public spheres.",
+      "publisherUrl": "https://www.elgaronline.com/edcollchap/book/9781035325047/chapter14.xml",
       "crossref_type": "book-chapter",
       "publisher": "Edward Elgar Publishing"
     },
@@ -6751,7 +6755,7 @@
   ],
   "metrics": {
     "total_publications": 169,
-    "total_citations": 2613,
+    "total_citations": 2612,
     "h_index": 23,
     "i10_index": 38,
     "citation_sources": {
@@ -6760,8 +6764,8 @@
       "with_scopus": 25,
       "with_semanticScholar": 94,
       "with_crossref": 72,
-      "with_ora": 11
+      "with_ora": 12
     }
   },
-  "lastUpdated": "2026-12-03T06:16:22.485Z"
+  "lastUpdated": "2026-12-03T08:33:27.371Z"
 }

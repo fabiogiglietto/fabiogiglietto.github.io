@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-03T06:17:36.762Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47048664874",
+  "updatedAt": "2026-12-03T08:34:39.844Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47067444869",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,18 +9,18 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
     "scholar": {
       "kind": "source",
       "label": "Google Scholar",
-      "status": "failed",
-      "count": null,
+      "status": "ok",
+      "count": 164,
       "lastOkCount": 164,
-      "consecutiveBad": 2,
-      "consecutiveOk": 0,
+      "consecutiveBad": 0,
+      "consecutiveOk": 1,
       "degraded": false,
       "since": null
     },
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 7,
+      "consecutiveOk": 8,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 41,
+      "consecutiveOk": 42,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 7,
       "lastOkCount": 7,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -97,7 +97,7 @@
       "count": 102,
       "lastOkCount": 102,
       "consecutiveBad": 0,
-      "consecutiveOk": 8,
+      "consecutiveOk": 9,
       "degraded": false,
       "since": null
     },
@@ -108,17 +108,17 @@
       "count": 333,
       "lastOkCount": 333,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
     "ora": {
       "kind": "source",
       "label": "ORA UNIURB",
-      "status": "empty",
-      "count": 0,
+      "status": "dropped",
+      "count": 1,
       "lastOkCount": 109,
-      "consecutiveBad": 11,
+      "consecutiveBad": 12,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 196,
       "lastOkCount": 196,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 377,
       "lastOkCount": 377,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 28,
       "lastOkCount": 28,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 61,
+      "consecutiveOk": 62,
       "degraded": false,
       "since": null
     }
