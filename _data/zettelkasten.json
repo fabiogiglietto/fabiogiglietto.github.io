@@ -1055,7 +1055,7 @@
         "information-disorder",
         "electoral-social-media-analysis"
       ],
-      "podcastLinked": false
+      "podcastLinked": true
     },
     "Waight2025-al": {
       "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Waight2025-al",
@@ -1183,10 +1183,7 @@
     },
     "Bastos2025-ya": {
       "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Bastos2025-ya",
-      "topics": [
-        "platform-governance-and-data-access",
-        "platform-critique-anniversary-essays"
-      ],
+      "topics": [],
       "podcastLinked": true
     },
     "Arora2025-tx": {
@@ -2961,10 +2958,18 @@
         "electoral-social-media-analysis"
       ],
       "podcastLinked": true
+    },
+    "Bastos2026-qs": {
+      "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Bastos2026-qs",
+      "topics": [
+        "platform-governance-and-data-access",
+        "platform-critique-anniversary-essays"
+      ],
+      "podcastLinked": true
     }
   },
-  "totalNotes": 377,
+  "totalNotes": 378,
   "siteUrl": "https://fabiogiglietto.github.io/fg-zettelkasten/",
-  "lastUpdated": "2026-12-04T08:21:34.077Z",
+  "lastUpdated": "2026-12-04T14:20:44.170Z",
   "source": "https://github.com/fabiogiglietto/fg-zettelkasten"
 }

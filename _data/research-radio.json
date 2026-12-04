@@ -2351,6 +2351,30 @@
       "author": "Simon Chauchard, Kiran Garimella",
       "doi": "10.1177/19401612261494396",
       "own": false
+    },
+    {
+      "id": "bibtex:Ventura2025-sw",
+      "bibtexKey": "Ventura2025-sw",
+      "title": "WhatsApp's Misinformation Problem: Why Cutting Exposure Changes Nothing",
+      "description": "AI-generated podcast discussion.\n\nReference:\nVentura, T., Majumdar, R., Nagler, J., & Tucker, J. A. (2025). Misinformation beyond traditional feeds: Evidence from a WhatsApp deactivation experiment in Brazil. https://doi.org/10.1086/737172",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Ventura2025-sw.mp3",
+      "pubDate": "2026-12-04T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Tiago Ventura, Rajeshwari Majumdar, Jonathan Nagler, Joshua A. Tucker",
+      "doi": "10.1086/737172",
+      "own": false
+    },
+    {
+      "id": "bibtex:Bastos2026-qs",
+      "bibtexKey": "Bastos2026-qs",
+      "title": "How Twitter's API Shaped a Decade of Social Science",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2026). So Long Twitter, and Thanks for All the Tweets. https://doi.org/10.4324/9781003359524-28",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2026-qs.mp3",
+      "pubDate": "2026-12-05T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Marco Bastos",
+      "doi": "10.4324/9781003359524-28",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -4705,6 +4729,30 @@
       "author": "Simon Chauchard, Kiran Garimella",
       "doi": "10.1177/19401612261494396",
       "own": false
+    },
+    "Ventura2025-sw": {
+      "id": "bibtex:Ventura2025-sw",
+      "bibtexKey": "Ventura2025-sw",
+      "title": "WhatsApp's Misinformation Problem: Why Cutting Exposure Changes Nothing",
+      "description": "AI-generated podcast discussion.\n\nReference:\nVentura, T., Majumdar, R., Nagler, J., & Tucker, J. A. (2025). Misinformation beyond traditional feeds: Evidence from a WhatsApp deactivation experiment in Brazil. https://doi.org/10.1086/737172",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Ventura2025-sw.mp3",
+      "pubDate": "2026-12-04T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Tiago Ventura, Rajeshwari Majumdar, Jonathan Nagler, Joshua A. Tucker",
+      "doi": "10.1086/737172",
+      "own": false
+    },
+    "Bastos2026-qs": {
+      "id": "bibtex:Bastos2026-qs",
+      "bibtexKey": "Bastos2026-qs",
+      "title": "How Twitter's API Shaped a Decade of Social Science",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2026). So Long Twitter, and Thanks for All the Tweets. https://doi.org/10.4324/9781003359524-28",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2026-qs.mp3",
+      "pubDate": "2026-12-05T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Marco Bastos",
+      "doi": "10.4324/9781003359524-28",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -6519,9 +6567,33 @@
       "author": "Simon Chauchard, Kiran Garimella",
       "doi": "10.1177/19401612261494396",
       "own": false
+    },
+    "10.1086/737172": {
+      "id": "bibtex:Ventura2025-sw",
+      "bibtexKey": "Ventura2025-sw",
+      "title": "WhatsApp's Misinformation Problem: Why Cutting Exposure Changes Nothing",
+      "description": "AI-generated podcast discussion.\n\nReference:\nVentura, T., Majumdar, R., Nagler, J., & Tucker, J. A. (2025). Misinformation beyond traditional feeds: Evidence from a WhatsApp deactivation experiment in Brazil. https://doi.org/10.1086/737172",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Ventura2025-sw.mp3",
+      "pubDate": "2026-12-04T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Tiago Ventura, Rajeshwari Majumdar, Jonathan Nagler, Joshua A. Tucker",
+      "doi": "10.1086/737172",
+      "own": false
+    },
+    "10.4324/9781003359524-28": {
+      "id": "bibtex:Bastos2026-qs",
+      "bibtexKey": "Bastos2026-qs",
+      "title": "How Twitter's API Shaped a Decade of Social Science",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2026). So Long Twitter, and Thanks for All the Tweets. https://doi.org/10.4324/9781003359524-28",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2026-qs.mp3",
+      "pubDate": "2026-12-05T08:16:59.853831+00:00",
+      "duration": "9:23",
+      "author": "Marco Bastos",
+      "doi": "10.4324/9781003359524-28",
+      "own": false
     }
   },
-  "totalEpisodes": 196,
-  "lastUpdated": "2026-12-04T08:21:33.994Z",
+  "totalEpisodes": 198,
+  "lastUpdated": "2026-12-04T14:20:44.145Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
