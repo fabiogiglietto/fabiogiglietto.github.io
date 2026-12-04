@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T14:22:24.873Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47352889795",
+  "updatedAt": "2026-12-04T15:44:40.908Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47367763200",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -19,10 +19,10 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 2,
+      "consecutiveBad": 3,
       "consecutiveOk": 0,
-      "degraded": false,
-      "since": null
+      "degraded": true,
+      "since": "2026-12-04T15:44:40.908Z"
     },
     "university": {
       "kind": "source",
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 10,
+      "consecutiveOk": 11,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 44,
+      "consecutiveOk": 45,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 6,
       "lastOkCount": 6,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -97,7 +97,7 @@
       "count": 102,
       "lastOkCount": 102,
       "consecutiveBad": 0,
-      "consecutiveOk": 11,
+      "consecutiveOk": 12,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 333,
       "lastOkCount": 333,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 1,
       "lastOkCount": 109,
-      "consecutiveBad": 14,
+      "consecutiveBad": 15,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 198,
       "lastOkCount": 198,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 378,
       "lastOkCount": 378,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 28,
       "lastOkCount": 28,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     }
