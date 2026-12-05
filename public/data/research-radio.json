@@ -2387,6 +2387,30 @@
       "author": "Emilija Gagrčin, Teresa K. Naab, Maria F. Grub",
       "doi": "10.1177/14614448241291137",
       "own": false
+    },
+    {
+      "id": "bibtex:Oser2026-tr",
+      "bibtexKey": "Oser2026-tr",
+      "title": "What Counts as an Influencer? Depends Who You Ask",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOser, J., Wagner, J., & Grinberg, N. (2026). How definitions shape our understanding of political influencers on social media. https://doi.org/10.1177/20563051261475920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oser2026-tr.mp3",
+      "pubDate": "2026-12-07T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Jennifer Oser, John Wagner, Nir Grinberg",
+      "doi": "10.1177/20563051261475920",
+      "own": false
+    },
+    {
+      "id": "bibtex:Bastos2025-ol",
+      "bibtexKey": "Bastos2025-ol",
+      "title": "The Face of the Fake: Why Troll Farms Look the Way They Do",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2025). Visual Identities in Troll Farms: The Twitter Moderation Research Consortium. https://doi.org/10.1177/20563051251323652",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2025-ol.mp3",
+      "pubDate": "2026-12-08T08:16:59.853831+00:00",
+      "duration": "9:12",
+      "author": "Marco Bastos",
+      "doi": "10.1177/20563051251323652",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -4777,6 +4801,30 @@
       "author": "Emilija Gagrčin, Teresa K. Naab, Maria F. Grub",
       "doi": "10.1177/14614448241291137",
       "own": false
+    },
+    "Oser2026-tr": {
+      "id": "bibtex:Oser2026-tr",
+      "bibtexKey": "Oser2026-tr",
+      "title": "What Counts as an Influencer? Depends Who You Ask",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOser, J., Wagner, J., & Grinberg, N. (2026). How definitions shape our understanding of political influencers on social media. https://doi.org/10.1177/20563051261475920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oser2026-tr.mp3",
+      "pubDate": "2026-12-07T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Jennifer Oser, John Wagner, Nir Grinberg",
+      "doi": "10.1177/20563051261475920",
+      "own": false
+    },
+    "Bastos2025-ol": {
+      "id": "bibtex:Bastos2025-ol",
+      "bibtexKey": "Bastos2025-ol",
+      "title": "The Face of the Fake: Why Troll Farms Look the Way They Do",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2025). Visual Identities in Troll Farms: The Twitter Moderation Research Consortium. https://doi.org/10.1177/20563051251323652",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2025-ol.mp3",
+      "pubDate": "2026-12-08T08:16:59.853831+00:00",
+      "duration": "9:12",
+      "author": "Marco Bastos",
+      "doi": "10.1177/20563051251323652",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -6627,9 +6675,33 @@
       "author": "Emilija Gagrčin, Teresa K. Naab, Maria F. Grub",
       "doi": "10.1177/14614448241291137",
       "own": false
+    },
+    "10.1177/20563051261475920": {
+      "id": "bibtex:Oser2026-tr",
+      "bibtexKey": "Oser2026-tr",
+      "title": "What Counts as an Influencer? Depends Who You Ask",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOser, J., Wagner, J., & Grinberg, N. (2026). How definitions shape our understanding of political influencers on social media. https://doi.org/10.1177/20563051261475920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oser2026-tr.mp3",
+      "pubDate": "2026-12-07T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Jennifer Oser, John Wagner, Nir Grinberg",
+      "doi": "10.1177/20563051261475920",
+      "own": false
+    },
+    "10.1177/20563051251323652": {
+      "id": "bibtex:Bastos2025-ol",
+      "bibtexKey": "Bastos2025-ol",
+      "title": "The Face of the Fake: Why Troll Farms Look the Way They Do",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2025). Visual Identities in Troll Farms: The Twitter Moderation Research Consortium. https://doi.org/10.1177/20563051251323652",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2025-ol.mp3",
+      "pubDate": "2026-12-08T08:16:59.853831+00:00",
+      "duration": "9:12",
+      "author": "Marco Bastos",
+      "doi": "10.1177/20563051251323652",
+      "own": false
     }
   },
-  "totalEpisodes": 199,
-  "lastUpdated": "2026-12-04T23:34:33.923Z",
+  "totalEpisodes": 201,
+  "lastUpdated": "2026-12-05T15:13:16.246Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
