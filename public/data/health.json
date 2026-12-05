@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T15:15:02.219Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47534891841",
+  "updatedAt": "2026-12-05T16:11:47.561Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/47540362641",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,18 +9,18 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
     "scholar": {
       "kind": "source",
       "label": "Google Scholar",
-      "status": "ok",
-      "count": 164,
+      "status": "failed",
+      "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 0,
-      "consecutiveOk": 1,
+      "consecutiveBad": 1,
+      "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-12-04T15:44:40.908Z"
     },
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 13,
+      "consecutiveOk": 14,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 47,
+      "consecutiveOk": 48,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 7,
       "lastOkCount": 7,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -86,18 +86,18 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
     "semanticScholar": {
       "kind": "source",
       "label": "Semantic Scholar",
-      "status": "ok",
-      "count": 102,
+      "status": "failed",
+      "count": null,
       "lastOkCount": 102,
-      "consecutiveBad": 0,
-      "consecutiveOk": 14,
+      "consecutiveBad": 1,
+      "consecutiveOk": 0,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 334,
       "lastOkCount": 334,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 1,
       "lastOkCount": 109,
-      "consecutiveBad": 17,
+      "consecutiveBad": 18,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 201,
       "lastOkCount": 201,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 379,
       "lastOkCount": 379,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 28,
       "lastOkCount": 28,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 67,
+      "consecutiveOk": 68,
       "degraded": false,
       "since": null
     }
