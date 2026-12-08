@@ -86,7 +86,7 @@
         "generative-ai-imaginaries",
         "conceptual-fragmentation-reviews"
       ],
-      "podcastLinked": false
+      "podcastLinked": true
     },
     "Achmann-Denkler2026-lx": {
       "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Achmann-Denkler2026-lx",
@@ -1943,7 +1943,7 @@
         "generative-ai-information-manipulation",
         "electoral-integrity-comparative-politics"
       ],
-      "podcastLinked": false
+      "podcastLinked": true
     },
     "Karlsson2026-hd": {
       "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Karlsson2026-hd",
@@ -2966,10 +2966,18 @@
         "conceptual-fragmentation-reviews"
       ],
       "podcastLinked": true
+    },
+    "Hillygus2026-rd": {
+      "url": "https://fabiogiglietto.github.io/fg-zettelkasten/Papers/Hillygus2026-rd",
+      "topics": [
+        "survey-methodology-validity",
+        "llm-augmented-research-methods"
+      ],
+      "podcastLinked": false
     }
   },
-  "totalNotes": 379,
+  "totalNotes": 380,
   "siteUrl": "https://fabiogiglietto.github.io/fg-zettelkasten/",
-  "lastUpdated": "2026-12-08T09:26:36.694Z",
+  "lastUpdated": "2026-12-08T17:40:56.059Z",
   "source": "https://github.com/fabiogiglietto/fg-zettelkasten"
 }
