@@ -53,6 +53,37 @@
       "confidenceScore": 0.8272727272727272
     },
     {
+      "id": "bibtex:Hillygus2026-rd",
+      "title": "Artificial intelligence and the future of public opinion research",
+      "authors": [
+        "D. Sunshine Hillygus",
+        "David M. Rothschild",
+        "Joshua D. Clinton",
+        "Soubhik Barari",
+        "Trent D. Buskirk",
+        "Frauke Kreuter",
+        "Jenny Marlar",
+        "Steve Rathje",
+        "Aaron Shaw"
+      ],
+      "venue": "Springer Science and Business Media LLC",
+      "year": 2026,
+      "url": "https://doi.org/10.1038/s41586-026-11396-5",
+      "doi": "10.1038/s41586-026-11396-5",
+      "abstract": "Artificial intelligence (AI) is rapidly transforming survey research, the primary means of measuring public opinion. Although survey research has continually adapted to technological change, generative AI represents an unusually rapid shift that touches every stage of the survey process. Its capacity to generate human-like language has prompted fears that surveys are on the verge of extinction, especially if AI-generated synthetic respondents replace human ones. These concerns reflect genuine ri...",
+      "tags": [
+        "Article",
+        "Nature"
+      ],
+      "dateAdded": "2026-12-02T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 73,
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "article",
+      "confidenceScore": 0.8136363636363636
+    },
+    {
       "id": "bibtex:Larsson2026-ga",
       "title": "From content to likes – how political parties’ campaign posts trigger user engagement across Facebook, Instagram and Twitter",
       "authors": [
@@ -97,6 +128,30 @@
       "citationCount": 0,
       "referenceCount": 35,
       "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.86
+    },
+    {
+      "id": "bibtex:Lukito2026-nb",
+      "title": "Price, proficiency, or permission: assessing platform data access for election research",
+      "authors": [
+        "Josephine Lukito",
+        "Kayo Mimizuka"
+      ],
+      "venue": "Informa UK Limited",
+      "year": 2026,
+      "url": "https://doi.org/10.1080/1369118x.2026.2667921",
+      "doi": "10.1080/1369118x.2026.2667921",
+      "abstract": "Published in Inf. Commun. Soc. | Year: 2026 | Authors: Lukito, Josephine, Mimizuka, Kayo",
+      "tags": [
+        "Article",
+        "Information, Communication &amp; Society"
+      ],
+      "dateAdded": "2026-11-18T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 1,
+      "referenceCount": 83,
+      "publisher": "Informa UK Limited",
       "type": "article",
       "confidenceScore": 0.86
     },
@@ -167,8 +222,8 @@
       "doi": "10.1145/3799682.3840688",
       "abstract": "Year: 2026 | Authors: Altoe, Filipe, Pinto, Sérgio Miguel Gonçalves, Pinto, H Sofia",
       "tags": [
-        "Proceedings of the 35th ACM International Conference on Information and Knowledge Management",
-        "Inproceedings"
+        "Inproceedings",
+        "Proceedings of the 35th ACM International Conference on Information and Knowledge Management"
       ],
       "dateAdded": "2026-11-07T00:00:00Z",
       "status": "to-read",
@@ -272,8 +327,8 @@
       "abstract": "Information operations exploit coordinated activity on social media to amplify messages and manipulate public discourse. A common approach to coordination detection is to project account-entity interactions into account similarity networks based on temporal proximity, action counts, or behavioural similarity, and identify dense subgraphs or behavioural clusters. However, the current methodology finds groups of co-activated accounts or partitions all users into most similarly acting clusters, eve...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2026-10-27T00:00:00Z",
       "status": "to-read",
@@ -299,8 +354,8 @@
       "tags": [
         "Article",
         "cs.HC",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2026-10-27T00:00:00Z",
       "status": "to-read",
@@ -323,15 +378,15 @@
       "doi": "10.1080/1461670x.2026.2700614",
       "abstract": "This study examines how authoritarian regimes set conflicting domestic and foreign propaganda agenda during wartime to ensure domestic unity and engage international audiences. We posit that authoritarian regimes relying on public support for legitimacy attempt to keep domestic opinion onside by emphasizing the high stakes and low costs of war, thereby ensuring that dissent against the conflict does not threaten the regime. Foreign audiences, on the other hand, are encouraged to consider their r...",
       "tags": [
-        "Journalism Studies",
-        "JA Political science (General)",
-        "state media",
-        "international conflict",
         "Article",
+        "international conflict",
+        "Journalism Studies",
+        "state media",
+        "RIA Novosti",
+        "RT",
         "Russia",
         "propaganda",
-        "RIA Novosti",
-        "RT"
+        "JA Political science (General)"
       ],
       "dateAdded": "2026-10-26T00:00:00Z",
       "status": "to-read",
@@ -379,9 +434,9 @@
       "abstract": "AI slop has flooded social media feeds with overprocessed and derivative content--Jesus fusing with a shrimp, a humanoid orange chubby cat shoplifting, and a \"hero\" dog rescuing a human child after a plane crash. This might be no laughing matter, as waves of media coverage have taken a distinctly negative bent, emphasizing its low quality, ethical concerns, and threats to human creativity. Despite extensive attention from politicians and technologists, the perspectives of everyday users--the ver...",
       "tags": [
         "Article",
-        "cs.CY",
+        "cs.HC",
         "arXiv [cs.CY]",
-        "cs.HC"
+        "cs.CY"
       ],
       "dateAdded": "2026-10-09T00:00:00Z",
       "status": "to-read",
@@ -511,9 +566,9 @@
       "abstract": "Community Notes is a crowd-sourced approach for adding context to posts on X. Contributors propose and rate notes, forming the inputs to an open-source, open-data algorithm that determines which notes show broadly to users. Since September 2025, Community Notes' AI Note Writer API has provided an open, public interface for using AI to propose notes, while adhering to the founding principle that users, not the platform or an AI, control which notes show on X. Explicit note requests and user posts...",
       "tags": [
         "Article",
-        "cs.SI",
+        "arXiv [cs.SI]",
         "cs.AI",
-        "arXiv [cs.SI]"
+        "cs.SI"
       ],
       "dateAdded": "2026-09-30T00:00:00Z",
       "status": "to-read",
@@ -540,7 +595,7 @@
       ],
       "dateAdded": "2026-09-28T00:00:00Z",
       "status": "to-read",
-      "citationCount": 0,
+      "citationCount": 4,
       "referenceCount": 140,
       "publisher": "SAGE Publications",
       "type": "article",
@@ -559,13 +614,13 @@
       "doi": "10.4324/9781003693192-4",
       "abstract": "Facebook’s content moderation has been the source of critical study for some years now. The platform has been the site of Russian disinformation campaigns, “fake news” infestations, disproportionate engagement by “right-wing commentators” and other moderation challenges for both extreme as well as borderline content. This piece takes up the performance of this type of content, revisiting a well-known methodology from data journalism deployed to study it. Following in the footsteps of Craig Silve...",
       "tags": [
+        "Content (measure theory)",
+        "Routledge eBooks",
         "Mainstream",
         "Inbook",
-        "Moderation",
-        "Content (measure theory)",
+        "Content analysis",
         "Disinformation",
-        "Routledge eBooks",
-        "Content analysis"
+        "Moderation"
       ],
       "dateAdded": "2026-09-22T00:00:00Z",
       "status": "to-read",
@@ -590,9 +645,9 @@
       "abstract": "Coordinated Inauthentic Behavior (CIB) has become a major concern in online social platforms, yet its actual impact on information diffusion remains poorly understood. Existing research has primarily focused on detecting coordinated activity, while comparatively little attention has been devoted to quantifying its influence once detected. In this work, we introduce two complementary frameworks for the post-hoc evaluation of coordinated accounts. First, we formulate the problem on information cas...",
       "tags": [
         "Article",
-        "cs.CY",
+        "arXiv [cs.SI]",
         "cs.SI",
-        "arXiv [cs.SI]"
+        "cs.CY"
       ],
       "dateAdded": "2026-09-21T00:00:00Z",
       "status": "to-read",
@@ -627,29 +682,6 @@
       "publisher": "Informa UK Limited",
       "type": "article",
       "confidenceScore": 0.8272727272727272
-    },
-    {
-      "id": "bibtex:Annabell2026-ev",
-      "title": "Regulating a floating signifier: Interpretations of “data” in the digital services act researcher access provision",
-      "authors": [
-        "Taylor Annabell"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2026,
-      "url": "https://doi.org/10.1177/29777984261486601",
-      "doi": "10.1177/29777984261486601",
-      "abstract": "The European Union's Digital Services Act promises to disrupt the power held by platform companies to determine how data needed to understand risks is accessed by researchers. Article 40 brings researcher data access into a governance of platforms framework, but how data are conceptualized in this regime is overlooked. This article uses discourse analysis to examine how data are understood in the legal texts, public submissions of feedback during the drafting process and published data catalogs ...",
-      "tags": [
-        "Article",
-        "Media, Technology and Governance"
-      ],
-      "dateAdded": "2026-09-14T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 44,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8999999999999999
     },
     {
       "id": "bibtex:Lukito2026-il",
@@ -742,13 +774,13 @@
       "doi": "10.1038/s41467-026-76110-5",
       "abstract": "Political polarization poses major societal risks, yet a globally relevant, interdisciplinary understanding remains lacking, as nearly half of all studies focus on the United States. We argue for renewed effort to bring global equity to polarization research, highlighting insights robust across countries, those unique to specific contexts, and key literature gaps. Closing these gaps means overcoming cultural and systemic barriers, including data-access restrictions and misaligned incentives. It ...",
       "tags": [
-        "digital media",
-        "polarization",
-        "political communication",
         "Article",
-        "social media",
+        "digital media",
         "Nature Communications",
-        "polarisation"
+        "social media",
+        "polarisation",
+        "political communication",
+        "polarization"
       ],
       "dateAdded": "2026-09-02T00:00:00Z",
       "status": "to-read",
@@ -880,13 +912,13 @@
       "doi": "10.4324/9781003618041-6",
       "abstract": "Mapping long-term trends in trust in news across a wide range of countries can help us understand the changing role of news media in our societies. In this chapter, we combine World Values Survey/European Values Survey data with Digital News Report data to explore national levels of trust in news from 1981 to 2025 across 115 countries. We find that (i) on average trust in news has declined, (ii) the decline is evident from the 1980s but has accelerated as digital technologies became mainstream, ...",
       "tags": [
-        "Developed country",
+        "Political science",
+        "Routledge eBooks",
         "Business",
         "Inbook",
         "News media",
         "Advertising",
-        "Political science",
-        "Routledge eBooks"
+        "Developed country"
       ],
       "dateAdded": "2026-08-19T00:00:00Z",
       "status": "to-read",
@@ -908,13 +940,13 @@
       "doi": "10.1080/21670811.2026.2703607",
       "abstract": "In January 2025 Meta announced the discontinuation of professional fact-checking on Facebook in the US, replacing fact-checkers with a Community Notes system, while simultaneously placing larger emphasis on user-reports for moderation. As earlier research has shown how user-reporting systems can be used strategically to silence opposing political views and minority voices, this raises new questions about how content on Facebook will change as a result of the decision. With a focus specifically o...",
       "tags": [
-        "Politics",
-        "Public relations",
         "Article",
-        "Moderation",
-        "Silence",
+        "Internet privacy",
         "Digital Journalism",
-        "Internet privacy"
+        "Public relations",
+        "Moderation",
+        "Politics",
+        "Silence"
       ],
       "dateAdded": "2026-08-19T00:00:00Z",
       "status": "to-read",
@@ -933,20 +965,20 @@
       ],
       "venue": null,
       "year": 2026,
-      "url": "https://strathprints.strath.ac.uk/view/author/1255500.html>;",
-      "abstract": "Overbroad computer crime, intellectual property, and other laws are well known to create legal risks for essential research. Notable examples include the US Computer Fraud and Abuse Act and the UK Computer Misuse Act. Because such laws fail to distinguish malicious hacking from good-faith testing and research, researchers face serious legal risks for public-interest research activity like identifying vulnerabilities or scraping data. Despite the research community’s broad awareness of these risk...",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/park",
+      "abstract": "Overbroad computer crime, intellectual property, and other laws are well known to create legal risks for essential research. Notable examples include the US Computer Fraud and Abuse Act and the UK Computer Misuse Act. Because such laws fail to distinguish malicious hacking from good-faith testing and research, researchers face serious legal risks for public-interest research activity like identifying vulnerabilities or scraping data. Despite the research community's broad awareness of these risk...",
       "tags": [
-        "Lived experience",
-        "Legal risk",
-        "Strathprints: The University of Strathclyde institutional repository (University of Strathclyde)",
         "Inproceedings",
+        "Political science",
+        "USENIX Security Symposium",
+        "Lived experience",
         "Public relations",
         "Hacker",
-        "Political science"
+        "Legal risk"
       ],
       "dateAdded": "2026-08-12T00:00:00Z",
       "status": "to-read",
-      "citationCount": 0,
+      "citationCount": 1,
       "referenceCount": 0,
       "type": "inproceedings",
       "confidenceScore": 0.75
@@ -963,10 +995,10 @@
       "url": "http://arxiv.org/abs/2608.11794v1",
       "abstract": "The growing role of AI-generated content and AI-enabled systems in public communication has led regulators to demand clear disclosure of content provenance and AI involvement. But the effects of such disclosures remain uncertain. We test two disclosure approaches in their impact on an AI chatbot's persuasive appeal. In a preregistered experiment, 1,500 UK adults held a short conversation with a persuasive chatbot about one of 60 policy issues. The chatbot was identical for everyone. We randomize...",
       "tags": [
-        "arXiv [cs.CY]",
         "Article",
-        "cs.AI",
         "cs.HC",
+        "cs.AI",
+        "arXiv [cs.CY]",
         "cs.CY"
       ],
       "dateAdded": "2026-08-12T00:00:00Z",
@@ -1138,13 +1170,13 @@
       "doi": "10.1177/13675494261468632",
       "abstract": "From Charlie Kirk reborn as Terminator to bearded ladies dancing at cocktail parties in ‘Trump Gaza’, social media feeds now churn with slopaganda or ‘agitslop’. Unlike deepfakes, which lure viewers into mistaking AI-generated videos for reality, slopaganda is obviously fake but affectively real. As the related term ‘agitslop’ suggests, slopaganda carries an affective lure. If it manages to hook a viewer, it stirs up emotional sediment – insecurities, indignations, and petty grievances. As many ...",
       "tags": [
-        "European Journal of Cultural Studies",
-        "Persuasion",
-        "Social media",
-        "Rhetorical question",
         "Article",
+        "Sociology",
+        "Persuasion",
+        "Rhetorical question",
+        "Social media",
         "Rhetoric",
-        "Sociology"
+        "European Journal of Cultural Studies"
       ],
       "dateAdded": "2026-07-30T00:00:00Z",
       "status": "to-read",
@@ -1224,13 +1256,13 @@
       "doi": "10.65476/1fw44702",
       "abstract": "This study contributes to a larger research project aiding fact-checkers and verification specialists in their work. It develops a technique to locate and measure the influence of problematic source clusters on social media that serve as leads. We dub these source clusters “post-truth spaces.” We first situate the post-truth space next to other spaces online where problematic information holds sway, including the “alternative influence network,” “fake news” engagement spaces, “coordinated inauth...",
       "tags": [
-        "fake news",
-        "alternative influence network",
-        "International Journal of Communication",
-        "participatory propaganda",
         "Article",
+        "International Journal of Communication",
+        "digital investigation",
+        "participatory propaganda",
         "coordinated inauthentic behavior",
-        "digital investigation"
+        "fake news",
+        "alternative influence network"
       ],
       "dateAdded": "2026-07-20T00:00:00Z",
       "status": "to-read",
@@ -1371,29 +1403,6 @@
       "confidenceScore": 0.8333333333333333
     },
     {
-      "id": "bibtex:Bechmann2026-dr",
-      "title": "Platform collective behavior as democratic infrastructure: Beyond causal effects in the DSA era",
-      "authors": [
-        "Anja Bechmann"
-      ],
-      "venue": "Informa UK Limited",
-      "year": 2026,
-      "url": "https://doi.org/10.1080/10584609.2026.2679475",
-      "doi": "10.1080/10584609.2026.2679475",
-      "abstract": "Published in Polit. Commun. | Year: 2026 | Authors: Bechmann, Anja",
-      "tags": [
-        "Article",
-        "Political Communication"
-      ],
-      "dateAdded": "2026-07-04T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 20,
-      "publisher": "Informa UK Limited",
-      "type": "article",
-      "confidenceScore": 0.8999999999999999
-    },
-    {
       "id": "bibtex:de-Vreese2026-zx",
       "title": "Moving targets, moving politics: The state of play in social media data access",
       "authors": [
@@ -1459,7 +1468,7 @@
       ],
       "dateAdded": "2026-07-03T00:00:00Z",
       "status": "to-read",
-      "citationCount": 0,
+      "citationCount": 1,
       "referenceCount": 71,
       "publisher": "American Association for the Advancement of Science (AAAS)",
       "type": "article",
@@ -1484,7 +1493,7 @@
       ],
       "dateAdded": "2026-07-03T00:00:00Z",
       "status": "to-read",
-      "citationCount": 3,
+      "citationCount": 4,
       "referenceCount": 92,
       "publisher": "Informa UK Limited",
       "type": "article",
@@ -1506,10 +1515,10 @@
       "doi": "10.17645/mac.12085",
       "abstract": "YouTube and TikTok are two of the most popular digital communications platforms in the world, playing a disproportionately large role in global communications infrastructure in general and the consumption and dissemination of information in particular. As neither platform provides adequate mechanisms to produce representative samples of the content they host, researchers largely depend on opportunistic samples of popular, recommended, or otherwise known content. In this article, we present two d...",
       "tags": [
-        "platform studies",
-        "YouTube",
         "Article",
+        "YouTube",
         "social science tools",
+        "platform studies",
         "open research infrastructure",
         "random sampling",
         "Media and Communication",
@@ -1522,6 +1531,34 @@
       "publisher": "Cogitatio",
       "type": "article",
       "confidenceScore": 0.8272727272727272
+    },
+    {
+      "id": "bibtex:Bechmann2026-dr",
+      "title": "Platform collective behavior as democratic infrastructure: Beyond causal effects in the DSA era",
+      "authors": [
+        "Anja Bechmann"
+      ],
+      "venue": "Informa UK Limited",
+      "year": 2026,
+      "url": "https://doi.org/10.1080/10584609.2026.2679475",
+      "doi": "10.1080/10584609.2026.2679475",
+      "abstract": "Online platforms have become infrastructural to democratic life, yet their influence is often examined through narrow causal-effect models that overlook systemic socio-technical dynamics. This Forum contribution introduces the concept of platform collective behavior to conceptualize how intertwined human-AI agency generates population-level patterns with systemic risk implications for democracy and citizen well-being. Rather than focusing on isolated persuasion effects, platform collective behav...",
+      "tags": [
+        "Article",
+        "Political science",
+        "Collective behavior",
+        "Sociology",
+        "Democracy",
+        "Political economy",
+        "Political Communication"
+      ],
+      "dateAdded": "2026-06-30T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 2,
+      "referenceCount": 0,
+      "publisher": "Informa UK Limited",
+      "type": "article",
+      "confidenceScore": 0.7999999999999999
     },
     {
       "id": "bibtex:Gilardi2026-hw",
@@ -1569,12 +1606,12 @@
       "url": "http://arxiv.org/abs/2606.28277v1",
       "abstract": "Artificial intelligence is driving a revolution in scientific discovery, accelerating everything from hypothesis generation to mathematical theorem proving. However, this rapid acceleration is creating a systemic challenge: traditional human peer review cannot scale to match the influx of AI-assisted science. Ultimately, to resolve this tension, we must also deploy AI to accelerate the verification and review process itself. To frame the discussion around this transition, we propose a taxonomy c...",
       "tags": [
-        "arXiv [cs.LG]",
         "Article",
         "cs.CL",
         "cs.AI",
+        "cs.LG",
         "cs.CY",
-        "cs.LG"
+        "arXiv [cs.LG]"
       ],
       "dateAdded": "2026-06-26T00:00:00Z",
       "status": "to-read",
@@ -1633,34 +1670,6 @@
       "confidenceScore": 0.8749999999999999
     },
     {
-      "id": "bibtex:Tonneau2025-bv",
-      "title": "Language Disparities in Moderation Workforce Allocation by Social Media Platforms",
-      "authors": [
-        "Manuel Tonneau",
-        "Diyi Liu",
-        "Ryan McGrady",
-        "Kevin Zheng",
-        "Ralph Schroeder",
-        "Ethan Zuckerman",
-        "Scott Hale"
-      ],
-      "venue": null,
-      "year": 2026,
-      "url": "https://doi.org/10.1145/3805689.3806484",
-      "doi": "10.1145/3805689.3806484",
-      "abstract": "Year: 2025 | Authors: Tonneau, Manuel, Liu, Diyi, McGrady, Ryan, Zheng, Kevin, Schroeder, Ralph, Zuckerman, Ethan, Hale, S...",
-      "tags": [
-        "Article",
-        "Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency"
-      ],
-      "dateAdded": "2026-06-25T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 50,
-      "type": "article",
-      "confidenceScore": 0.82
-    },
-    {
       "id": "bibtex:Bastos2026-qs",
       "title": "So Long Twitter, and Thanks for All the Tweets",
       "authors": [
@@ -1672,9 +1681,9 @@
       "doi": "10.4324/9781003359524-28",
       "abstract": "This chapter reviews the historical contribution of Twitter before it was rebranded as X in July 2023. Twitter was an open platform for social sciences research, particularly political communication, a source of social data so prevalent in the early 21st century that researchers referred to this scholarship as ‘Twitter studies.’ We revisit the many Application Programming Interfaces that Twitter offered to developers and researchers, including the REST, Search, Streaming, Academic, and Complianc...",
       "tags": [
-        "Inbook",
+        "H Social Sciences (General)",
         "The Routledge Companion to Social Media and Politics",
-        "H Social Sciences (General)"
+        "Inbook"
       ],
       "dateAdded": "2026-06-24T00:00:00Z",
       "status": "to-read",
@@ -1727,13 +1736,13 @@
       "doi": "10.48550/arxiv.2606.22785",
       "abstract": "Coordinated foreign influence operations pose a growing threat to online platforms, but detecting state-linked troll activity and tracking its evolution remain challenging. This paper presents an explainable machine learning framework for theory-guided detection and longitudinal analysis of suspected trolling within Korean online news comment sections. Our hierarchical model classifies comments along three dimensions central to influence campaigns: foreign origin, moral-emotional framing, and ta...",
       "tags": [
-        "Politics",
+        "Article",
+        "Political science",
         "Corporate governance",
         "Rhetorical question",
-        "Article",
-        "arXiv",
-        "Political science",
-        "Rhetoric"
+        "Politics",
+        "Rhetoric",
+        "arXiv"
       ],
       "dateAdded": "2026-06-22T00:00:00Z",
       "status": "to-read",
@@ -1869,30 +1878,6 @@
       "confidenceScore": 0.8529411764705882
     },
     {
-      "id": "bibtex:Lukito2026-nb",
-      "title": "Price, proficiency, or permission: assessing platform data access for election research",
-      "authors": [
-        "Josephine Lukito",
-        "Kayo Mimizuka"
-      ],
-      "venue": "Informa UK Limited",
-      "year": 2026,
-      "url": "https://doi.org/10.1080/1369118x.2026.2667921",
-      "doi": "10.1080/1369118x.2026.2667921",
-      "abstract": "Published in Inf. Commun. Soc. | Year: 2026 | Authors: Lukito, Josephine, Mimizuka, Kayo",
-      "tags": [
-        "Article",
-        "Information, Communication &amp; Society"
-      ],
-      "dateAdded": "2026-05-27T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 83,
-      "publisher": "Informa UK Limited",
-      "type": "article",
-      "confidenceScore": 0.86
-    },
-    {
       "id": "bibtex:Schulte2026-df",
       "title": "Multi-platform analysis of electoral discourse on social media as a research infrastructure problem",
       "authors": [
@@ -1907,8 +1892,8 @@
       "doi": "10.1145/3795513.3807440",
       "abstract": "Year: 2026 | Authors: Schulte, Ludwig, Pasic, Dino, Goanta, Catalina, Iamnitchi, Adriana",
       "tags": [
-        "Companion Publication of the 2026 18th ACM Web Science Conference",
-        "Inproceedings"
+        "Inproceedings",
+        "Companion Publication of the 2026 18th ACM Web Science Conference"
       ],
       "dateAdded": "2026-05-26T00:00:00Z",
       "status": "to-read",
@@ -1979,13 +1964,13 @@
       "doi": "10.13136/isr.v16i16s.975",
       "abstract": "In recent years, platforms such as Instagram and TikTok have become central arenas for the performance of identity, consumption, and social values. Within this platformized ecosystem, second-hand fashion has emerged as a highly visible and narrativised content niche, particularly among micro-influencers. While second-hand consumption has long been linked to subcultural distinction and sustainability, its current digital mediation raises new questions about visibility, labour, and legitimacy. Thi...",
       "tags": [
-        "Narrative",
-        "Public relations",
-        "Situated",
-        "Italian Sociological Review",
         "Article",
+        "Sociology",
         "Influencer marketing",
-        "Sociology"
+        "Public relations",
+        "Italian Sociological Review",
+        "Situated",
+        "Narrative"
       ],
       "dateAdded": "2026-05-12T00:00:00Z",
       "status": "to-read",
@@ -2117,14 +2102,14 @@
       "doi": "10.2478/nor-2026-0008",
       "abstract": "Abstract This study maps the composition and tactics of the alternative influence network (AIN) of far-right actors in Sweden on YouTube in a two-year period of the Covid-19 pandemic (2020–2022). To understand how YouTube enables a cohesive network of far-right ideas and actors, we ask: How does the extra-parliamentarian far-right in Sweden connect across influencers, groups and organisations, and alternative news media on the platform? Second, how do far-right actors in this network combine act...",
       "tags": [
-        "social network analysis",
-        "hybridisation",
-        "alternative influence network",
+        "Article",
         "YouTube",
         "far-right activism",
+        "Nordicom Review",
+        "social network analysis",
+        "alternative influence network",
         "online extremism",
-        "Article",
-        "Nordicom Review"
+        "hybridisation"
       ],
       "dateAdded": "2026-05-01T00:00:00Z",
       "status": "to-read",
@@ -2151,7 +2136,7 @@
       ],
       "dateAdded": "2026-05-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 5,
+      "citationCount": 6,
       "referenceCount": 110,
       "publisher": "Oxford University Press (OUP)",
       "type": "article",
@@ -2169,13 +2154,13 @@
       "doi": "10.5204/mcj.3247",
       "abstract": "Introduction Twitter launched on 21 March 2006 to a largely uncaring public. It remained mostly unknown to all but a self-selecting group of technorati for the following years, until it was plucked from obscurity by the endorsement of U.S. television host Oprah Winfrey. Then at the height of her influence, she famously posted her first, all-caps tweet “HI TWITTERS. THANK YOU FOR A WARM WELCOME. FEELING REALLY 21st CENTURY.” live from her television show on 17 April 2009, with Twitter CEO Ev Will...",
       "tags": [
-        "M/C Journal",
         "Article",
         "social media",
-        "public debate",
         "public sphere",
-        "Twitter",
-        "politics"
+        "public debate",
+        "politics",
+        "M/C Journal",
+        "Twitter"
       ],
       "dateAdded": "2026-04-22T00:00:00Z",
       "status": "to-read",
@@ -2226,13 +2211,13 @@
       "doi": "10.48550/arxiv.2604.19489",
       "abstract": "This paper presents a computational case study that evaluates the capabilities of specialized machine learning models and emerging multimodal large language models for Visual Political Communication (VPC) analysis. Focusing on concentrated visibility in Instagram stories and posts during the 2021 German federal election campaign, we compare the performance of traditional computer vision models (FaceNet512, RetinaFace, Google Cloud Vision) with a multimodal large language model (GPT-4o) in identi...",
       "tags": [
+        "Article",
+        "Computer science",
+        "Cloud computing",
         "German",
         "Politics",
-        "Cloud computing",
-        "Article",
         "arXiv",
-        "Visibility",
-        "Computer science"
+        "Visibility"
       ],
       "dateAdded": "2026-04-21T00:00:00Z",
       "status": "to-read",
@@ -2256,9 +2241,9 @@
       "abstract": "The Project of AI is a world-building endeavor, wherein those who fund and develop AI systems both operate through and seek to sustain networks of power and wealth. As they expand their access to resources and configure our sociotechnical conditions, they benefit from the ways in which a suite of decoys animate scholars, critics, policymakers, journalists, and the public into co-constructing industry-empowering AI futures. Regardless of who constructs or nurtures them, these decoys often create ...",
       "tags": [
         "Article",
-        "cs.CY",
+        "cs.AI",
         "arXiv [cs.CY]",
-        "cs.AI"
+        "cs.CY"
       ],
       "dateAdded": "2026-04-17T00:00:00Z",
       "status": "to-read",
@@ -2416,13 +2401,13 @@
       "doi": "10.1177/20563051261434796",
       "abstract": "This essay reflects on the lived experience of early internet culture to interrogate what has been lost in the transition to today’s platform-dominated online environment. Drawing on autobiographical fieldnotes from the 1990s and early 2000s—Prodigy forums, IRC channels, university bulletin boards, and most centrally LiveJournal—I revisit a period when online communication fostered intimacy, community, and meaningful social ties among strangers and friends alike. LiveJournal, in particular, offe...",
       "tags": [
-        "Politics",
+        "Article",
+        "Sociology",
+        "Fieldnotes",
         "Social media",
         "Social Media + Society",
-        "Article",
-        "The Internet",
-        "Sociology",
-        "Fieldnotes"
+        "Politics",
+        "The Internet"
       ],
       "dateAdded": "2026-04-01T00:00:00Z",
       "status": "to-read",
@@ -2450,7 +2435,7 @@
       ],
       "dateAdded": "2026-03-30T00:00:00Z",
       "status": "to-read",
-      "citationCount": 0,
+      "citationCount": 1,
       "referenceCount": 57,
       "publisher": "SAGE Publications",
       "type": "article",
@@ -2496,9 +2481,9 @@
       "abstract": "Online discussions of science involve complex interactions among experts, news media, and social media users as they interpret and disseminate scientific findings. While prior work has examined these actors in isolation, their interplay in shaping science communication remains poorly understood. Using the COVID-19 pandemic as a case study, we analyze 1.24M tweets and 211k news articles that reference pandemic-related scientific papers. We find that the most influential Twitter accounts in this d...",
       "tags": [
         "Article",
-        "cs.CY",
+        "arXiv [cs.SI]",
         "cs.SI",
-        "arXiv [cs.SI]"
+        "cs.CY"
       ],
       "dateAdded": "2026-03-18T00:00:00Z",
       "status": "to-read",
@@ -2575,9 +2560,9 @@
       "tags": [
         "Article",
         "cs.CL",
-        "arXiv [cs.SI]",
         "cs.CY",
-        "cs.SI"
+        "cs.SI",
+        "arXiv [cs.SI]"
       ],
       "dateAdded": "2026-03-11T00:00:00Z",
       "status": "to-read",
@@ -2680,9 +2665,9 @@
       "abstract": "Community detection in attributed networks faces a fundamental divide: topological algorithms ignore semantic features, while Graph Neural Networks (GNNs) encounter devastating computational bottlenecks. Specifically, GNNs suffer from a Semantic Wall of feature over smoothing in dense or heterophilic networks, and a Systems Wall driven by the O(N^2) memory constraints of pairwise clustering. To dismantle these barriers, we introduce ECHO (Encoding Communities via High order Operators), a scalabl...",
       "tags": [
         "Article",
-        "cs.LG",
+        "Machine Learning with Applications, Volume 25, 100930, 2026",
         "cs.AI",
-        "Machine Learning with Applications, Volume 25, 100930, 2026"
+        "cs.LG"
       ],
       "dateAdded": "2026-02-25T00:00:00Z",
       "status": "to-read",
@@ -2705,22 +2690,22 @@
       "doi": "10.5281/zenodo.18733520",
       "abstract": "Topic modeling has become a widely used unsupervised machine learning method for extracting latent themes from large textual datasets. However, the interpretability of these themes often relies heavily on human judgment, which can limit transparency and reproducibility. Recent advances in large language models (LLMs) and prompt engineering offer new opportunities to enhance the interpretability and scalability of topic modeling outputs. This study presents a hybrid, human-in-the-loop methodologi...",
       "tags": [
-        "Construct (python library)",
-        "large language models",
-        "human-AI",
-        "Interpretability",
-        "Topic model",
-        "Journal of Educational Data Mining",
         "Article",
-        "topic modeling",
         "Computer science",
+        "Construct (python library)",
+        "human-AI",
+        "Journal of Educational Data Mining",
+        "topic modeling",
         "skills assessment",
+        "Conceptualization",
+        "large language models",
         "qualitative analysis",
-        "Conceptualization"
+        "Interpretability",
+        "Topic model"
       ],
       "dateAdded": "2026-02-22T00:00:00Z",
       "status": "to-read",
-      "citationCount": 1,
+      "citationCount": 3,
       "referenceCount": 0,
       "publisher": "Zenodo",
       "type": "article",
@@ -2741,8 +2726,8 @@
         "Article",
         "cs.CL",
         "cs.AI",
-        "arXiv [cs.CL]",
-        "cs.CY"
+        "cs.CY",
+        "arXiv [cs.CL]"
       ],
       "dateAdded": "2026-02-20T00:00:00Z",
       "status": "to-read",
@@ -2766,9 +2751,9 @@
       "abstract": "The model of the attention economy, where content producers compete for the attention of users, relies on two key forces: information supply and demand. This study leverages the feedback loop between these forces to develop a method for detecting and quantifying information voids, i.e., periods in which little or no reliable information is available on a given topic. Using a case study on COVID-19 vaccines rollout in six European countries, and drawing on data from multiple platforms including F...",
       "tags": [
         "Article",
-        "cs.CY",
         "arXiv [cs.CY]",
-        "physics.soc-ph"
+        "physics.soc-ph",
+        "cs.CY"
       ],
       "dateAdded": "2026-02-17T00:00:00Z",
       "status": "to-read",
@@ -2928,36 +2913,6 @@
       "confidenceScore": 0.86
     },
     {
-      "id": "bibtex:Kim2026-wg",
-      "title": "Targeted digital voter suppression efforts likely decrease voter turnout",
-      "authors": [
-        "Young Mie Kim",
-        "Ross Dahlke",
-        "Hyebin Song",
-        "Richard Heinrich"
-      ],
-      "venue": null,
-      "year": 2026,
-      "url": "https://doi.org/10.1073/pnas.2519944123",
-      "doi": "10.1073/pnas.2519944123",
-      "abstract": "In light of continued foreign interference in the US presidential elections, where undisclosed digital voter suppression advertising has been deployed, this study addresses the questions of who is exposed to these ads and whether and how such exposure influences voter turnout. Using a sample that resembles the US voting-age population, the study directly measures each individual’s ad exposure through a user-level real-time ad tracking tool, which is merged with the same individual’s survey respo...",
-      "tags": [
-        "Proceedings of the National Academy of Sciences",
-        "Article",
-        "advertising",
-        "social media",
-        "voter suppression",
-        "foreign election interference",
-        "microtargeting"
-      ],
-      "dateAdded": "2026-02-03T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 2,
-      "referenceCount": 55,
-      "type": "article",
-      "confidenceScore": 0.83
-    },
-    {
       "id": "bibtex:Bouchaud2026-lr",
       "title": "Recommender system in X inadvertently profiles ideological positions of users",
       "authors": [
@@ -2971,9 +2926,9 @@
       "tags": [
         "Article",
         "cs.AI",
-        "arXiv [cs.SI]",
         "cs.CY",
-        "cs.SI"
+        "cs.SI",
+        "arXiv [cs.SI]"
       ],
       "dateAdded": "2026-02-02T00:00:00Z",
       "status": "to-read",
@@ -3025,14 +2980,14 @@
       "doi": "10.17645/mac.11409",
       "abstract": "In an era defined by overlapping global crises, immigration has become a key fault line in what scholars term a “polycrisis.” Within this context, social media platforms serve as digital battlegrounds for competing narratives about immigration, with TikTok occupying a distinct and understudied niche. This article examines how immigration-related content in Canada is framed on TikTok and how the platform’s logic of mimesis and interactivity, grounded in its affordances, shape immigration discours...",
       "tags": [
-        "TikTok",
-        "framing",
-        "immigration",
-        "Polycrisis",
         "affordances",
         "Article",
+        "immigration",
+        "Polycrisis",
+        "digital social resilience",
+        "framing",
         "Media and Communication",
-        "digital social resilience"
+        "TikTok"
       ],
       "dateAdded": "2026-01-28T00:00:00Z",
       "status": "to-read",
@@ -3043,27 +2998,39 @@
       "confidenceScore": 0.8428571428571427
     },
     {
-      "id": "bibtex:Cazzamatta2026-lo",
-      "title": "From moderation to chaos: Meta’s fact-checking and the battle over truth and free speech",
+      "id": "bibtex:Kim2026-wg",
+      "title": "Targeted digital voter suppression efforts likely decrease voter turnout",
       "authors": [
-        "Regina Cazzamatta"
+        "Young Mie Kim",
+        "Ross Dahlke",
+        "Hyebin Song",
+        "Richard James Heinrich"
       ],
-      "venue": "SAGE Publications",
+      "venue": null,
       "year": 2026,
-      "url": "https://doi.org/10.1177/14614448251413687",
-      "doi": "10.1177/14614448251413687",
-      "abstract": "Following Zuckerberg’s decision to terminate third-party fact-checking and his association of fact-checkers with censorship, this article examines how platforms respond to falsehoods post-debunking and explores fact-checkers’ views on effective content moderation, particularly regarding content removal or reduced visibility. A comparative content analysis of 2053 debunking articles by 16 Meta partners across 8 European and Latin American countries reveals that most false content was labeled or r...",
+      "url": "https://doi.org/10.1073/pnas.2519944123",
+      "doi": "10.1073/pnas.2519944123",
+      "abstract": "In light of continued foreign interference in the US presidential elections, where undisclosed digital voter suppression advertising has been deployed, this study addresses the questions of who is exposed to these ads and whether and how such exposure influences voter turnout. Using a sample that resembles the US voting-age population, the study directly measures each individual's ad exposure through a user-level real-time ad tracking tool, which is merged with the same individual's survey respo...",
       "tags": [
         "Article",
-        "New Media &amp; Society"
+        "Proceedings of the National Academy of Sciences",
+        "Political science",
+        "Population",
+        "social media",
+        "Presidential system",
+        "Demographic economics",
+        "foreign election interference",
+        "microtargeting",
+        "Voter turnout",
+        "advertising",
+        "voter suppression"
       ],
-      "dateAdded": "2026-01-27T00:00:00Z",
+      "dateAdded": "2026-01-26T00:00:00Z",
       "status": "to-read",
       "citationCount": 3,
-      "referenceCount": 47,
-      "publisher": "SAGE Publications",
+      "referenceCount": 0,
       "type": "article",
-      "confidenceScore": 0.8999999999999999
+      "confidenceScore": 0.7272727272727272
     },
     {
       "id": "bibtex:Zhao2026-hd",
@@ -3156,18 +3123,18 @@
       "doi": "10.1002/mar.70106",
       "abstract": "Research on misinformation has focused on message content and cognitive bias, overlooking how source type shapes toxic engagement. This study addresses that gap by showing that influencer‐driven misinformation does not merely increase toxicity: it reconfigures its nature and persistence through relational and social influence mechanisms. Drawing on Source Credibility, Parasocial Interaction, and Social Influence theories, we analyse 101 brand‐related misinformation posts (48,821 comments) across...",
       "tags": [
-        "audience polarization",
-        "toxic online discourse",
-        "Misinformation",
-        "digital misinformation",
-        "Cognitive reframing",
-        "Psychology and Marketing",
-        "Credibility",
         "Article",
-        "Influencer marketing",
-        "social media influencers",
         "Internet privacy",
-        "symbolic brand attacks"
+        "Misinformation",
+        "audience polarization",
+        "social media influencers",
+        "Credibility",
+        "Cognitive reframing",
+        "symbolic brand attacks",
+        "Influencer marketing",
+        "Psychology and Marketing",
+        "digital misinformation",
+        "toxic online discourse"
       ],
       "dateAdded": "2026-01-19T00:00:00Z",
       "status": "to-read",
@@ -3192,8 +3159,8 @@
       "abstract": "To what extent is social media research independent from industry influence? Leveraging openly available data, we show that half of the research published in top journals has disclosable ties to industry in the form of prior funding, collaboration, or employment. However, the majority of these ties go undisclosed in the published research. These trends do not arise from broad scientific engagement with industry, but rather from a select group of scientists who maintain long-lasting relationships...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2026-01-16T00:00:00Z",
       "status": "to-read",
@@ -3219,8 +3186,8 @@
       "abstract": "This study provides a systematic comparative analysis of media visibility of different political families during the 2024 European Parliament elections. We analyzed close to 21,500 unique news from leading national outlets in Austria, Germany, Ireland, Poland, and Portugal - countries with diverse political contexts and levels of media trust. Combining computational and human classification, we identified parties, political leaders, and groups from the article's URLs and titles, and clustered th...",
       "tags": [
         "Article",
-        "cs.CY",
-        "arXiv [cs.CY]"
+        "arXiv [cs.CY]",
+        "cs.CY"
       ],
       "dateAdded": "2026-01-09T00:00:00Z",
       "status": "to-read",
@@ -3241,13 +3208,13 @@
       "doi": "10.5210/fm.v31i1.14448",
       "abstract": "This study investigates the dynamics of online political communication on Facebook, focusing on the Facebook posts made by the Norwegian Progress Party and its recent leaders, Siv Jensen and Sylvi Listhaug, over a decade-long period. Answering the call for longitudinal insights into political communication, we utilize a novel hybrid content analysis approach combining large language models (LLMs) and human classification, to assess the sentiment of Facebook posts — categorized as negative, posit...",
       "tags": [
-        "Political Communication",
-        "Facebook",
         "Article",
-        "Content Analysis",
-        "Large Language Models",
+        "Facebook",
+        "Political Communication",
         "Norway",
-        "First Monday"
+        "Content Analysis",
+        "First Monday",
+        "Large Language Models"
       ],
       "dateAdded": "2026-01-08T00:00:00Z",
       "status": "to-read",
@@ -3369,12 +3336,12 @@
       "url": "https://scholar.google.com/scholar?q=Coordinated%20behavior%20on%20far-right%20WhatsApp%20groups",
       "abstract": "Coordination constitutes a fundamental dimension of human existence. The emergence of social media platforms has rendered coordination integral to online human interactions, encompassing those that characterize flourishing online communities and social movements. Simultaneously, coordination remains central to the efficacy of disinformation campaigns, information manipulation, and hate speech dissemination. This study investigates the effects of coordinated behavior (i.e., users characterized by...",
       "tags": [
+        "Article",
+        "Misinformation",
         "WhatsApp",
         "Coordinated behavior",
-        "Information spreading",
         "JIDM",
-        "Article",
-        "Misinformation"
+        "Information spreading"
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
@@ -3522,6 +3489,29 @@
       "type": "article"
     },
     {
+      "id": "bibtex:Annabell2026-ev",
+      "title": "Regulating a floating signifier: Interpretations of “data” in the digital services act researcher access provision",
+      "authors": [
+        "Taylor Annabell"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/29777984261486601",
+      "doi": "10.1177/29777984261486601",
+      "abstract": "The European Union's Digital Services Act promises to disrupt the power held by platform companies to determine how data needed to understand risks is accessed by researchers. Article 40 brings researcher data access into a governance of platforms framework, but how data are conceptualized in this regime is overlooked. This article uses discourse analysis to examine how data are understood in the legal texts, public submissions of feedback during the drafting process and published data catalogs ...",
+      "tags": [
+        "Article",
+        "Media, Technology and Governance"
+      ],
+      "dateAdded": "2026-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 44,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.8999999999999999
+    },
+    {
       "id": "bibtex:Crichton2026-kn",
       "title": "Re-generating hate",
       "authors": [
@@ -3585,16 +3575,16 @@
       "doi": "10.33774/apsa-2026-cdb6x",
       "abstract": "In the 2024 election, the gender gap among young voters widened sharply. To examine the role of podcasts in this pattern, we combine two survey datasets with the first large-scale analysis of political content from leading U.S. podcasts, covering 36,659 episodes in 2024. We introduce and demonstrate the occurrence of gendered media spaces, digital entertainment environments where preferences for masculine or feminine content, rather than political ideology, sort audiences and expose men and wome...",
       "tags": [
-        "gendered media",
-        "2024 election",
-        "APSA Preprints",
-        "podcasts",
-        "Gen Z",
         "Article",
-        "young voting",
-        "incidental exposure",
         "gendered media space",
-        "gender gap"
+        "podcasts",
+        "APSA Preprints",
+        "Gen Z",
+        "incidental exposure",
+        "gender gap",
+        "young voting",
+        "gendered media",
+        "2024 election"
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
@@ -3801,11 +3791,11 @@
       "doi": "10.25358/openscience-15825",
       "abstract": "Published in Pollcom | Year: 2026 | Authors: Bruns, Axel, Vodden, Laura",
       "tags": [
-        "Gutenberg Open Science",
         "Article",
-        "Engineering",
         "Computer science",
-        "Work (physics)"
+        "Work (physics)",
+        "Gutenberg Open Science",
+        "Engineering"
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
@@ -3934,7 +3924,7 @@
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 6,
+      "citationCount": 7,
       "referenceCount": 89,
       "publisher": "SAGE Publications",
       "type": "article",
@@ -4612,6 +4602,29 @@
       "type": "article"
     },
     {
+      "id": "bibtex:Cazzamatta2026-lo",
+      "title": "From moderation to chaos: Meta’s fact-checking and the battle over truth and free speech",
+      "authors": [
+        "Regina Cazzamatta"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/14614448251413687",
+      "doi": "10.1177/14614448251413687",
+      "abstract": "Following Zuckerberg’s decision to terminate third-party fact-checking and his association of fact-checkers with censorship, this article examines how platforms respond to falsehoods post-debunking and explores fact-checkers’ views on effective content moderation, particularly regarding content removal or reduced visibility. A comparative content analysis of 2053 debunking articles by 16 Meta partners across 8 European and Latin American countries reveals that most false content was labeled or r...",
+      "tags": [
+        "Article",
+        "New Media &amp; Society"
+      ],
+      "dateAdded": "2026-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 6,
+      "referenceCount": 47,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.8999999999999999
+    },
+    {
       "id": "bibtex:Balluff2026-bv",
       "title": "The Austrian political advertisement scandal: Patterns of “journalism for sale”",
       "authors": [
@@ -4769,10 +4782,10 @@
       "doi": "10.3390/fi18020073",
       "abstract": "Generative AI (GenAI) now produces text, images, audio, and video that can be perceptually convincing at scale and at negligible marginal cost. While public debate often frames the associated harms as \"deepfakes\" or incremental extensions of misinformation and fraud, this view misses a broader socio-technical shift: GenAI enables synthetic realities; coherent, interactive, and potentially personalized information environments in which content, identity, and social interaction are jointly manufac...",
       "tags": [
-        "Future Internet, 18(2), 73, 2026",
         "Article",
-        "cs.AI",
+        "Future Internet, 18(2), 73, 2026",
         "cs.HC",
+        "cs.AI",
         "cs.CY"
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
@@ -4781,6 +4794,33 @@
       "referenceCount": 0,
       "type": "article",
       "confidenceScore": 0.7999999999999999
+    },
+    {
+      "id": "bibtex:Dubey2026-bl",
+      "title": "Investigating perceived trust and utility of balanced news chatbots among individuals with varying conspiracy beliefs",
+      "authors": [
+        "Shreya Dubey",
+        "Paul E. Ketelaar",
+        "Tilman Dingler",
+        "Hannah K. Peetz",
+        "Hein T. van Schie"
+      ],
+      "venue": "Elsevier BV",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.chb.2026.108920",
+      "doi": "10.1016/j.chb.2026.108920",
+      "abstract": "Published in Comput. Human Behav. | Year: 2026 | Authors: Dubey, Shreya, Ketelaar, Paul E, Dingler, Tilman, Peetz, Hannah K, van Schie, Hein T",
+      "tags": [
+        "Article",
+        "Computers in Human Behavior"
+      ],
+      "dateAdded": "2026-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 3,
+      "referenceCount": 65,
+      "publisher": "Elsevier BV",
+      "type": "article",
+      "confidenceScore": 0.8374999999999999
     },
     {
       "id": "bibtex:Voelkel2026-lc",
@@ -4830,6 +4870,30 @@
       "confidenceScore": 0.809375
     },
     {
+      "id": "bibtex:Bouchafra2026-ts",
+      "title": "‘My Europe Builds Walls’: A cross-platform visual analysis of the Sweden Democrats’ 2024 EU election campaign",
+      "authors": [
+        "Salma Bouchafra",
+        "Mathilda Åkerlund"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/14614448251408336",
+      "doi": "10.1177/14614448251408336",
+      "abstract": "This article examines the visual securitising discourse of Sweden Democrats (SD) through a qualitatively centred analysis of the party’s 2024 European Union (EU) election campaign and its official election slogan ‘My Europe Builds Walls: Against Immigration, Against Criminal Gangs, Against Islamists’. Through a comparative, cross-platform multimodal critical discourse analysis (MCDA) of SD’s posts on Facebook, X and TikTok, this article explores the differences in campaign content across platfor...",
+      "tags": [
+        "Article",
+        "New Media &amp; Society"
+      ],
+      "dateAdded": "2026-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 108,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.86
+    },
+    {
       "id": "bibtex:Rieder2026-pp",
       "title": "The Tate-space on YouTube: Ambient ideology and the limits of platform moderation",
       "authors": [
@@ -4855,57 +4919,6 @@
       "confidenceScore": 0.8428571428571427
     },
     {
-      "id": "bibtex:Bouchafra2026-ts",
-      "title": "‘My Europe Builds Walls’: A cross-platform visual analysis of the Sweden Democrats’ 2024 EU election campaign",
-      "authors": [
-        "Salma Bouchafra",
-        "Mathilda Åkerlund"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2026,
-      "url": "https://doi.org/10.1177/14614448251408336",
-      "doi": "10.1177/14614448251408336",
-      "abstract": "This article examines the visual securitising discourse of Sweden Democrats (SD) through a qualitatively centred analysis of the party’s 2024 European Union (EU) election campaign and its official election slogan ‘My Europe Builds Walls: Against Immigration, Against Criminal Gangs, Against Islamists’. Through a comparative, cross-platform multimodal critical discourse analysis (MCDA) of SD’s posts on Facebook, X and TikTok, this article explores the differences in campaign content across platfor...",
-      "tags": [
-        "Article",
-        "New Media &amp; Society"
-      ],
-      "dateAdded": "2026-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 108,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.86
-    },
-    {
-      "id": "bibtex:Dubey2026-bl",
-      "title": "Investigating perceived trust and utility of balanced news chatbots among individuals with varying conspiracy beliefs",
-      "authors": [
-        "Shreya Dubey",
-        "Paul E. Ketelaar",
-        "Tilman Dingler",
-        "Hannah K. Peetz",
-        "Hein T. van Schie"
-      ],
-      "venue": "Elsevier BV",
-      "year": 2026,
-      "url": "https://doi.org/10.1016/j.chb.2026.108920",
-      "doi": "10.1016/j.chb.2026.108920",
-      "abstract": "Published in Comput. Human Behav. | Year: 2026 | Authors: Dubey, Shreya, Ketelaar, Paul E, Dingler, Tilman, Peetz, Hannah K, van Schie, Hein T",
-      "tags": [
-        "Article",
-        "Computers in Human Behavior"
-      ],
-      "dateAdded": "2026-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 3,
-      "referenceCount": 65,
-      "publisher": "Elsevier BV",
-      "type": "article",
-      "confidenceScore": 0.8374999999999999
-    },
-    {
       "id": "bibtex:Lieu2025-nl",
       "title": "Testing the impact of fallacies and contrarian claims in climate change misinformation",
       "authors": [
@@ -4919,13 +4932,13 @@
       "doi": "10.1111/bjop.70049",
       "abstract": "Abstract Climate misinformation reduces public acceptance of climate change and undermines support for mitigation policies. This study explored the impact of different types of climate misinformation, examining through content‐based and logic‐based frameworks. The content‐based framework was based on a taxonomy of contrarian claims consisting of five categories—it's not real, it's not us, it's not bad, climate solutions won't work and scientists are not reliable. The logic‐based framework examin...",
       "tags": [
-        "misinformation",
-        "British Journal of Psychology",
         "Article",
+        "misinformation",
         "social media",
+        "reasoning fallacies",
+        "British Journal of Psychology",
         "virality",
-        "veracity",
-        "reasoning fallacies"
+        "veracity"
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
@@ -4956,7 +4969,7 @@
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 5,
+      "citationCount": 6,
       "referenceCount": 67,
       "publisher": "SAGE Publications",
       "type": "article",
@@ -4988,32 +5001,6 @@
       "confidenceScore": 0.86
     },
     {
-      "id": "bibtex:Humprecht2025-ml",
-      "title": "Advancing the study of political misinformation across countries and platforms—introduction to the special issue",
-      "authors": [
-        "Edda Humprecht",
-        "Sebastián Valenzuela",
-        "Frank Esser",
-        "Edson Tandoc"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2026,
-      "url": "https://doi.org/10.1177/19401612251327530",
-      "doi": "10.1177/19401612251327530",
-      "abstract": "The global spread of political misinformation poses serious challenges to democracies, eroding trust and distorting public discourse. However, research has largely focused on WEIRD countries—Western, Educated, Industrialized, Rich, and Democratic—limiting our understanding of how misinformation operates across diverse political, cultural, and technological contexts. This special issue addresses these gaps through comparative, cross-platform, and interdisciplinary perspectives. The articles explo...",
-      "tags": [
-        "Article",
-        "The International Journal of Press/Politics"
-      ],
-      "dateAdded": "2026-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 8,
-      "referenceCount": 24,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8333333333333333
-    },
-    {
       "id": "bibtex:Tornberg2025-ir",
       "title": "When do parties lie? Misinformation and radical-right populism across 26 countries",
       "authors": [
@@ -5031,32 +5018,8 @@
       ],
       "dateAdded": "2026-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 32,
+      "citationCount": 35,
       "referenceCount": 69,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.86
-    },
-    {
-      "id": "bibtex:Nenno2025-xa",
-      "title": "All the (fake) news that’s fit to share? News values in perceived misinformation across twenty-four countries",
-      "authors": [
-        "Sami Nenno",
-        "Cornelius Puschmann"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2026,
-      "url": "https://doi.org/10.1177/19401612241311893",
-      "doi": "10.1177/19401612241311893",
-      "abstract": "While there is a strong scholarly interest surrounding the content of political misinformation online, much of this research concerns misinformation in Western, Educated, Industrialized, Rich and Democratic (WEIRD) countries. Although such research has investigated the topical and stylistic characteristics of misinformation, its findings are frequently not interpreted systematically in relation to properties that journalists rely on to capture the attention of audiences, that is, in relation to ...",
-      "tags": [
-        "Article",
-        "The International Journal of Press/Politics"
-      ],
-      "dateAdded": "2026-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 3,
-      "referenceCount": 65,
       "publisher": "SAGE Publications",
       "type": "article",
       "confidenceScore": 0.86
@@ -5101,9 +5064,9 @@
       "abstract": "In the era of widespread online content consumption, effective detection of coordinated efforts is crucial for mitigating potential threats arising from information manipulation. Despite advances in isolating inauthentic and automated actors, the actions of individual accounts involved in influence campaigns may not stand out as anomalous if analyzed independently of the coordinated group. Given the collaborative nature of information operations, coordinated campaigns are better characterized by...",
       "tags": [
         "Article",
-        "cs.CY",
+        "arXiv [cs.SI]",
         "cs.SI",
-        "arXiv [cs.SI]"
+        "cs.CY"
       ],
       "dateAdded": "2025-12-22T00:00:00Z",
       "status": "to-read",
@@ -5131,9 +5094,9 @@
       "abstract": "The Digital Services Act (DSA) introduced by the European Union in 2022 offers a landmark framework for platform transparency, with Article 40 enabling vetted researchers to access data from major online platforms. Yet significant legal, technical, and organizational barriers still hinder effective research on systemic online risks. This piece outlines the key challenges emerging from the Article 40 process and proposes practical measures to ensure that the DSA fulfills its transparency and acco...",
       "tags": [
         "Article",
-        "cs.CY",
+        "cs.SI",
         "arXiv [cs.CY]",
-        "cs.SI"
+        "cs.CY"
       ],
       "dateAdded": "2025-12-16T00:00:00Z",
       "status": "to-read",
@@ -5166,7 +5129,7 @@
       ],
       "dateAdded": "2025-12-11T00:00:00Z",
       "status": "to-read",
-      "citationCount": 48,
+      "citationCount": 51,
       "referenceCount": 58,
       "publisher": "Springer Science and Business Media LLC",
       "type": "article",
@@ -5187,8 +5150,8 @@
       "abstract": "Algorithmic effects on social media platforms have come under recent scrutiny, with several studies reporting that right-leaning accounts tend to receive more exposure. In this paper, we expand upon this body of work using data collected from user feeds after Twitter's change of ownership but before its re-branding to X. We replicate findings from prior work regarding the increased exposure of right-leaning accounts to wider audiences in algorithmically curated compared to reverse-chronological ...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2025-12-05T00:00:00Z",
       "status": "to-read",
@@ -5228,35 +5191,6 @@
       "publisher": "American Association for the Advancement of Science (AAAS)",
       "type": "article",
       "confidenceScore": 0.8130434782608695
-    },
-    {
-      "id": "bibtex:Matias2025-px",
-      "title": "How public involvement can improve the science of AI",
-      "authors": [
-        "J. Nathan Matias",
-        "Megan Price"
-      ],
-      "venue": "Proceedings of the National Academy of Sciences",
-      "year": 2025,
-      "url": "https://doi.org/10.1073/pnas.2421111122",
-      "doi": "10.1073/pnas.2421111122",
-      "abstract": "As AI systems from decision-making algorithms to generative AI are deployed more widely, computer scientists and social scientists alike are being called on to provide trustworthy quantitative evaluations of AI safety and reliability. These calls have included demands from affected parties to be given a seat at the table of AI evaluation. What, if anything, can public involvement add to the science of AI? In this perspective, we summarize the sociotechnical challenge of evaluating AI systems, wh...",
-      "tags": [
-        "Proceedings of the National Academy of Sciences",
-        "policy",
-        "AI",
-        "participatory research",
-        "Article",
-        "citizen science",
-        "evaluation"
-      ],
-      "dateAdded": "2025-12-02T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 10,
-      "referenceCount": 172,
-      "publisher": "Proceedings of the National Academy of Sciences",
-      "type": "article",
-      "confidenceScore": 0.85
     },
     {
       "id": "bibtex:Sarmiento2025-as",
@@ -5326,9 +5260,9 @@
       "tags": [
         "Article",
         "cs.CL",
-        "arXiv [cs.CL]",
+        "cs.IR",
         "cs.CY",
-        "cs.IR"
+        "arXiv [cs.CL]"
       ],
       "dateAdded": "2025-11-24T00:00:00Z",
       "status": "to-read",
@@ -5336,6 +5270,40 @@
       "referenceCount": 0,
       "type": "article",
       "confidenceScore": 0.7272727272727272
+    },
+    {
+      "id": "bibtex:Matias2025-px",
+      "title": "How public involvement can improve the science of AI",
+      "authors": [
+        "J. Nathan Matias",
+        "Megan Price"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "year": 2025,
+      "url": "https://doi.org/10.1073/pnas.2421111122",
+      "doi": "10.1073/pnas.2421111122",
+      "abstract": "As AI systems from decision-making algorithms to generative AI are deployed more widely, computer scientists and social scientists alike are being called on to provide trustworthy quantitative evaluations of AI safety and reliability. These calls have included demands from affected parties to be given a seat at the table of AI evaluation. What, if anything, can public involvement add to the science of AI? In this perspective, we summarize the sociotechnical challenge of evaluating AI systems, wh...",
+      "tags": [
+        "Article",
+        "Proceedings of the National Academy of Sciences",
+        "Trustworthiness",
+        "Citizen science",
+        "evaluation",
+        "Context (archaeology)",
+        "AI",
+        "policy",
+        "citizen science",
+        "Sociotechnical system",
+        "participatory research",
+        "Citizen journalism"
+      ],
+      "dateAdded": "2025-11-14T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 18,
+      "referenceCount": 0,
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "type": "article",
+      "confidenceScore": 0.75
     },
     {
       "id": "bibtex:Triedman2025-uy",
@@ -5350,8 +5318,8 @@
       "abstract": "Elon Musk released Grokipedia on 27 October 2025 to provide an alternative to Wikipedia, the crowdsourced online encyclopedia. In this paper, we provide the first comprehensive analysis of Grokipedia and compare it to a dump of Wikipedia, with a focus on article similarity and citation practices. Although Grokipedia articles are much longer than their corresponding English Wikipedia articles, we find that much of Grokipedia's content (including both articles with and without Creative Commons lic...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2025-11-12T00:00:00Z",
       "status": "to-read",
@@ -5372,18 +5340,23 @@
       "year": 2025,
       "url": "https://doi.org/10.4324/9781003628088-6",
       "doi": "10.4324/9781003628088-6",
-      "abstract": "Year: 2025 | Authors: FitzGerald, Katherine M, Whelan-Shamy, Daniel, Graham, Timothy",
+      "abstract": "This chapter introduces the concepts of conspiratorial publics and conspiratorial canon within the context of Strategic Digital Information Operations (SDIOs) as a framework that will allow scholars to better understand the extensive communities of conspiracy theorists and their user practices that are persistently present in online environments. Conspiratorial publics involve networks of individuals who collectively work to promote conspiratorial narratives on digital platforms, and do so throu...",
       "tags": [
+        "Routledge eBooks",
+        "Context (archaeology)",
+        "Appropriation",
+        "Publics",
         "Inbook",
-        "Authoritarian Actors and Strategic Digital Information Operations"
+        "Politics",
+        "Narrative"
       ],
       "dateAdded": "2025-11-05T00:00:00Z",
       "status": "to-read",
-      "citationCount": 0,
+      "citationCount": 1,
       "referenceCount": 0,
       "publisher": "Routledge",
       "type": "inbook",
-      "confidenceScore": 0.8374999999999999
+      "confidenceScore": 0.7374999999999999
     },
     {
       "id": "bibtex:Orlando2025-ul",
@@ -5404,8 +5377,8 @@
       "abstract": "Generative agents are rapidly advancing in sophistication, raising urgent questions about how they might coordinate when deployed in online ecosystems. This is particularly consequential in information operations (IOs), influence campaigns that aim to manipulate public opinion on social media. While traditional IOs have been orchestrated by human operators and relied on manually crafted tactics, agentic AI promises to make campaigns more automated, adaptive, and difficult to detect. This work pr...",
       "tags": [
         "Article",
-        "cs.MA",
-        "WWW '26: Proceedings of the ACM Web Conference 2026"
+        "WWW '26: Proceedings of the ACM Web Conference 2026",
+        "cs.MA"
       ],
       "dateAdded": "2025-10-28T00:00:00Z",
       "status": "to-read",
@@ -5430,8 +5403,8 @@
       "tags": [
         "Article",
         "cs.HC",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2025-10-22T00:00:00Z",
       "status": "to-read",
@@ -5459,7 +5432,7 @@
       ],
       "dateAdded": "2025-10-18T00:00:00Z",
       "status": "to-read",
-      "citationCount": 8,
+      "citationCount": 9,
       "referenceCount": 49,
       "publisher": "Association for Computing Machinery (ACM)",
       "type": "article",
@@ -5537,8 +5510,8 @@
       "doi": "10.3233/faia250576",
       "abstract": "The growing popularity of social media platforms such as X, Instagram, TikTok, and, more recently, Bluesky, has led to an increase in fake data and misinformation. Although fact checking is essential, misinformation is often perceived as true when a post goes viral. Viralization is frequently driven by coordinated activity. While organic coordination can exist, the presence of coordinated bot networks poses a significant threat to information integrity. This paper focuses on real time detection ...",
       "tags": [
-        "Inbook",
-        "Frontiers in Artificial Intelligence and Applications"
+        "Frontiers in Artificial Intelligence and Applications",
+        "Inbook"
       ],
       "dateAdded": "2025-09-22T00:00:00Z",
       "status": "to-read",
@@ -5547,6 +5520,38 @@
       "publisher": "IOS Press",
       "type": "inbook",
       "confidenceScore": 0.8374999999999999
+    },
+    {
+      "id": "bibtex:Arminio2025-tw",
+      "title": "Leveraging VLLMs for visual clustering: Image-to-text mapping shows increased semantic capabilities and interpretability",
+      "authors": [
+        "Luigi Arminio",
+        "Matteo Magnani",
+        "Matías Piqueras",
+        "Luca Rossi",
+        "Alexandra Segerberg"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://doi.org/10.1177/08944393251376703",
+      "doi": "10.1177/08944393251376703",
+      "abstract": "As visual content becomes increasingly prominent on social media, automated image categorization is vital for computational social science efforts to identify emerging visual themes and narratives in online debates. However, the methods based on convolutional neural networks (CNNs) currently used in the field are unable to fully capture the connotative meaning of images, and struggle to produce easily interpretable clusters. In response to these challenges, we test an approach that leverages the...",
+      "tags": [
+        "Article",
+        "Computer science",
+        "Categorization",
+        "Social Science Computer Review",
+        "Interpretability",
+        "Convolutional neural network",
+        "Artificial intelligence"
+      ],
+      "dateAdded": "2025-09-19T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 12,
+      "referenceCount": 0,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.7272727272727272
     },
     {
       "id": "bibtex:Donovan2025-ws",
@@ -5587,15 +5592,15 @@
       "doi": "10.17645/mac.10733",
       "abstract": "Technology has reshaped political communication, allowing fake engagement to drive real influence in the democratic process. Hyperactive social media users, who are over-proportionally active in relation to the mean, are the new political activists, spreading partisan content at scale on social media platforms. Using The Authenticity Matrix tool, this study revealed Facebook accounts of hyperactive users exhibiting inauthentic behaviour that were used during the electoral campaign (May 10, 2024,...",
       "tags": [
-        "political communication",
-        "manipulation",
-        "Facebook",
-        "fake accounts",
         "Article",
         "social media",
-        "Meta",
-        "inauthentic behavior",
+        "Facebook",
         "election campaign",
+        "inauthentic behavior",
+        "political communication",
+        "Meta",
+        "fake accounts",
+        "manipulation",
         "Media and Communication"
       ],
       "dateAdded": "2025-09-04T00:00:00Z",
@@ -5605,6 +5610,38 @@
       "publisher": "Cogitatio",
       "type": "article",
       "confidenceScore": 0.8272727272727272
+    },
+    {
+      "id": "bibtex:Song2025-yh",
+      "title": "The spread of pro- and anti-vaccine views by coordinated communities on facebook during COVID-19 pandemic",
+      "authors": [
+        "Yunya Song",
+        "Yin Zhang",
+        "Sheng Zou",
+        "Xian Yang",
+        "Qintao Huang"
+      ],
+      "venue": "Springer Science and Business Media LLC",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s42001-025-00401-y",
+      "doi": "10.1007/s42001-025-00401-y",
+      "abstract": "The widespread dissemination of problematic vaccine-related content during the COVID-19 pandemic has posed serious challenges to public health and eroded institutional trust. This study investigates the interplay between manipulative social media actors, coordinated behaviors, and misleading information by analyzing coordinated link sharing behavior (CLSB) on Facebook in the United Kingdom and the United States. Drawing on a dataset of 3,469,719 public Facebook posts, we examine whether anti-vac...",
+      "tags": [
+        "Article",
+        "Coronavirus disease 2019 (COVID-19)",
+        "Pandemic",
+        "Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)",
+        "Journal of Computational Social Science",
+        "Virology",
+        "2019-20 coronavirus outbreak"
+      ],
+      "dateAdded": "2025-08-31T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 7,
+      "referenceCount": 0,
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "article",
+      "confidenceScore": 0.7272727272727272
     },
     {
       "id": "bibtex:McNally2025-dn",
@@ -5624,7 +5661,7 @@
       ],
       "dateAdded": "2025-08-09T00:00:00Z",
       "status": "to-read",
-      "citationCount": 10,
+      "citationCount": 11,
       "referenceCount": 81,
       "publisher": "Informa UK Limited",
       "type": "article",
@@ -5640,18 +5677,23 @@
       "year": 2025,
       "url": "https://doi.org/10.1080/19331681.2025.2540822",
       "doi": "10.1080/19331681.2025.2540822",
-      "abstract": "Published in J. Inf. Technol. Politics | Year: 2025 | Authors: Kuznetsova, Daria",
+      "abstract": "Today, autocracies widely use information communication technologies as tools for digital repression and information control online. I build on the framework of digital repression and use principles of Russia’s disinformation dissemination and social network approaches to investigate the strategies that state and pro-government actors employ in digital communication spaces. Using a unique dataset, I investigate the activity of state and pro-government agents, in comparison to opposition and neut...",
       "tags": [
         "Article",
-        "Journal of Information Technology &amp; Politics"
+        "Political science",
+        "Economic system",
+        "Political economy",
+        "Government (linguistics)",
+        "Journal of Information Technology & Politics",
+        "Computer security"
       ],
       "dateAdded": "2025-07-29T00:00:00Z",
       "status": "to-read",
       "citationCount": 3,
-      "referenceCount": 47,
+      "referenceCount": 0,
       "publisher": "Informa UK Limited",
       "type": "article",
-      "confidenceScore": 0.8999999999999999
+      "confidenceScore": 0.7999999999999999
     },
     {
       "id": "bibtex:Mannocci2025-ig",
@@ -5669,12 +5711,12 @@
       "abstract": "Coordinated online behavior, which spans from beneficial collective actions to harmful manipulation such as disinformation campaigns, has become a key focus in digital ecosystem analysis. Traditional methods often rely on monomodal approaches, focusing on single types of interactions like co-retweets or co-hashtags, or consider multiple modalities independently of each other. However, these approaches may overlook the complex dynamics inherent in multimodal coordination. This study compares diff...",
       "tags": [
         "Article",
-        "cs.AI",
         "cs.HC",
-        "arXiv [cs.SI]",
+        "cs.AI",
+        "cs.LG",
         "cs.CY",
         "cs.SI",
-        "cs.LG"
+        "arXiv [cs.SI]"
       ],
       "dateAdded": "2025-07-16T00:00:00Z",
       "status": "to-read",
@@ -5682,6 +5724,35 @@
       "referenceCount": 0,
       "type": "article",
       "confidenceScore": 0.7272727272727272
+    },
+    {
+      "id": "bibtex:Meher2025-qb",
+      "title": "ConflLlama: Domain-specific adaptation of large language models for conflict event classification",
+      "authors": [
+        "Shreyas Meher",
+        "Patrick T. Brandt"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://doi.org/10.1177/20531680251356282",
+      "doi": "10.1177/20531680251356282",
+      "abstract": "We present ConflLlama, demonstrating how efficient fine-tuning of large language models can advance automated classification tasks in political science research. While classification of political events has traditionally relied on manual coding or rigid rule-based systems, modern language models offer the potential for more nuanced, context-aware analysis. However, deploying these models requires overcoming significant technical and resource barriers. We demonstrate how to adapt open-source lang...",
+      "tags": [
+        "Article",
+        "Research & Politics",
+        "Computer science",
+        "Domain (mathematical analysis)",
+        "Domain adaptation",
+        "Event (particle physics)",
+        "Adaptation (eye)"
+      ],
+      "dateAdded": "2025-07-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 8,
+      "referenceCount": 0,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.7428571428571428
     },
     {
       "id": "bibtex:Rieder2025-ju",
@@ -5697,11 +5768,11 @@
       "doi": "10.1080/1369118X.2025.2591767",
       "abstract": "This paper critically audits the search endpoint of YouTube's Data API (v3), a common tool for academic research. Through systematic weekly searches over six months using eleven queries, we identify major limitations regarding completeness, representativeness, consistency, and bias. Our findings reveal substantial differences between ranking parameters like relevance and date in terms of video recall and precision, with relevance often retrieving numerous off-topic videos. We also observe severe...",
       "tags": [
-        "Information, Communication and Society, 1-20",
         "Article",
         "cs.HC",
-        "cs.SI",
-        "cs.IR"
+        "cs.IR",
+        "Information, Communication and Society, 1-20",
+        "cs.SI"
       ],
       "dateAdded": "2025-06-13T00:00:00Z",
       "status": "to-read",
@@ -5751,8 +5822,8 @@
       "abstract": "Following the Digital Services Act of 2023, which requires Very Large Online Platforms (VLOPs) and Very Large Online Search Engines (VLOSEs) to facilitate data accessibility for independent research, TikTok augmented its Research API access within Europe in July 2023. This action was intended to ensure compliance with the DSA, bolster transparency, and address systemic risks. Nonetheless, research findings reveal that despite this expansion, notable limitations and inconsistencies persist within...",
       "tags": [
         "Article",
-        "cs.CY",
-        "arXiv [cs.CY]"
+        "arXiv [cs.CY]",
+        "cs.CY"
       ],
       "dateAdded": "2025-06-11T00:00:00Z",
       "status": "to-read",
@@ -5879,9 +5950,9 @@
       "abstract": "Political discourse has grown increasingly fragmented across different social platforms, making it challenging to trace how narratives spread and evolve within such a fragmented information ecosystem. Reconstructing social graphs and information diffusion networks is challenging, and available strategies typically depend on platform-specific features and behavioral signals which are often incompatible across systems and increasingly restricted. To address these challenges, we present a platform-...",
       "tags": [
         "Article",
+        "cs.SI",
         "cs.CY",
-        "Proceedings of the International AAAI Conference on Web and Social Media, 20(1), 851-873, 2026",
-        "cs.SI"
+        "Proceedings of the International AAAI Conference on Web and Social Media, 20(1), 851-873, 2026"
       ],
       "dateAdded": "2025-05-22T00:00:00Z",
       "status": "to-read",
@@ -5908,8 +5979,8 @@
       "abstract": "Detecting coordinated inauthentic behavior (CIB) is central to the study of online influence operations. However, most methods focus on text-centric platforms, leaving video-first ecosystems like TikTok largely unexplored. To address this gap, we develop and evaluate a computational framework for detecting CIB on TikTok, leveraging a network-based approach adapted to the platform's unique content and interaction structures. Building on existing approaches, we construct user similarity networks b...",
       "tags": [
         "Article",
-        "cs.SI",
-        "Proceedings of the International AAAI Conference on Web and Social Media, 20(1), 1533-1550, 2026"
+        "Proceedings of the International AAAI Conference on Web and Social Media, 20(1), 1533-1550, 2026",
+        "cs.SI"
       ],
       "dateAdded": "2025-05-16T00:00:00Z",
       "status": "to-read",
@@ -5932,8 +6003,8 @@
       "abstract": "News sharing on digital platforms shapes the digital spaces millions of users navigate. Trace data from these platforms also enables researchers to study online news circulation. In this context, research on the types of news shared by users of differential political leaning has received considerable attention. We argue that most existing approaches (i) rely on an overly simplified measurement of political leaning, (ii) consider only the outlet level in their analyses, and/or (iii) study news ci...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2025-05-13T00:00:00Z",
       "status": "to-read",
@@ -5959,46 +6030,19 @@
       "doi": "10.1038/s41598-025-00233-w",
       "abstract": "Malicious actors regularly attempt to manipulate social media using coordinated posting. Many existing methods for detecting this coordination, though, have relied primarily on post-timing, which is trivially easy to change. In this paper, we make a significant methodological advancement in coordination detection, leveraging highly regular statistical patterns in the speed and frequency of sharing. We apply and validate this approach on Facebook, using 11.2 million link posts from a list of 16,1...",
       "tags": [
-        "Coordination",
+        "Article",
         "Facebook",
+        "Coordination",
         "Social media",
-        "Scientific Reports",
-        "Article"
+        "Scientific Reports"
       ],
       "dateAdded": "2025-05-05T00:00:00Z",
       "status": "to-read",
-      "citationCount": 7,
+      "citationCount": 8,
       "referenceCount": 33,
       "publisher": "Springer Science and Business Media LLC",
       "type": "article",
       "confidenceScore": 0.8214285714285714
-    },
-    {
-      "id": "bibtex:Votta2025-xz",
-      "title": "The cost of reach: Testing the role of ad delivery algorithms in online political campaigns",
-      "authors": [
-        "Fabio Votta",
-        "Tom Dobber",
-        "Benjamin Guinaudeau",
-        "Natali Helberger",
-        "Claes de Vreese"
-      ],
-      "venue": "Informa UK Limited",
-      "year": 2025,
-      "url": "https://doi.org/10.1080/10584609.2024.2439317",
-      "doi": "10.1080/10584609.2024.2439317",
-      "abstract": "Published in Polit. Commun. | Year: 2025 | Authors: Votta, Fabio, Dobber, Tom, Guinaudeau, Benjamin, Helberger, Natali, de Vreese, Claes",
-      "tags": [
-        "Article",
-        "Political Communication"
-      ],
-      "dateAdded": "2025-05-04T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 5,
-      "referenceCount": 64,
-      "publisher": "Informa UK Limited",
-      "type": "article",
-      "confidenceScore": 0.85
     },
     {
       "id": "bibtex:Moran2025-qn",
@@ -6015,12 +6059,12 @@
       "doi": "10.1145/3706598.3713662",
       "abstract": "Year: 2025 | Authors: Moran, Rachel Elizabeth, Schafer, Joseph, Bayar, Mert, Starbird, Kate",
       "tags": [
-        "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
-        "Inproceedings"
+        "Inproceedings",
+        "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems"
       ],
       "dateAdded": "2025-04-26T00:00:00Z",
       "status": "to-read",
-      "citationCount": 21,
+      "citationCount": 23,
       "referenceCount": 72,
       "publisher": "ACM",
       "type": "inproceedings",
@@ -6043,8 +6087,8 @@
         "Article",
         "cs.CL",
         "cs.AI",
-        "arXiv [cs.CL]",
-        "cs.CY"
+        "cs.CY",
+        "arXiv [cs.CL]"
       ],
       "dateAdded": "2025-03-29T00:00:00Z",
       "status": "to-read",
@@ -6068,17 +6112,17 @@
       "doi": "10.1093/pnasnexus/pgaf106",
       "abstract": "Abstract This article has been retracted. Please see this notice for details: https://doi.org/10.1093/pnasnexus/pgag137.",
       "tags": [
-        "PNAS Nexus",
-        "tertius iungens",
-        "social networks",
+        "amplification",
         "Article",
-        "social media",
+        "tertius iungens",
         "triad transitivity",
-        "amplification"
+        "social media",
+        "PNAS Nexus",
+        "social networks"
       ],
       "dateAdded": "2025-03-27T00:00:00Z",
       "status": "to-read",
-      "citationCount": 1,
+      "citationCount": 2,
       "referenceCount": 82,
       "publisher": "Oxford University Press (OUP)",
       "type": "article",
@@ -6099,15 +6143,15 @@
       "url": "http://arxiv.org/abs/2503.20960v3",
       "abstract": "Automated frame analysis of political communication is a popular task in computational social science that is used to study how authors select aspects of a topic to frame its reception. So far, such studies have been narrow, in that they use a fixed set of pre-defined frames and focus only on the text, ignoring the visual contexts in which those texts appear. Especially for framing in the news, this leaves out valuable information about editorial choices, which include not just the written artic...",
       "tags": [
-        "Computation and Language (cs.CL)",
-        "FOS: Computer and information sciences",
-        "Machine Learning (cs.LG)",
+        "cs.CL",
         "Computers and Society (cs.CY)",
         "cs.LG",
-        "cs.CL",
-        "arXiv [cs.CL]",
         "cs.CY",
-        "Misc"
+        "Machine Learning (cs.LG)",
+        "FOS: Computer and information sciences",
+        "arXiv [cs.CL]",
+        "Misc",
+        "Computation and Language (cs.CL)"
       ],
       "dateAdded": "2025-03-26T00:00:00Z",
       "status": "to-read",
@@ -6116,6 +6160,65 @@
       "publisher": "arXiv",
       "type": "misc",
       "confidenceScore": 0.7272727272727272
+    },
+    {
+      "id": "bibtex:Humprecht2025-ml",
+      "title": "Advancing the study of political misinformation across countries and platforms—introduction to the special issue",
+      "authors": [
+        "Edda Humprecht",
+        "Sebastián Valenzuela",
+        "Frank Esser",
+        "Edson C. Tandoc"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://doi.org/10.1177/19401612251327530",
+      "doi": "10.1177/19401612251327530",
+      "abstract": "The global spread of political misinformation poses serious challenges to democracies, eroding trust and distorting public discourse. However, research has largely focused on WEIRD countries—Western, Educated, Industrialized, Rich, and Democratic—limiting our understanding of how misinformation operates across diverse political, cultural, and technological contexts. This special issue addresses these gaps through comparative, cross-platform, and interdisciplinary perspectives. The articles explo...",
+      "tags": [
+        "Article",
+        "Political science",
+        "Misinformation",
+        "The International Journal of Press/Politics",
+        "Data science",
+        "Politics"
+      ],
+      "dateAdded": "2025-03-22T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 11,
+      "referenceCount": 0,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.73
+    },
+    {
+      "id": "bibtex:Bennett2025-xs",
+      "title": "Platforms, politics, and the crisis of democracy: Connective action and the rise of illiberalism",
+      "authors": [
+        "W. Lance Bennett",
+        "Steven G. Livingston"
+      ],
+      "venue": "Cambridge University Press (CUP)",
+      "year": 2025,
+      "url": "https://doi.org/10.1017/s1537592724002123",
+      "doi": "10.1017/s1537592724002123",
+      "abstract": "Democratic backsliding, the slow erosion of institutions, processes, and norms, has become more pronounced in many nations. Most scholars point to the role of parties, leaders, and institutional changes, along with the pursuit of voters through what Daniel Ziblatt has characterized as alliances with more extremist party surrogate organizations. Although insightful, the institutionalist literature offers little reflection about the growing role of social technologies in organizing and mobilizing ...",
+      "tags": [
+        "Article",
+        "Political science",
+        "Action (physics)",
+        "Perspectives on Politics",
+        "Democracy",
+        "Political economy",
+        "Politics"
+      ],
+      "dateAdded": "2025-03-10T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 57,
+      "referenceCount": 0,
+      "publisher": "Cambridge University Press (CUP)",
+      "type": "article",
+      "confidenceScore": 0.7428571428571428
     },
     {
       "id": "bibtex:Pante2025-pq",
@@ -6134,8 +6237,8 @@
       "abstract": "Social media platforms have become key tools for coordinated influence operations, enabling state actors to manipulate public opinion through strategic, collective actions. While previous research has suggested collaboration between states, such research failed to leverage state-of-the-art coordination indicators or control datasets. In this study, we investigate inter-state coordination by analyzing multiple online behavioral traces and using sophisticated coordination detection models. By inco...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2025-02-24T00:00:00Z",
       "status": "to-read",
@@ -6170,29 +6273,6 @@
       "publisher": "Journal of Quantitative Description: Digital Media",
       "type": "article",
       "confidenceScore": 0.8272727272727272
-    },
-    {
-      "id": "bibtex:Munger2025-cz",
-      "title": "What did we learn about political communication from the Meta2020 partnership?",
-      "authors": [
-        "Kevin Munger"
-      ],
-      "venue": "Informa UK Limited",
-      "year": 2025,
-      "url": "https://doi.org/10.1080/10584609.2024.2446351",
-      "doi": "10.1080/10584609.2024.2446351",
-      "abstract": "Published in Polit. Commun. | Year: 2025 | Authors: Munger, Kevin",
-      "tags": [
-        "Article",
-        "Political Communication"
-      ],
-      "dateAdded": "2025-01-02T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 1,
-      "referenceCount": 10,
-      "publisher": "Informa UK Limited",
-      "type": "article",
-      "confidenceScore": 0.8999999999999999
     },
     {
       "id": "bibtex:Cabbuag2024-me",
@@ -6307,14 +6387,14 @@
       "doi": "10.31219/osf.io/ch8gj",
       "abstract": "This article examines the information sharing behavior of US politicians and the mass public by mapping the ideological sharing space of political news on social media. As data, we use the near-universal currency of online information exchange: web links. We introduce a methodological approach and statistical software to unify the measurement of ideology on social media platforms by using sharing data to jointly estimate the ideology of news media organizations, politicians, and the mass public....",
       "tags": [
-        "polarization",
-        "representation",
-        "ideology",
         "measurement",
-        "Polit. Anal.",
         "Article",
+        "Polit. Anal.",
         "social media",
-        "news media"
+        "ideology",
+        "news media",
+        "polarization",
+        "representation"
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
@@ -6338,12 +6418,12 @@
       "abstract": "Generative artificial intelligence has sparked a widespread public discourse, oscillating between utopian and dystopian visions about a technologically determined near future. In this article, we employ the concept of AI imaginary to examine the diverse and contested visions of the supposed impact of generative artificial intelligence on society. Utilising Cave and Dihal’s conceptual framework, we develop a quantitative methodology to map the utopian and dystopian narratives of generative artifi...",
       "tags": [
         "comparative analysis",
-        "generative AI",
-        "artificial intelligence",
-        "press",
         "Article",
+        "press",
+        "generative AI",
         "Public Understanding of Science",
-        "sociotechnical imaginaries"
+        "sociotechnical imaginaries",
+        "artificial intelligence"
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
@@ -6425,38 +6505,11 @@
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 3,
+      "citationCount": 6,
       "referenceCount": 64,
       "publisher": "Elsevier BV",
       "type": "article",
       "confidenceScore": 0.8818181818181817
-    },
-    {
-      "id": "bibtex:Song2025-yh",
-      "title": "The spread of pro- and anti-vaccine views by coordinated communities on facebook during COVID-19 pandemic",
-      "authors": [
-        "Yunya Song",
-        "Yin Zhang",
-        "Sheng Zou",
-        "Xian Yang",
-        "Qintao Huang"
-      ],
-      "venue": "Springer Science and Business Media LLC",
-      "year": 2025,
-      "url": "https://doi.org/10.1007/s42001-025-00401-y",
-      "doi": "10.1007/s42001-025-00401-y",
-      "abstract": "Abstract The widespread dissemination of problematic vaccine-related content during the COVID-19 pandemic has posed serious challenges to public health and eroded institutional trust. This study investigates the interplay between manipulative social media actors, coordinated behaviors, and misleading information by analyzing coordinated link sharing behavior (CLSB) on Facebook in the United Kingdom and the United States. Drawing on a dataset of 3,469,719 public Facebook posts, we examine whether...",
-      "tags": [
-        "Article",
-        "Journal of Computational Social Science"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 4,
-      "referenceCount": 80,
-      "publisher": "Springer Science and Business Media LLC",
-      "type": "article",
-      "confidenceScore": 0.8272727272727272
     },
     {
       "id": "bibtex:Oswald2025-km",
@@ -6485,81 +6538,31 @@
       "confidenceScore": 0.8272727272727272
     },
     {
-      "id": "bibtex:Arminio2025-tw",
-      "title": "Leveraging VLLMs for visual clustering: Image-to-text mapping shows increased semantic capabilities and interpretability",
+      "id": "bibtex:Tonneau2025-bv",
+      "title": "Language Disparities in Moderation Workforce Allocation by Social Media Platforms",
       "authors": [
-        "Luigi Arminio",
-        "Matteo Magnani",
-        "Matias Piqueras",
-        "Luca Rossi",
-        "Alexandra Segerberg"
+        "Manuel Tonneau",
+        "Diyi Liu",
+        "Ryan McGrady",
+        "Kevin Zheng",
+        "Ralph Schroeder",
+        "Ethan Zuckerman",
+        "Scott Hale"
       ],
-      "venue": "SAGE Publications",
+      "venue": null,
       "year": 2025,
-      "url": "https://doi.org/10.31235/osf.io/bf459",
-      "doi": "10.31235/osf.io/bf459",
-      "abstract": "Automated image categorization is vital for computational social science, particularly considering the rise of visual content on social media, as it helps the identification of emerging visual narratives in online debates. However, the methods currently used in the field to represent images numerically are unable to fully capture their connotative meaning and do not produce interpretable clusters. In response to these challenges, we evaluate an approach based on the automated generation of inter...",
+      "url": "https://doi.org/10.31235/osf.io/amfws",
+      "doi": "10.31235/osf.io/amfws",
+      "abstract": "Content moderation is one of the earliest and most consequential large-scale applications of artificial intelligence, shaping both online safety and the boundaries of permissible speech. In practice, moderation operates as a sociotechnical human–AI system, combining automated flagging with human review, as automated systems remain too error-prone to operate independently. Leveraging newly mandated transparency disclosures under the European Union's Digital Services Act (DSA), we conduct the firs...",
       "tags": [
-        "Article",
-        "Soc. Sci. Comput. Rev."
+        "Article"
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 2,
+      "citationCount": 0,
       "referenceCount": 0,
-      "publisher": "SAGE Publications",
       "type": "article",
-      "confidenceScore": 0.8272727272727272
-    },
-    {
-      "id": "bibtex:Marwick2025-ov",
-      "title": "Shapeshifters and starseeds: Populist knowledge production, generous epistemology, and disinformation on U.s. conspiracy TikTok",
-      "authors": [
-        "Alice Marwick",
-        "Courtlyn Pippert",
-        "Katherine Furl",
-        "Elaine Schnabel"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2025,
-      "url": "https://doi.org/10.1177/20563051251357483",
-      "doi": "10.1177/20563051251357483",
-      "abstract": "This article investigates the intersection of identity, power, and knowledge production on U.S. ConspiracyTok, a genre of TikTok videos promoting conspiracy theories ranging from harmless speculation to harmful disinformation. Drawing on qualitative content analysis of 202 highly viewed videos, we examine how identity markers such as race and gender shape who is empowered or undermined in conspiratorial narratives, and how creators construct and circulate “evidence” to support their claims. We f...",
-      "tags": [
-        "Article",
-        "Social Media + Society"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 8,
-      "referenceCount": 72,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8333333333333333
-    },
-    {
-      "id": "bibtex:Meher2025-qb",
-      "title": "ConflLlama: Domain-specific adaptation of large language models for conflict event classification",
-      "authors": [
-        "Shreyas Meher",
-        "Patrick T. Brandt"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2025,
-      "url": "https://doi.org/10.1177/20531680251356282",
-      "doi": "10.1177/20531680251356282",
-      "abstract": "We present ConflLlama, demonstrating how efficient fine-tuning of large language models can advance automated classification tasks in political science research. While classification of political events has traditionally relied on manual coding or rigid rule-based systems, modern language models offer the potential for more nuanced, context-aware analysis. However, deploying these models requires overcoming significant technical and resource barriers. We demonstrate how to adapt open-source lang...",
-      "tags": [
-        "Article",
-        "Research &amp; Politics"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 3,
-      "referenceCount": 24,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8428571428571427
+      "confidenceScore": 0.82
     },
     {
       "id": "bibtex:Fan2025-ut",
@@ -6589,6 +6592,30 @@
       "confidenceScore": 0.823076923076923
     },
     {
+      "id": "bibtex:Marwick2025-ov",
+      "title": "Shapeshifters and starseeds: Populist knowledge production, generous epistemology, and disinformation on U.s. conspiracy TikTok",
+      "authors": [
+        "Marwick, Alice",
+        "Pippert, Courtlyn",
+        "Furl, Katherine",
+        "Schnabel, Elaine"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://scholar.google.com/scholar?q=Shapeshifters%20and%20starseeds%3A%20Populist%20knowledge%20production%2C%20generous%20epistemology%2C%20and%20disinformation%20on%20U.s.%20conspiracy%20TikTok",
+      "abstract": "This article investigates the intersection of identity, power, and knowledge production on U.S. ConspiracyTok, a genre of TikTok videos promoting conspiracy theories ranging from harmless speculation to harmful disinformation. Drawing on qualitative content analysis of 202 highly viewed videos, we examine how identity markers such as race and gender shape who is empowered or undermined in conspiratorial narratives, and how creators construct and circulate “evidence” to support their claims. We f...",
+      "tags": [
+        "Article",
+        "Soc. Media Soc."
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 0,
+      "publisher": "SAGE Publications",
+      "type": "article"
+    },
+    {
       "id": "bibtex:Jurg2025-ur",
       "title": "Ranking authority: A critical audit of YouTube’s content moderation",
       "authors": [
@@ -6610,6 +6637,29 @@
       "referenceCount": 0,
       "type": "article",
       "confidenceScore": 0.8428571428571427
+    },
+    {
+      "id": "bibtex:Renault2025-uh",
+      "title": "Republicans are flagged more often than Democrats for sharing misinformation on X’s Community Notes",
+      "authors": [
+        "Renault, Thomas",
+        "Mosleh, Mohsen",
+        "Rand, David G"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "year": 2025,
+      "url": "https://scholar.google.com/scholar?q=Republicans%20are%20flagged%20more%20often%20than%20Democrats%20for%20sharing%20misinformation%20on%20X%E2%80%99s%20Community%20Notes",
+      "abstract": "We use crowd-sourced assessments from X’s Community Notes program to examine whether there are partisan differences in the sharing of misleading information. Unlike previous studies, misleadingness here is determined by agreement across a diverse community of platform users, rather than by fact-checkers. We find that 2.3 times more posts by Republicans are flagged as misleading compared to posts by Democrats. These results are not base rate artifacts, as we find no meaningful overrepresentation ...",
+      "tags": [
+        "Article",
+        "Proc. Natl. Acad. Sci. U. S. A."
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 0,
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "type": "article"
     },
     {
       "id": "bibtex:Waight2025-al",
@@ -6643,31 +6693,6 @@
       "confidenceScore": 0.8136363636363636
     },
     {
-      "id": "bibtex:Renault2025-uh",
-      "title": "Republicans are flagged more often than Democrats for sharing misinformation on X’s Community Notes",
-      "authors": [
-        "Thomas Renault",
-        "Mohsen Mosleh",
-        "David Gertler Rand"
-      ],
-      "venue": "Proceedings of the National Academy of Sciences",
-      "year": 2025,
-      "url": "https://doi.org/10.31234/osf.io/vk5yj_v4",
-      "doi": "10.31234/osf.io/vk5yj_v4",
-      "abstract": "We use crowd-sourced assessments from X’s Community Notes program to examine whether there are partisan differences in the sharing of misleading information. Unlike previous studies, misleadingness here is determined by agreement across a diverse community of platform users, rather than by fact-checkers. We find that 131% more posts by Republicans are flagged as misleading compared to posts by Democrats. These results are not base rate artifacts, as we find no meaningful over-representation of R...",
-      "tags": [
-        "Article",
-        "Proc. Natl. Acad. Sci. U. S. A."
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 0,
-      "publisher": "Proceedings of the National Academy of Sciences",
-      "type": "article",
-      "confidenceScore": 0.8333333333333333
-    },
-    {
       "id": "bibtex:Marwick2025-vx",
       "title": "True costs of misinformation| mountains of evidence: Processual “redpilling” as a Socio-technical effect of disinformation",
       "authors": [
@@ -6679,13 +6704,13 @@
       "url": "https://scholar.google.com/scholar?q=True%20costs%20of%20misinformation%7C%20mountains%20of%20evidence%3A%20Processual%20%E2%80%9Credpilling%E2%80%9D%20as%20a%20Socio-technical%20effect%20of%20disinformation",
       "abstract": "How do people come to believe Far-Right, extremist, and conspiratorial ideas they encounter online? This article examines how participants in primarily U.S.-based Far-Right online communities describe their adoption of “redpill” beliefs and the role of disinformation in these accounts. Applying the socio-technical theory of media effects, we conduct a qualitative content analysis of “redpilling narratives” gathered from Reddit, Gab, and Discord. While many users frame redpilling as a moment of c...",
       "tags": [
-        "online radicalization",
-        "redpill",
-        "extremism",
-        "disinformation",
         "Article",
-        "Int. J. Commun.",
         "evidence",
+        "disinformation",
+        "online radicalization",
+        "extremism",
+        "redpill",
+        "Int. J. Commun.",
         "Far-Right"
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
@@ -6693,6 +6718,32 @@
       "citationCount": 0,
       "referenceCount": 0,
       "type": "article"
+    },
+    {
+      "id": "bibtex:Hartmann2025-px",
+      "title": "A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes",
+      "authors": [
+        "David Hartmann",
+        "Sonja Mei Wang",
+        "Lena Pohlmann",
+        "Bettina Berendt"
+      ],
+      "venue": "Springer Science and Business Media LLC",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s42001-025-00381-z",
+      "doi": "10.1007/s42001-025-00381-z",
+      "abstract": "Abstract This systematic review synthesizes research on echo chambers and filter bubbles to explore the reasons behind dissent regarding their existence, antecedents, and effects. It provides a taxonomy of conceptualizations and operationalizations, analyzing how measurement approaches and contextual factors influence outcomes. The review of 129 studies identifies variations in measurement approaches, as well as regional, political, cultural, and platform-specific biases, as key factors contribu...",
+      "tags": [
+        "Article",
+        "Journal of Computational Social Science"
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 69,
+      "referenceCount": 188,
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "article",
+      "confidenceScore": 0.83
     },
     {
       "id": "bibtex:Allcott2025-jb",
@@ -6749,32 +6800,6 @@
       "confidenceScore": 0.864
     },
     {
-      "id": "bibtex:Hartmann2025-px",
-      "title": "A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes",
-      "authors": [
-        "David Hartmann",
-        "Sonja Mei Wang",
-        "Lena Pohlmann",
-        "Bettina Berendt"
-      ],
-      "venue": "Springer Science and Business Media LLC",
-      "year": 2025,
-      "url": "https://doi.org/10.1007/s42001-025-00381-z",
-      "doi": "10.1007/s42001-025-00381-z",
-      "abstract": "Abstract This systematic review synthesizes research on echo chambers and filter bubbles to explore the reasons behind dissent regarding their existence, antecedents, and effects. It provides a taxonomy of conceptualizations and operationalizations, analyzing how measurement approaches and contextual factors influence outcomes. The review of 129 studies identifies variations in measurement approaches, as well as regional, political, cultural, and platform-specific biases, as key factors contribu...",
-      "tags": [
-        "Article",
-        "Journal of Computational Social Science"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 61,
-      "referenceCount": 188,
-      "publisher": "Springer Science and Business Media LLC",
-      "type": "article",
-      "confidenceScore": 0.83
-    },
-    {
       "id": "bibtex:Bruns2025-fz",
       "title": "Untangling the furball: A practice mapping approach to the analysis of multimodal interactions in social networks",
       "authors": [
@@ -6795,7 +6820,7 @@
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 7,
+      "citationCount": 8,
       "referenceCount": 50,
       "publisher": "SAGE Publications",
       "type": "article",
@@ -6838,45 +6863,21 @@
       "url": "https://scholar.google.com/scholar?q=Influence%20operations%20as%20brokerage%3A%20Political-economic%20infrastructures%20of%20manipulation%20in%20the%202022%20Philippine%20elections",
       "abstract": "This study conceptualizes influence operations (IOs), an enterprise that orchestrates manipulative and inauthentic activities to achieve political advantage, as a contemporary form of brokerage during elections. It investigates the empirical case of IOs engaged in covert political campaigning in the 2022 Philippine General Elections through qualitative field research. Drawing from 22 in-depth interviews with IO leads and staff, we define IOs’ broker attributes, their brokerage processes, and the...",
       "tags": [
-        "elections",
-        "brokerage",
-        "disinformation",
-        "Philippines",
         "Article",
-        "Int. J. Commun.",
-        "influence operations",
+        "brokerage",
         "computational propaganda",
-        "trolls"
+        "disinformation",
+        "influence operations",
+        "elections",
+        "Philippines",
+        "trolls",
+        "Int. J. Commun."
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
       "citationCount": 0,
       "referenceCount": 0,
       "type": "article"
-    },
-    {
-      "id": "bibtex:Bennett2025-xs",
-      "title": "Platforms, politics, and the crisis of democracy: Connective action and the rise of illiberalism",
-      "authors": [
-        "W. Lance Bennett",
-        "Steven Livingston"
-      ],
-      "venue": "Cambridge University Press (CUP)",
-      "year": 2025,
-      "url": "https://doi.org/10.1017/s1537592724002123",
-      "doi": "10.1017/s1537592724002123",
-      "abstract": "Democratic backsliding, the slow erosion of institutions, processes, and norms, has become more pronounced in many nations. Most scholars point to the role of parties, leaders, and institutional changes, along with the pursuit of voters through what Daniel Ziblatt has characterized as alliances with more extremist party surrogate organizations. Although insightful, the institutionalist literature offers little reflection about the growing role of social technologies in organizing and mobilizing ...",
-      "tags": [
-        "Article",
-        "Perspectives on Politics"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 29,
-      "referenceCount": 164,
-      "publisher": "Cambridge University Press (CUP)",
-      "type": "article",
-      "confidenceScore": 0.85
     },
     {
       "id": "bibtex:Hurcombe2025-cs",
@@ -6905,29 +6906,6 @@
       "confidenceScore": 0.8333333333333333
     },
     {
-      "id": "bibtex:Graham2025-gp",
-      "title": "How propaganda exploits the infrastructure of truth: A case study of \\#IStandWithPutin",
-      "authors": [
-        "Timothy Graham"
-      ],
-      "venue": "Informa UK Limited",
-      "year": 2025,
-      "url": "https://doi.org/10.1080/15295036.2025.2473002",
-      "doi": "10.1080/15295036.2025.2473002",
-      "abstract": "Published in Crit. Stud. Media Commun. | Year: 2025 | Authors: Graham, Timothy",
-      "tags": [
-        "Article",
-        "Critical Studies in Media Communication"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 4,
-      "referenceCount": 19,
-      "publisher": "Informa UK Limited",
-      "type": "article",
-      "confidenceScore": 0.8999999999999999
-    },
-    {
       "id": "bibtex:Le-Mens2025-qz",
       "title": "Positioning political texts with large language models by asking and averaging",
       "authors": [
@@ -6945,58 +6923,11 @@
       ],
       "dateAdded": "2025-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 41,
+      "citationCount": 44,
       "referenceCount": 19,
       "publisher": "Cambridge University Press (CUP)",
       "type": "article",
       "confidenceScore": 0.85
-    },
-    {
-      "id": "bibtex:DiGiuseppe2025-es",
-      "title": "Scaling open-ended survey responses using LLM-paired comparisons",
-      "authors": [
-        "Matthew DiGiuseppe",
-        "Michael E Flynn"
-      ],
-      "venue": null,
-      "year": 2025,
-      "url": "https://doi.org/10.31235/osf.io/39ajg_v2",
-      "doi": "10.31235/osf.io/39ajg_v2",
-      "abstract": "Survey researchers rely heavily on closed-ended questions to measure latent respondent characteristics like knowledge, policy positions, emotions, ideology, and various other traits. While closed-ended questions ease analysis and data collection, they necessarily limit the depth and variability of responses. Open-ended responses allow for greater depth and variability in responses but are labor-intensive to code. Large Language Models (LLMs) can solve some of these problems, but existing approac...",
-      "tags": [
-        "Article",
-        "SocArXiv"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 1,
-      "referenceCount": 0,
-      "type": "article",
-      "confidenceScore": 0.8999999999999999
-    },
-    {
-      "id": "bibtex:Simeone2025-vo",
-      "title": "Network ripple effects: How Twitter deplatforming flipped authority structure and discourse of the Arizona Election Review community",
-      "authors": [
-        "Michael Simeone",
-        "Steven R. Corman"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2025,
-      "url": "https://doi.org/10.1177/21582440251314538",
-      "doi": "10.1177/21582440251314538",
-      "abstract": "Content moderation decisions can have variable impacts on the events and discourses they aim to regulate. This study analyzes Twitter data from before and after the removal of key Arizona Election Audit Twitter accounts in March of 2021. After collecting tweets that refer to the election audit in Arizona in this designated timeframe, a before/after comparison examines the structure of the networks, the volume of the participating population, and the themes of their discourse. Several significant...",
-      "tags": [
-        "Article",
-        "Sage Open"
-      ],
-      "dateAdded": "2025-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 0,
-      "referenceCount": 28,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8428571428571427
     },
     {
       "id": "bibtex:Green2025-ap",
@@ -7028,6 +6959,98 @@
       "confidenceScore": 0.82
     },
     {
+      "id": "bibtex:Graham2025-gp",
+      "title": "How propaganda exploits the infrastructure of truth: A case study of \\#IStandWithPutin",
+      "authors": [
+        "Timothy Graham"
+      ],
+      "venue": "Informa UK Limited",
+      "year": 2025,
+      "url": "https://doi.org/10.1080/15295036.2025.2473002",
+      "doi": "10.1080/15295036.2025.2473002",
+      "abstract": "Published in Crit. Stud. Media Commun. | Year: 2025 | Authors: Graham, Timothy",
+      "tags": [
+        "Article",
+        "Critical Studies in Media Communication"
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 4,
+      "referenceCount": 19,
+      "publisher": "Informa UK Limited",
+      "type": "article",
+      "confidenceScore": 0.8999999999999999
+    },
+    {
+      "id": "bibtex:Nenno2025-xa",
+      "title": "All the (fake) news that’s fit to share? News values in perceived misinformation across twenty-four countries",
+      "authors": [
+        "Nenno, Sami",
+        "Puschmann, Cornelius"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://scholar.google.com/scholar?q=All%20the%20%28fake%29%20news%20that%E2%80%99s%20fit%20to%20share%3F%20News%20values%20in%20perceived%20misinformation%20across%20twenty-four%20countries",
+      "abstract": "While there is a strong scholarly interest surrounding the content of political misinformation online, much of this research concerns misinformation in Western, Educated, Industrialized, Rich and Democratic (WEIRD) countries. Although such research has investigated the topical and stylistic characteristics of misinformation, its findings are frequently not interpreted systematically in relation to properties that journalists rely on to capture the attention of audiences, that is, in relation to ...",
+      "tags": [
+        "Article",
+        "Int. J. Press Polit."
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 0,
+      "publisher": "SAGE Publications",
+      "type": "article"
+    },
+    {
+      "id": "bibtex:Simeone2025-vo",
+      "title": "Network ripple effects: How Twitter deplatforming flipped authority structure and discourse of the Arizona Election Review community",
+      "authors": [
+        "Michael Simeone",
+        "Steven R. Corman"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2025,
+      "url": "https://doi.org/10.1177/21582440251314538",
+      "doi": "10.1177/21582440251314538",
+      "abstract": "Content moderation decisions can have variable impacts on the events and discourses they aim to regulate. This study analyzes Twitter data from before and after the removal of key Arizona Election Audit Twitter accounts in March of 2021. After collecting tweets that refer to the election audit in Arizona in this designated timeframe, a before/after comparison examines the structure of the networks, the volume of the participating population, and the themes of their discourse. Several significant...",
+      "tags": [
+        "Article",
+        "Sage Open"
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 28,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.8428571428571427
+    },
+    {
+      "id": "bibtex:DiGiuseppe2025-es",
+      "title": "Scaling open-ended survey responses using LLM-paired comparisons",
+      "authors": [
+        "Matthew DiGiuseppe",
+        "Michael E Flynn"
+      ],
+      "venue": null,
+      "year": 2025,
+      "url": "https://doi.org/10.31235/osf.io/39ajg_v2",
+      "doi": "10.31235/osf.io/39ajg_v2",
+      "abstract": "Survey researchers rely heavily on closed-ended questions to measure latent respondent characteristics like knowledge, policy positions, emotions, ideology, and various other traits. While closed-ended questions ease analysis and data collection, they necessarily limit the depth and variability of responses. Open-ended responses allow for greater depth and variability in responses but are labor-intensive to code. Large Language Models (LLMs) can solve some of these problems, but existing approac...",
+      "tags": [
+        "Article",
+        "SocArXiv"
+      ],
+      "dateAdded": "2025-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 1,
+      "referenceCount": 0,
+      "type": "article",
+      "confidenceScore": 0.8999999999999999
+    },
+    {
       "id": "bibtex:Kristensen2025-ni",
       "title": "Platform polarization. Do alternative platforms drive discursive polarization?",
       "authors": [
@@ -7049,6 +7072,65 @@
       "type": "article"
     },
     {
+      "id": "bibtex:Munger2025-cz",
+      "title": "What did we learn about political communication from the Meta2020 partnership?",
+      "authors": [
+        "Kevin Munger"
+      ],
+      "venue": "Informa UK Limited",
+      "year": 2024,
+      "url": "https://doi.org/10.1080/10584609.2024.2446351",
+      "doi": "10.1080/10584609.2024.2446351",
+      "abstract": "What did we learn from the Meta2020 research studies? Despite the ambition of this project, tensions emerge between producing precise statistical estimates and generating broadly applicable knowledge about social media’s societal impacts. There are crucial challenges in translating theoretical concepts into measurable interventions on social media platforms exacerbated by the difficulties in conducting big, consensus-based science. While the Meta2020 studies represent the pinnacle of social scie...",
+      "tags": [
+        "Article",
+        "Sociology",
+        "Public relations",
+        "General partnership",
+        "Political Communication",
+        "Social media",
+        "Politics"
+      ],
+      "dateAdded": "2024-12-25T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 9,
+      "referenceCount": 0,
+      "publisher": "Informa UK Limited",
+      "type": "article",
+      "confidenceScore": 0.7999999999999999
+    },
+    {
+      "id": "bibtex:Votta2025-xz",
+      "title": "The cost of reach: Testing the role of ad delivery algorithms in online political campaigns",
+      "authors": [
+        "Fabio A. Votta",
+        "Tom Dobber",
+        "Benjamin Guinaudeau",
+        "Natali Helberger",
+        "Claes H. de Vreese"
+      ],
+      "venue": "Informa UK Limited",
+      "year": 2024,
+      "url": "https://doi.org/10.1080/10584609.2024.2439317",
+      "doi": "10.1080/10584609.2024.2439317",
+      "abstract": "Political campaigns increasingly rely on digital ads to engage potential voters, with platforms like Meta offering advertisers detailed targeting options based on user demographics, behaviors, and interests. A lesser-known feature of social media advertising is the ad delivery algorithm, which sets ad prices through auctions and may deliver ads to “relevant” audiences without explicit direction from advertisers. This automated process raises the question of whether it may introduce systemic bias...",
+      "tags": [
+        "Article",
+        "Political science",
+        "Computer science",
+        "Political Communication",
+        "Algorithm",
+        "Politics"
+      ],
+      "dateAdded": "2024-12-23T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 14,
+      "referenceCount": 0,
+      "publisher": "Informa UK Limited",
+      "type": "article",
+      "confidenceScore": 0.7461538461538462
+    },
+    {
       "id": "bibtex:Minici2024-tf",
       "title": "IOHunter: Graph foundation model to uncover online information operations",
       "authors": [
@@ -7064,9 +7146,9 @@
       "tags": [
         "Article",
         "cs.AI",
-        "arXiv [cs.SI]",
+        "cs.LG",
         "cs.SI",
-        "cs.LG"
+        "arXiv [cs.SI]"
       ],
       "dateAdded": "2024-12-19T00:00:00Z",
       "status": "to-read",
@@ -7091,8 +7173,8 @@
       "abstract": "As the exploration of digital behavioral data revolutionizes communication research, understanding the nuances of data collection methodologies becomes increasingly pertinent. This study focuses on one prominent data collection approach, web scraping, and more specifically, its application in the growing field of research relying on web browsing data. We investigate discrepancies between content obtained directly during user interaction with a website (in-situ) and content scraped using the URLs...",
       "tags": [
         "Article",
-        "cs.CY",
-        "arXiv [cs.CY]"
+        "arXiv [cs.CY]",
+        "cs.CY"
       ],
       "dateAdded": "2024-11-30T00:00:00Z",
       "status": "to-read",
@@ -7115,8 +7197,8 @@
       "abstract": "Following changes in Twitter's ownership in 2022 and subsequent changes to content moderation policies, many in academia looked to move their discourse elsewhere and migration to Mastodon was pursued by some. Our study examines the behavior of a self-organized group of early academic adopters who joined Mastodon following changes in Twitter's ownership. Utilizing publicly available user account data drawn from a voluntarily curated list of academics, we track the posting activity of these early ...",
       "tags": [
         "Article",
-        "cs.SI",
-        "arXiv [cs.SI]"
+        "arXiv [cs.SI]",
+        "cs.SI"
       ],
       "dateAdded": "2024-06-06T00:00:00Z",
       "status": "to-read",
@@ -7146,7 +7228,7 @@
       ],
       "dateAdded": "2024-06-06T00:00:00Z",
       "status": "to-read",
-      "citationCount": 128,
+      "citationCount": 137,
       "referenceCount": 154,
       "publisher": "Springer Science and Business Media LLC",
       "type": "article",
@@ -7166,13 +7248,13 @@
       "doi": "10.1126/science.adk3451",
       "abstract": "Low uptake of the COVID-19 vaccine in the US has been widely attributed to social media misinformation. To evaluate this claim, we introduce a framework combining lab experiments (total N = 18,725), crowdsourcing, and machine learning to estimate the causal effect of 13,206 vaccine-related URLs on the vaccination intentions of US Facebook users (N ≈ 233 million). We estimate that the impact of unflagged content that nonetheless encouraged vaccine skepticism was 46-fold greater than that of misin...",
       "tags": [
-        "Social media",
-        "Science",
         "Article",
+        "Misinformation",
         "Content (measure theory)",
-        "Crowdsourcing",
+        "Science",
         "Skepticism",
-        "Misinformation"
+        "Crowdsourcing",
+        "Social media"
       ],
       "dateAdded": "2024-05-30T00:00:00Z",
       "status": "to-read",
@@ -7198,8 +7280,8 @@
       "abstract": "Since 2006, Twitter's APIs have been rich sources of data for researchers studying social phenomena such as misinformation, public communication, crisis response, and political behavior. However, in 2023, Twitter began heavily restricting data access, dismantling its academic access program, and setting the Enterprise API price at $42,000 per month. Lacking funds to pay this fee, academics are scrambling to continue their research. This study systematically tabulates the number of studies, citat...",
       "tags": [
         "Article",
-        "cs.CY",
-        "arXiv [cs.CY]"
+        "arXiv [cs.CY]",
+        "cs.CY"
       ],
       "dateAdded": "2024-04-10T00:00:00Z",
       "status": "to-read",
@@ -7335,7 +7417,7 @@
       ],
       "dateAdded": "2024-01-01T00:00:00Z",
       "status": "to-read",
-      "citationCount": 16,
+      "citationCount": 17,
       "referenceCount": 22,
       "publisher": "Society for Sociological Science",
       "type": "article",
@@ -7366,57 +7448,6 @@
       "confidenceScore": 0.86
     },
     {
-      "id": "bibtex:Bosch2024-hj",
-      "title": "The sound of disinformation: TikTok, computational propaganda, and the invasion of Ukraine",
-      "authors": [
-        "Marcus Bösch",
-        "Tom Divon"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2024,
-      "url": "https://doi.org/10.1177/14614448241251804",
-      "doi": "10.1177/14614448241251804",
-      "abstract": "TikTok has emerged as a powerful platform for the dissemination of mis- and disinformation about the war in Ukraine. During the initial three months after the Russian invasion in February 2022, videos under the hashtag #Ukraine garnered 36.9 billion views, with individual videos scaling up to 88 million views. Beyond the traditional methods of spreading misleading information through images and text, the medium of sound has emerged as a novel, platform-specific audiovisual technique. Our analysi...",
-      "tags": [
-        "Article",
-        "New Media &amp; Society"
-      ],
-      "dateAdded": "2024-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 51,
-      "referenceCount": 99,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.86
-    },
-    {
-      "id": "bibtex:Freelon2024-sc",
-      "title": "The post-API age of social media data access: Past, present, and future",
-      "authors": [
-        "Deen Freelon",
-        "Cristina Monzer",
-        "Gayoung Jeon",
-        "Cameron Moy",
-        "Natasha Williams"
-      ],
-      "venue": "SAGE Publications",
-      "year": 2024,
-      "url": "https://doi.org/10.1177/00027162251372557",
-      "doi": "10.1177/00027162251372557",
-      "abstract": "Social media data have become a mainstay of social science research since the first application programming interfaces (APIs) debuted in the mid-2000s. Over time, platforms have radically altered their data offerings, substantially determining the kinds of research that can be conducted. This article presents historical and normative analyses of the current state of platform data precarity, defined by Freelon (2018) as the post-API age . We recount a periodized history of social media data acces...",
-      "tags": [
-        "Article",
-        "The ANNALS of the American Academy of Political and Social Science"
-      ],
-      "dateAdded": "2024-01-01T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 10,
-      "referenceCount": 85,
-      "publisher": "SAGE Publications",
-      "type": "article",
-      "confidenceScore": 0.8272727272727272
-    },
-    {
       "id": "bibtex:Costello2024-bg",
       "title": "Durably reducing conspiracy beliefs through dialogues with AI",
       "authors": [
@@ -7440,6 +7471,57 @@
       "publisher": "American Association for the Advancement of Science (AAAS)",
       "type": "article",
       "confidenceScore": 0.83
+    },
+    {
+      "id": "bibtex:Freelon2024-sc",
+      "title": "The post-API age of social media data access: Past, present, and future",
+      "authors": [
+        "Deen Freelon",
+        "Cristina Monzer",
+        "Gayoung Jeon",
+        "Cameron Moy",
+        "Natasha Williams"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2024,
+      "url": "https://doi.org/10.1177/00027162251372557",
+      "doi": "10.1177/00027162251372557",
+      "abstract": "Social media data have become a mainstay of social science research since the first application programming interfaces (APIs) debuted in the mid-2000s. Over time, platforms have radically altered their data offerings, substantially determining the kinds of research that can be conducted. This article presents historical and normative analyses of the current state of platform data precarity, defined by Freelon (2018) as the post-API age . We recount a periodized history of social media data acces...",
+      "tags": [
+        "Article",
+        "The ANNALS of the American Academy of Political and Social Science"
+      ],
+      "dateAdded": "2024-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 12,
+      "referenceCount": 85,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.8272727272727272
+    },
+    {
+      "id": "bibtex:Bosch2024-hj",
+      "title": "The sound of disinformation: TikTok, computational propaganda, and the invasion of Ukraine",
+      "authors": [
+        "Marcus Bösch",
+        "Tom Divon"
+      ],
+      "venue": "SAGE Publications",
+      "year": 2024,
+      "url": "https://doi.org/10.1177/14614448241251804",
+      "doi": "10.1177/14614448241251804",
+      "abstract": "TikTok has emerged as a powerful platform for the dissemination of mis- and disinformation about the war in Ukraine. During the initial three months after the Russian invasion in February 2022, videos under the hashtag #Ukraine garnered 36.9 billion views, with individual videos scaling up to 88 million views. Beyond the traditional methods of spreading misleading information through images and text, the medium of sound has emerged as a novel, platform-specific audiovisual technique. Our analysi...",
+      "tags": [
+        "Article",
+        "New Media &amp; Society"
+      ],
+      "dateAdded": "2024-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 51,
+      "referenceCount": 99,
+      "publisher": "SAGE Publications",
+      "type": "article",
+      "confidenceScore": 0.86
     },
     {
       "id": "bibtex:Lai2024-to",
@@ -7603,13 +7685,13 @@
       "doi": "10.1126/science.add8424",
       "abstract": "We studied the effects of exposure to reshared content on Facebook during the 2020 US election by assigning a random set of consenting, US-based users to feeds that did not contain any reshares over a 3-month period. We find that removing reshared content substantially decreases the amount of political news, including content from untrustworthy sources, to which users are exposed; decreases overall clicks and reactions; and reduces partisan news clicks. Further, we observe that removing reshared...",
       "tags": [
-        "Politics",
-        "News media",
-        "Science",
         "Article",
         "Content (measure theory)",
+        "Science",
+        "Polarization (electrochemistry)",
         "Affect (linguistics)",
-        "Polarization (electrochemistry)"
+        "News media",
+        "Politics"
       ],
       "dateAdded": "2023-07-27T00:00:00Z",
       "status": "to-read",
@@ -7649,13 +7731,13 @@
       "doi": "10.1126/science.ade7138",
       "abstract": "Does Facebook enable ideological segregation in political news consumption? We analyzed exposure to news during the US 2020 election using aggregated data for 208 million US Facebook users. We compared the inventory of all political news that users could have seen in their feeds with the information that they saw (after algorithmic curation) and the information with which they engaged. We show that (i) ideological segregation is high and increases as we shift from potential exposure to actual ex...",
       "tags": [
-        "Politics",
-        "Fake news",
-        "Science",
         "Article",
+        "Misinformation",
+        "Science",
+        "Fake news",
         "Consumption (sociology)",
-        "Ideology",
-        "Misinformation"
+        "Politics",
+        "Ideology"
       ],
       "dateAdded": "2023-07-27T00:00:00Z",
       "status": "to-read",
@@ -7762,11 +7844,11 @@
       "doi": "10.1017/xps.2021.18",
       "abstract": "Abstract Political elites sometimes seek to delegitimize election results using unsubstantiated claims of fraud. Most recently, Donald Trump sought to overturn his loss in the 2020 US presidential election by falsely alleging widespread fraud. Our study provides new evidence demonstrating the corrosive effect of fraud claims like these on trust in the election system. Using a nationwide survey experiment conducted after the 2018 midterm elections – a time when many prominent Republicans also mad...",
       "tags": [
-        "voter fraud",
         "Article",
+        "Misinformation",
         "social media",
         "Journal of Experimental Political Science",
-        "Misinformation"
+        "voter fraud"
       ],
       "dateAdded": "2023-01-01T00:00:00Z",
       "status": "to-read",
@@ -7939,17 +8021,17 @@
       "doi": "10.31234/osf.io/ar96c",
       "abstract": "We synthesize a burgeoning literature investigating why people believe and share false or highly misleading news online. Contrary to a common narrative whereby politics drives susceptibility to fake news, people are better at discerning truth from falsehood when evaluating politically concordant news. Instead, poor truth discernment is associated with lack of careful reasoning and relevant knowledge, and the use of heuristics like familiarity. Furthermore, there is a substantial disconnect betwe...",
       "tags": [
+        "Article",
+        "misinformation",
+        "crowdsourcing",
+        "social media",
+        "motivated reasoning",
+        "news media",
+        "dual process theory",
+        "attention",
         "fake news",
         "Trends Cogn. Sci.",
-        "attention",
-        "motivated reasoning",
-        "crowdsourcing",
-        "misinformation",
-        "Article",
-        "social media",
-        "information sharing",
-        "dual process theory",
-        "news media"
+        "information sharing"
       ],
       "dateAdded": "2021-01-01T00:00:00Z",
       "status": "to-read",
@@ -8001,8 +8083,8 @@
       "abstract": "Coordinated online behaviors are an essential part of information and influence operations, as they allow a more effective disinformation's spread. Most studies on coordinated behaviors involved manual investigations, and the few existing computational approaches make bold assumptions or oversimplify the problem to make it tractable. Here, we propose a new network-based framework for uncovering and studying coordinated behaviors on social media. Our research extends existing systems and goes bey...",
       "tags": [
         "Article",
-        "cs.SI",
-        "Proc. AAAI Intl. Conference on Web and Social Media (ICWSM) 2021"
+        "Proc. AAAI Intl. Conference on Web and Social Media (ICWSM) 2021",
+        "cs.SI"
       ],
       "dateAdded": "2020-08-19T00:00:00Z",
       "status": "to-read",
@@ -8077,13 +8159,13 @@
       "doi": "10.1038/s41562-020-0833-x",
       "abstract": "Although commentators frequently warn about echo chambers, little is known about the volume or slant of political misinformation that people consume online, the effects of social media and fact checking on exposure, or the effects of political misinformation on behaviour. Here, we evaluate these questions for websites that publish factually dubious content, which is often described as fake news. Survey and web-traffic data from the 2016 US presidential campaign show that supporters of Donald Tru...",
       "tags": [
-        "Presidential election",
-        "Politics",
-        "Advertising",
-        "Social media",
         "Article",
+        "Misinformation",
+        "Social media",
+        "Politics",
         "Nature Human Behaviour",
-        "Misinformation"
+        "Advertising",
+        "Presidential election"
       ],
       "dateAdded": "2020-03-02T00:00:00Z",
       "status": "to-read",
@@ -8159,13 +8241,13 @@
       "doi": "10.1145/3359229",
       "abstract": "In this paper, we argue that strategic information operations (e.g. disinformation, political propaganda, and other forms of online manipulation) are a critical concern for CSCW researchers, and that the CSCW community can provide vital insight into understanding how these operations function-by examining them as collaborative \"work\" within online crowds. First, we provide needed definitions and a framework for conceptualizing strategic information operations, highlighting related literatures an...",
       "tags": [
-        "Context (archaeology)",
-        "Crowds",
-        "Sociotechnical system",
-        "Proceedings of the ACM on Human-Computer Interaction",
         "Article",
-        "Computer-supported cooperative work",
-        "Disinformation"
+        "Proceedings of the ACM on Human-Computer Interaction",
+        "Context (archaeology)",
+        "Disinformation",
+        "Sociotechnical system",
+        "Crowds",
+        "Computer-supported cooperative work"
       ],
       "dateAdded": "2019-11-07T00:00:00Z",
       "status": "to-read",
@@ -8188,12 +8270,12 @@
       "doi": "10.1177/2056305119879995",
       "abstract": "As the logic of data-driven metrification reconfigures various realms of social and economic life, cultural workers—from journalists and musicians to photographers and social media content creators—are pursuing online visibility in earnest. Despite workers’ patterned deployment of search engine optimization, reciprocal linking, and automated engagement-boosting, tech companies routinely denigrate such practices as gaming the system. This article critically probes discourses and practices of so-c...",
       "tags": [
-        "Politics",
-        "Right to be forgotten",
-        "Normative",
-        "Social Media + Society",
         "Article",
         "Paternalism",
+        "Normative",
+        "Right to be forgotten",
+        "Social Media + Society",
+        "Politics",
         "Software deployment"
       ],
       "dateAdded": "2019-10-01T00:00:00Z",
@@ -8395,12 +8477,12 @@
       "doi": "10.1093/oso/9780190923624.001.0001",
       "abstract": "This book examines the shape, composition, and practices of the United States political media landscape. It explores the roots of the current epistemic crisis in political communication with a focus on the remarkable 2016 U.S. president election culminating in the victory of Donald Trump and the first year of his presidency. The authors present a detailed map of the American political media landscape based on the analysis of millions of stories and social media posts, revealing a highly polarize...",
       "tags": [
-        "Politics",
-        "Political communication",
+        "Opposition (politics)",
         "Presidency",
+        "Political communication",
         "Book",
         "Disinformation",
-        "Opposition (politics)"
+        "Politics"
       ],
       "dateAdded": "2018-10-18T00:00:00Z",
       "status": "to-read",
@@ -8431,12 +8513,12 @@
       "doi": "10.1073/pnas.1804840115",
       "abstract": "Significance Social media sites are often blamed for exacerbating political polarization by creating “echo chambers” that prevent people from being exposed to information that contradicts their preexisting beliefs. We conducted a field experiment that offered a large group of Democrats and Republicans financial compensation to follow bots that retweeted messages by elected officials and opinion leaders with opposing political views. Republican participants expressed substantially more conservati...",
       "tags": [
-        "Proceedings of the National Academy of Sciences",
-        "political polarization",
-        "social networks",
-        "computational social science",
         "Article",
+        "Proceedings of the National Academy of Sciences",
         "social media",
+        "political polarization",
+        "computational social science",
+        "social networks",
         "sociology"
       ],
       "dateAdded": "2018-09-11T00:00:00Z",
@@ -8622,12 +8704,12 @@
       "doi": "10.1073/pnas.1517441113",
       "abstract": "Significance The wide availability of user-provided content in online social media facilitates the aggregation of people around common interests, worldviews, and narratives. However, the World Wide Web is a fruitful environment for the massive diffusion of unverified rumors. In this work, using a massive quantitative analysis of Facebook, we show that information related to distinct narratives––conspiracy theories and scientific news––generates homogeneous and polarized communities (i.e., echo c...",
       "tags": [
-        "rumor spreading",
-        "Proceedings of the National Academy of Sciences",
-        "Facebook",
-        "cascades",
-        "misinformation",
         "Article",
+        "Proceedings of the National Academy of Sciences",
+        "misinformation",
+        "Facebook",
+        "rumor spreading",
+        "cascades",
         "virality"
       ],
       "dateAdded": "2016-01-19T00:00:00Z",
@@ -8677,8 +8759,8 @@
       "doi": "10.4324/9781315716299-3",
       "abstract": "This chapter discusses how the hybrid media system approach sheds light on developments in three centrally important fields of political communication: news and journalism, election campaigning, and engagement and mobilisation. It reviews a range of examples from the emerging body of research that draws upon the hybrid media system approach to make sense of increasingly dynamic and volatile political communication environment. The basic ontology informs three further theoretical pillars of the h...",
       "tags": [
-        "Inbook",
-        "The Routledge Companion to Social Media and Politics"
+        "The Routledge Companion to Social Media and Politics",
+        "Inbook"
       ],
       "dateAdded": "2015-12-22T00:00:00Z",
       "status": "to-read",
@@ -8704,17 +8786,17 @@
       "doi": "10.7910/dvn/f9ichh",
       "abstract": "We estimated ideological preferences of 3.8 million Twitter users and, using a dataset of 150 million tweets concerning 12 political and non-political issues, explored whether online communication resembles an “echo chamber” due to selective exposure and ideological segregation or a “national conversation.” We observed that information was exchanged primarily among individuals with similar ideological preferences for political issues (e.g., presidential election, government shutdown) but not for...",
       "tags": [
-        "Echo (communications protocol)",
+        "Article",
+        "Replication (statistics)",
         "Politics",
+        "Political science",
+        "social media",
+        "open data",
+        "Harvard Dataverse",
         "Left and right",
         "polarization",
+        "Echo (communications protocol)",
         "political ideology",
-        "open data",
-        "Article",
-        "Harvard Dataverse",
-        "social media",
-        "Replication (statistics)",
-        "Political science",
         "open materials"
       ],
       "dateAdded": "2015-06-09T00:00:00Z",
@@ -8723,35 +8805,6 @@
       "referenceCount": 0,
       "type": "article",
       "confidenceScore": 0.8099999999999999
-    },
-    {
-      "id": "bibtex:Bakshy2015-rn",
-      "title": "Political science. Exposure to ideologically diverse news and opinion on Facebook",
-      "authors": [
-        "Eytan Bakshy",
-        "Solomon Messing",
-        "Lada A. Adamic"
-      ],
-      "venue": "American Association for the Advancement of Science (AAAS)",
-      "year": 2015,
-      "url": "https://doi.org/10.1126/science.aaa1160",
-      "doi": "10.1126/science.aaa1160",
-      "abstract": "Not getting all sides of the news? People are increasingly turning away from mass media to social media as a way of learning news and civic information. Bakshy et al. examined the news that millions of Facebook users' peers shared, what information these users were presented with, and what they ultimately consumed (see the Perspective by Lazer). Friends shared substantially less cross-cutting news from sources aligned with an opposing ideology. People encountered roughly 15% less cross-cutting c...",
-      "tags": [
-        "newsfeed",
-        "homophily",
-        "news",
-        "Science",
-        "Article",
-        "facebook"
-      ],
-      "dateAdded": "2015-06-05T00:00:00Z",
-      "status": "to-read",
-      "citationCount": 2387,
-      "referenceCount": 35,
-      "publisher": "American Association for the Advancement of Science (AAAS)",
-      "type": "article",
-      "confidenceScore": 0.8024999999999999
     },
     {
       "id": "bibtex:Barbera2015-je",
@@ -8777,6 +8830,33 @@
       "confidenceScore": 0.8999999999999999
     },
     {
+      "id": "bibtex:Bakshy2015-rn",
+      "title": "Political science. Exposure to ideologically diverse news and opinion on Facebook",
+      "authors": [
+        "Bakshy, Eytan",
+        "Messing, Solomon",
+        "Adamic, Lada A"
+      ],
+      "venue": "American Association for the Advancement of Science (AAAS)",
+      "year": 2015,
+      "url": "https://scholar.google.com/scholar?q=Political%20science.%20Exposure%20to%20ideologically%20diverse%20news%20and%20opinion%20on%20Facebook",
+      "abstract": "Exposure to news, opinion, and civic information increasingly occurs through social media. How do these online networks influence exposure to perspectives that cut across ideological lines? Using deidentified data, we examined how 10.1 million U.S. Facebook users interact with socially shared news. We directly measured ideological homophily in friend networks and examined the extent to which heterogeneous friends could potentially expose individuals to cross-cutting content. We then quantified t...",
+      "tags": [
+        "Article",
+        "Science",
+        "newsfeed",
+        "homophily",
+        "news",
+        "facebook"
+      ],
+      "dateAdded": "2015-01-01T00:00:00Z",
+      "status": "to-read",
+      "citationCount": 0,
+      "referenceCount": 0,
+      "publisher": "American Association for the Advancement of Science (AAAS)",
+      "type": "article"
+    },
+    {
       "id": "bibtex:Chadwick2013-ns",
       "title": "The Hybrid Media System: Politics and Power",
       "authors": [
@@ -8788,13 +8868,13 @@
       "doi": "10.1093/acprof:oso/9780199759477.001.0001",
       "abstract": "The diffusion and rapid evolution of new communication technologies has created a pressing need to understand the complex forces reshaping media and politics. Who is emerging as powerful in this new context? Written by a leading scholar in the field, this book provides a new, holistic interpretation of how political communication now works. In The Hybrid Media System Andrew Chadwick reveals how political communication is increasingly shaped by interactions among older and newer media logics. Org...",
       "tags": [
-        "Politics",
-        "Media studies",
         "Insider",
         "Context (archaeology)",
-        "Oxford University Press eBooks",
+        "Agency (philosophy)",
         "Book",
-        "Agency (philosophy)"
+        "Media studies",
+        "Politics",
+        "Oxford University Press eBooks"
       ],
       "dateAdded": "2013-09-03T00:00:00Z",
       "status": "to-read",
@@ -8806,7 +8886,7 @@
     },
     {
       "id": "bibtex:Gillespie2010-as",
-      "title": "The politics of ‘platforms’",
+      "title": "The politics of ‘platforms��",
       "authors": [
         "Tarleton Gillespie"
       ],
@@ -8840,12 +8920,12 @@
       "doi": "10.1177/0093650212466406",
       "abstract": "Much of the literature on polarization and selective exposure presumes that the internet exacerbates the fragmentation of the media and the citizenry. Yet this ignores how the widespread use of social media changes news consumption. Social media provide readers a choice of stories from different sources that come recommended from politically heterogeneous individuals, in a context that emphasizes social value over partisan affiliation. Building on existing models of news selectivity to emphasize...",
       "tags": [
-        "Communication Research",
-        "Psychology",
-        "Social media",
         "Article",
         "Social psychology",
+        "Communication Research",
         "Consumption (sociology)",
+        "Psychology",
+        "Social media",
         "Heuristics"
       ],
       "dateAdded": "2012-12-31T00:00:00Z",
@@ -8872,17 +8952,17 @@
       "doi": "10.1177/1529100612451018",
       "abstract": "The widespread prevalence and persistence of misinformation in contemporary societies, such as the false belief that there is a link between childhood vaccinations and autism, is a matter of public concern. For example, the myths surrounding vaccinations, which prompted some parents to withhold immunization from their children, have led to a marked increase in vaccine-preventable disease, as well as unnecessary public expenditure on research and public-information campaigns aimed at rectifying t...",
       "tags": [
-        "Misinformation",
-        "misinformation",
-        "Psychology",
         "Article",
+        "debiasing",
         "false beliefs",
+        "misinformation",
+        "Misinformation",
+        "Internet privacy",
+        "Social psychology",
         "Gothic.net",
         "Debiasing",
-        "Social psychology",
-        "memory updating",
-        "Internet privacy",
-        "debiasing"
+        "Psychology",
+        "memory updating"
       ],
       "dateAdded": "2012-09-17T00:00:00Z",
       "status": "to-read",
@@ -8950,13 +9030,13 @@
       "doi": "10.1017/cbo9780511790867",
       "abstract": "Building on a survey of media institutions in eighteen West European and North American democracies, Hallin and Mancini identify the principal dimensions of variation in media systems and the political variables which have shaped their evolution. They go on to identify three major models of media system development (the Polarized Pluralist, Democratic Corporatist and Liberal models) to explain why the media have played a different role in politics in each of these systems, and to explore the for...",
       "tags": [
-        "Context (archaeology)",
-        "Politics",
-        "Book",
         "Political science",
-        "Cambridge University Press eBooks",
         "Variety (cybernetics)",
-        "Democracy"
+        "Context (archaeology)",
+        "Cambridge University Press eBooks",
+        "Book",
+        "Democracy",
+        "Politics"
       ],
       "dateAdded": "2004-04-12T00:00:00Z",
       "status": "to-read",
@@ -9045,8 +9125,8 @@
     }
   ],
   "metadata": {
-    "totalPapers": 334,
-    "toRead": 334,
+    "totalPapers": 335,
+    "toRead": 335,
     "inProgress": 0,
     "completed": 0,
     "feedInfo": {
@@ -9054,6 +9134,6 @@
       "description": "Academic papers from Paperpile enriched with metadata"
     }
   },
-  "lastUpdated": "2026-12-07T20:32:48.207Z",
+  "lastUpdated": "2026-12-08T09:26:36.586Z",
   "source": "https://github.com/fabiogiglietto/toread"
 }
