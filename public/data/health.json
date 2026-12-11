@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T23:53:30.120Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/48676208936",
+  "updatedAt": "2026-12-11T22:56:17.051Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/48893059507",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -19,7 +19,7 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 2,
+      "consecutiveBad": 3,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-12-08T17:43:04.241Z"
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 26,
+      "consecutiveOk": 27,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 60,
+      "consecutiveOk": 61,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 7,
       "lastOkCount": 7,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -86,18 +86,18 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
     "semanticScholar": {
       "kind": "source",
       "label": "Semantic Scholar",
-      "status": "failed",
-      "count": null,
+      "status": "ok",
+      "count": 102,
       "lastOkCount": 102,
-      "consecutiveBad": 1,
-      "consecutiveOk": 0,
+      "consecutiveBad": 0,
+      "consecutiveOk": 1,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 338,
       "lastOkCount": 338,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 1,
       "lastOkCount": 109,
-      "consecutiveBad": 30,
+      "consecutiveBad": 31,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -127,10 +127,10 @@
       "kind": "source",
       "label": "Research Radio",
       "status": "ok",
-      "count": 212,
-      "lastOkCount": 212,
+      "count": 214,
+      "lastOkCount": 214,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 384,
       "lastOkCount": 384,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 29,
       "lastOkCount": 29,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 80,
+      "consecutiveOk": 81,
       "degraded": false,
       "since": null
     }
