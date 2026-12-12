@@ -41,7 +41,7 @@
       "publisher": "Oxford University Press (OUP)",
       "influentialCitations": 15,
       "isOpenAccess": true,
-      "openAccessPdf": "https://zenodo.org/records/14486578",
+      "openAccessPdf": "https://doi.org/10.2139/ssrn.2345240",
       "fieldsOfStudy": [
         "Sociology"
       ]
@@ -505,7 +505,7 @@
         "scholar": 51,
         "wos": null,
         "scopus": 34,
-        "semanticScholar": 28
+        "semanticScholar": 27
       },
       "source_urls": {
         "orcid": "http://www.scopus.com/inward/record.url?eid=2-s2.0-84976566310&partnerID=MN8TOARS",
@@ -727,7 +727,7 @@
         "scholar": 36,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 23
+        "semanticScholar": 22
       },
       "source_urls": {
         "orcid": null,
@@ -2187,8 +2187,8 @@
       "crossref_type": "journal-article",
       "publisher": "Franco Angeli",
       "influentialCitations": 0,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
+      "isOpenAccess": true,
+      "openAccessPdf": "https://doi.org/10.2139/ssrn.2256368",
       "fieldsOfStudy": [
         "Art"
       ]
@@ -3490,45 +3490,6 @@
       ]
     },
     {
-      "title": "FROM MOON TO COMET LANDING: RE-IMAGINING (SCIENTIFIC) MEDIA EVENTS IN THE AGE OF TWITTER",
-      "authors": "F Giglietto, L Rossi, J Kim",
-      "venue": "AoIR Selected Papers of Internet Research, 2015",
-      "year": 2015,
-      "doi": null,
-      "citations": {
-        "scholar": 0,
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": 2
-      },
-      "source_urls": {
-        "orcid": null,
-        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:CB2v5VPnA5kC",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "https://www.semanticscholar.org/paper/c03aaea6f1198a79fa14f82ff5c08d4a788242d1",
-        "ora": null
-      },
-      "source_ids": {
-        "orcid": null,
-        "scholar": "CB2v5VPnA5kC",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "c03aaea6f1198a79fa14f82ff5c08d4a788242d1",
-        "ora": null
-      },
-      "metrics": {
-        "total_citations": 2,
-        "citation_sources": 2
-      },
-      "influentialCitations": 0,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
-      "fieldsOfStudy": [
-        "Geography"
-      ]
-    },
-    {
       "title": "Measuring partisan community dynamics: a longitudinal analysis of affective engagement in pro-Bolsonaro Facebook networks",
       "type": "journal-article",
       "venue": "Information, Communication &amp; Society",
@@ -4113,6 +4074,45 @@
         "wos": null,
         "scopus": null,
         "semanticScholar": "b8eea1829bbc2bd5678ec79d1400541eda47ed59",
+        "ora": null
+      },
+      "metrics": {
+        "total_citations": 1,
+        "citation_sources": 2
+      },
+      "influentialCitations": 0,
+      "isOpenAccess": false,
+      "openAccessPdf": null,
+      "fieldsOfStudy": [
+        "Geography"
+      ]
+    },
+    {
+      "title": "FROM MOON TO COMET LANDING: RE-IMAGINING (SCIENTIFIC) MEDIA EVENTS IN THE AGE OF TWITTER",
+      "authors": "F Giglietto, L Rossi, J Kim",
+      "venue": "AoIR Selected Papers of Internet Research, 2015",
+      "year": 2015,
+      "doi": null,
+      "citations": {
+        "scholar": 0,
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": 1
+      },
+      "source_urls": {
+        "orcid": null,
+        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:CB2v5VPnA5kC",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/c03aaea6f1198a79fa14f82ff5c08d4a788242d1",
+        "ora": null
+      },
+      "source_ids": {
+        "orcid": null,
+        "scholar": "CB2v5VPnA5kC",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "c03aaea6f1198a79fa14f82ff5c08d4a788242d1",
         "ora": null
       },
       "metrics": {
@@ -6755,7 +6755,7 @@
   ],
   "metrics": {
     "total_publications": 169,
-    "total_citations": 2631,
+    "total_citations": 2630,
     "h_index": 23,
     "i10_index": 38,
     "citation_sources": {
@@ -6767,5 +6767,5 @@
       "with_ora": 12
     }
   },
-  "lastUpdated": "2026-12-12T21:37:32.302Z"
+  "lastUpdated": "2026-12-12T23:01:09.812Z"
 }
