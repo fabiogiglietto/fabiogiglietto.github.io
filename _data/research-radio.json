@@ -2651,6 +2651,18 @@
       "author": "Jonas R. Kunst, Daniel T. Schroeder, Mohammed K. A. Abdulzahra, David Agranovich, Dolores Albarracin, Sacha Altay, Lisa P. Argyle, Andrea Baronchelli, Joshua Becker, Battista Biggio, Sarah Birch, William J. Brady, Nadia M. Brashier, Kathleen M. Carley, Stefano Cresci, Renee DiResta, Ullrich K. H. Ecker, James Evans, Lisa K. Fazio, Faisal Feroz, Emilio Ferrara, David Garcia, Sandra González-Bailón, Philipp Hacker, Manoel Horta Ribeiro, Stephan Lewandowsky, Siwei Lyu, Ferran Martinez i Coma, Filippo Menczer, Brent Mittelstadt, Mohsen Mosleh, Septiaji Eko Nugroho, Chinasa T. Okolo, Lukasz Olejnik, Jürgen Pfeffer, Clara Pretus, Walter Quattrociocchi, Steve Rathje, Jon Roozenbeek, 'Gbenga Sesan, Peter Stone, Benjamin Strick, Heidi Tworek, Risto Uuk, Jay J. Van Bavel, Onur Varol, Luisa Verdoliva, Claire Wardle, Rory White, Jillian C. York, Savvas Zannettou, Anton Gollwitzer",
       "doi": null,
       "own": false
+    },
+    {
+      "id": "bibtex:Oswald2025-km",
+      "bibtexKey": "Oswald2025-km",
+      "title": "The Feed Is Not a Poll: Why Social Media Lies About Public Opinion",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOswald, L., Schulz, W., Hertwig, R., Lazer, D., & Stier, S. (2025). The tip of the iceberg: How the social media production-consumption gap distorts public opinion for citizens and researchers. https://doi.org/10.31235/osf.io/frcv5_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oswald2025-km.mp3",
+      "pubDate": "2026-12-29T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
+      "doi": "10.31235/osf.io/frcv5_v2",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5305,6 +5317,18 @@
       "author": "Jonas R. Kunst, Daniel T. Schroeder, Mohammed K. A. Abdulzahra, David Agranovich, Dolores Albarracin, Sacha Altay, Lisa P. Argyle, Andrea Baronchelli, Joshua Becker, Battista Biggio, Sarah Birch, William J. Brady, Nadia M. Brashier, Kathleen M. Carley, Stefano Cresci, Renee DiResta, Ullrich K. H. Ecker, James Evans, Lisa K. Fazio, Faisal Feroz, Emilio Ferrara, David Garcia, Sandra González-Bailón, Philipp Hacker, Manoel Horta Ribeiro, Stephan Lewandowsky, Siwei Lyu, Ferran Martinez i Coma, Filippo Menczer, Brent Mittelstadt, Mohsen Mosleh, Septiaji Eko Nugroho, Chinasa T. Okolo, Lukasz Olejnik, Jürgen Pfeffer, Clara Pretus, Walter Quattrociocchi, Steve Rathje, Jon Roozenbeek, 'Gbenga Sesan, Peter Stone, Benjamin Strick, Heidi Tworek, Risto Uuk, Jay J. Van Bavel, Onur Varol, Luisa Verdoliva, Claire Wardle, Rory White, Jillian C. York, Savvas Zannettou, Anton Gollwitzer",
       "doi": null,
       "own": false
+    },
+    "Oswald2025-km": {
+      "id": "bibtex:Oswald2025-km",
+      "bibtexKey": "Oswald2025-km",
+      "title": "The Feed Is Not a Poll: Why Social Media Lies About Public Opinion",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOswald, L., Schulz, W., Hertwig, R., Lazer, D., & Stier, S. (2025). The tip of the iceberg: How the social media production-consumption gap distorts public opinion for citizens and researchers. https://doi.org/10.31235/osf.io/frcv5_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oswald2025-km.mp3",
+      "pubDate": "2026-12-29T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
+      "doi": "10.31235/osf.io/frcv5_v2",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7395,9 +7419,21 @@
       "author": "Caroline Gardam, Michelle Riedlinger, Daniel Angus, Xue Ying (Jane) Tan",
       "doi": "10.1016/j.dcm.2025.100946",
       "own": false
+    },
+    "10.31235/osf.io/frcv5_v2": {
+      "id": "bibtex:Oswald2025-km",
+      "bibtexKey": "Oswald2025-km",
+      "title": "The Feed Is Not a Poll: Why Social Media Lies About Public Opinion",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOswald, L., Schulz, W., Hertwig, R., Lazer, D., & Stier, S. (2025). The tip of the iceberg: How the social media production-consumption gap distorts public opinion for citizens and researchers. https://doi.org/10.31235/osf.io/frcv5_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oswald2025-km.mp3",
+      "pubDate": "2026-12-29T08:16:59.853831+00:00",
+      "duration": "10:54",
+      "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
+      "doi": "10.31235/osf.io/frcv5_v2",
+      "own": false
     }
   },
-  "totalEpisodes": 221,
-  "lastUpdated": "2026-12-16T17:50:02.768Z",
+  "totalEpisodes": 222,
+  "lastUpdated": "2026-12-17T06:35:03.599Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
