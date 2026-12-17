@@ -2663,6 +2663,30 @@
       "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
       "doi": "10.31235/osf.io/frcv5_v2",
       "own": false
+    },
+    {
+      "id": "bibtex:Matias2026-xi",
+      "bibtexKey": "Matias2026-xi",
+      "title": "When Tech Companies Control the Science About Tech",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMatias, J. N., Tromble, R., Nelson, A., & Lazer, D. (2026). Why science needs a new deal with technology companies. https://doi.org/10.1038/d41586-026-04047-2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Matias2026-xi.mp3",
+      "pubDate": "2026-12-30T08:16:59.853831+00:00",
+      "duration": "10:00",
+      "author": "J. Nathan Matias, Rebekah Tromble, Alondra Nelson, David Lazer",
+      "doi": "10.1038/d41586-026-04047-2",
+      "own": false
+    },
+    {
+      "id": "bibtex:Hillygus2026-rd",
+      "bibtexKey": "Hillygus2026-rd",
+      "title": "AI Won't Kill Surveys—But Transparency Might Save Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHillygus, D. S., Rothschild, D. M., Clinton, J. D., Barari, S., Buskirk, T. D., Kreuter, F., Marlar, J., Rathje, S., & Shaw, A. (2026). Artificial intelligence and the future of public opinion research. https://doi.org/10.1038/s41586-026-11396-5",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hillygus2026-rd.mp3",
+      "pubDate": "2026-12-31T08:16:59.853831+00:00",
+      "duration": "10:40",
+      "author": "D. Sunshine Hillygus, David M. Rothschild, Joshua D. Clinton, Soubhik Barari, Trent D. Buskirk, Frauke Kreuter, Jenny Marlar, Steve Rathje, Aaron Shaw",
+      "doi": "10.1038/s41586-026-11396-5",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5329,6 +5353,30 @@
       "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
       "doi": "10.31235/osf.io/frcv5_v2",
       "own": false
+    },
+    "Matias2026-xi": {
+      "id": "bibtex:Matias2026-xi",
+      "bibtexKey": "Matias2026-xi",
+      "title": "When Tech Companies Control the Science About Tech",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMatias, J. N., Tromble, R., Nelson, A., & Lazer, D. (2026). Why science needs a new deal with technology companies. https://doi.org/10.1038/d41586-026-04047-2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Matias2026-xi.mp3",
+      "pubDate": "2026-12-30T08:16:59.853831+00:00",
+      "duration": "10:00",
+      "author": "J. Nathan Matias, Rebekah Tromble, Alondra Nelson, David Lazer",
+      "doi": "10.1038/d41586-026-04047-2",
+      "own": false
+    },
+    "Hillygus2026-rd": {
+      "id": "bibtex:Hillygus2026-rd",
+      "bibtexKey": "Hillygus2026-rd",
+      "title": "AI Won't Kill Surveys—But Transparency Might Save Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHillygus, D. S., Rothschild, D. M., Clinton, J. D., Barari, S., Buskirk, T. D., Kreuter, F., Marlar, J., Rathje, S., & Shaw, A. (2026). Artificial intelligence and the future of public opinion research. https://doi.org/10.1038/s41586-026-11396-5",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hillygus2026-rd.mp3",
+      "pubDate": "2026-12-31T08:16:59.853831+00:00",
+      "duration": "10:40",
+      "author": "D. Sunshine Hillygus, David M. Rothschild, Joshua D. Clinton, Soubhik Barari, Trent D. Buskirk, Frauke Kreuter, Jenny Marlar, Steve Rathje, Aaron Shaw",
+      "doi": "10.1038/s41586-026-11396-5",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7431,9 +7479,33 @@
       "author": "Lisa Oswald, Will Schulz, Ralph Hertwig, David Lazer, Sebastian Stier",
       "doi": "10.31235/osf.io/frcv5_v2",
       "own": false
+    },
+    "10.1038/d41586-026-04047-2": {
+      "id": "bibtex:Matias2026-xi",
+      "bibtexKey": "Matias2026-xi",
+      "title": "When Tech Companies Control the Science About Tech",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMatias, J. N., Tromble, R., Nelson, A., & Lazer, D. (2026). Why science needs a new deal with technology companies. https://doi.org/10.1038/d41586-026-04047-2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Matias2026-xi.mp3",
+      "pubDate": "2026-12-30T08:16:59.853831+00:00",
+      "duration": "10:00",
+      "author": "J. Nathan Matias, Rebekah Tromble, Alondra Nelson, David Lazer",
+      "doi": "10.1038/d41586-026-04047-2",
+      "own": false
+    },
+    "10.1038/s41586-026-11396-5": {
+      "id": "bibtex:Hillygus2026-rd",
+      "bibtexKey": "Hillygus2026-rd",
+      "title": "AI Won't Kill Surveys—But Transparency Might Save Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHillygus, D. S., Rothschild, D. M., Clinton, J. D., Barari, S., Buskirk, T. D., Kreuter, F., Marlar, J., Rathje, S., & Shaw, A. (2026). Artificial intelligence and the future of public opinion research. https://doi.org/10.1038/s41586-026-11396-5",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hillygus2026-rd.mp3",
+      "pubDate": "2026-12-31T08:16:59.853831+00:00",
+      "duration": "10:40",
+      "author": "D. Sunshine Hillygus, David M. Rothschild, Joshua D. Clinton, Soubhik Barari, Trent D. Buskirk, Frauke Kreuter, Jenny Marlar, Steve Rathje, Aaron Shaw",
+      "doi": "10.1038/s41586-026-11396-5",
+      "own": false
     }
   },
-  "totalEpisodes": 222,
-  "lastUpdated": "2026-12-17T06:35:03.599Z",
+  "totalEpisodes": 224,
+  "lastUpdated": "2026-12-17T12:23:59.733Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
