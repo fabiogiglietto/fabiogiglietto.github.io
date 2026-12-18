@@ -2,7 +2,7 @@
   "source": "ORA UNIURB",
   "repository": "https://ora.uniurb.it",
   "oaiEndpoint": "https://ora.uniurb.it/oai/request",
-  "collectedAt": "2026-12-17T14:05:07.746Z",
+  "collectedAt": "2026-12-18T07:41:32.713Z",
   "author": "Fabio Giglietto",
   "publications": [
     {
@@ -25,15 +25,39 @@
       "datestamp": "2026-12-02T13:50:43Z",
       "url": "https://ora.uniurb.it/handle/11576/2777591",
       "oaPdfUrl": null
+    },
+    {
+      "title": "Measuring partisan community dynamics: a longitudinal analysis of affective engagement in pro-Bolsonaro Facebook networks",
+      "authors": "Giada Marino; Bruna Paroni; Fabio Giglietto",
+      "authorsList": [
+        "Giada Marino",
+        "Bruna Paroni",
+        "Fabio Giglietto"
+      ],
+      "year": 2026,
+      "doi": "10.1080/1369118X.2026.2696929",
+      "publisherUrl": null,
+      "handle": "11576/2779452",
+      "type": "article",
+      "abstract": null,
+      "publisher": null,
+      "journal": "INFORMATION, COMMUNICATION & SOCIETY",
+      "pages": null,
+      "language": null,
+      "oaiIdentifier": "oai:ora.uniurb.it:11576/2779452",
+      "datestamp": "2026-12-17T08:22:46Z",
+      "url": "https://ora.uniurb.it/handle/11576/2779452",
+      "oaPdfUrl": "https://ora.uniurb.it/bitstream/11576/2779452/3/ICS-Manuscript-V1.0.pdf"
     }
   ],
   "stats": {
-    "total": 1,
+    "total": 2,
     "byType": {
-      "chapter": 1
+      "chapter": 1,
+      "article": 1
     },
     "byYear": {
-      "2026": 1
+      "2026": 2
     }
   }
 }

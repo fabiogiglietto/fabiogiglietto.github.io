@@ -1099,6 +1099,22 @@
       "fieldsOfStudy": []
     },
     {
+      "title": "Unexpected consequences of a simple threshold: the effect of the 100 public shares on Meta’s URL Shares Dataset",
+      "authors": "Fabio Giglietto, Luca Rossi, Nicola Righetti",
+      "venue": "",
+      "year": 2022,
+      "doi": "10.31235/osf.io/2p7ws",
+      "arxivId": null,
+      "citations": 0,
+      "influentialCitations": 0,
+      "references": 0,
+      "semanticScholarId": "09960d891f70464270f088c19d52200048e3bdf7",
+      "isOpenAccess": true,
+      "openAccessPdf": "https://osf.io/2p7ws/download",
+      "abstract": "In February 2018 Facebook released an unprecedented dataset designed to enable academic researchers to study the exposure of links circulated on the platform while preserving users’ privacy. Understanding exposure is a key step to addressing questions on the prevalence and effects of mis/disinformation. One of the strategies employed in this dataset to avoid users’ re-identification was censoring links with less than 100 public shares. The dataset thus contains a fraction of the links circulated on Facebook between 2017 and 2020. Previous studies have already pointed out possible representativeness distortions brought by this choice. We add to this stream by revealing the remarkable similarity between the monthly trends of links attributed to 46 countries. Despite the different events that happened over four years in such a range of very different countries, the similarity of these trends points to an underlying platform-wide force that affected the likelihood of a link passing the 100 public share threshold worldwide.",
+      "fieldsOfStudy": []
+    },
+    {
       "title": "Between Localism and Politics: Mapping Coordinated Networks that Circulate Problematic Health Content in India",
       "authors": "Fabio Giglietto, Piyush Ghasiya, K. Sasahara, Sawood Anwar, Roberto Mincigrucci",
       "venue": "Social Science Research Network",
@@ -1784,5 +1800,5 @@
     "citationCount": 1324,
     "influentialCitationCount": 73
   },
-  "lastUpdated": "2026-12-17T12:24:07.384Z"
+  "lastUpdated": "2026-12-18T07:41:34.790Z"
 }

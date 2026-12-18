@@ -103,7 +103,7 @@
       "publicationDate": "2020-05-11",
       "doi": "10.1080/1369118X.2020.1739732",
       "citations": {
-        "scholar": 271,
+        "scholar": 272,
         "wos": null,
         "scopus": 139,
         "semanticScholar": 144
@@ -126,7 +126,7 @@
         "ora": null
       },
       "metrics": {
-        "total_citations": 271,
+        "total_citations": 272,
         "citation_sources": 3
       },
       "crossref_type": "journal-article",
@@ -198,7 +198,7 @@
       "citations": {
         "scholar": 133,
         "wos": null,
-        "scopus": 59,
+        "scopus": 60,
         "semanticScholar": 70
       },
       "source_urls": {
@@ -3182,14 +3182,14 @@
         "scholar": 2,
         "wos": null,
         "scopus": null,
-        "semanticScholar": null
+        "semanticScholar": 0
       },
       "source_urls": {
         "orcid": "https://doi.org/10.31235/osf.io/2p7ws",
         "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:wvYxNZNCP7wC",
         "wos": null,
         "scopus": null,
-        "semanticScholar": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/09960d891f70464270f088c19d52200048e3bdf7",
         "ora": null,
         "crossref": "https://doi.org/10.31235/osf.io/2p7ws"
       },
@@ -3198,58 +3198,18 @@
         "scholar": "wvYxNZNCP7wC",
         "wos": null,
         "scopus": null,
-        "semanticScholar": null,
-        "ora": null
-      },
-      "metrics": {
-        "total_citations": 2,
-        "citation_sources": 1
-      },
-      "crossref_type": "posted-content",
-      "publisher": "Center for Open Science"
-    },
-    {
-      "title": "Using Facebook’s Advertising Platform for Recruiting Online Survey Respondents",
-      "type": "book-chapter",
-      "venue": "SAGE Publications, Ltd.",
-      "authors": "Marino, Giada; Giglietto, Fabio; Iannelli, Laura",
-      "year": 2022,
-      "month": 1,
-      "day": 1,
-      "publicationDate": "2022-01-01",
-      "doi": "10.4135/9781529601886",
-      "citations": {
-        "scholar": 2,
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": 1
-      },
-      "source_urls": {
-        "orcid": "https://ora.uniurb.it/handle/11576/2705550",
-        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:mWEH9CqjF64C",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "https://www.semanticscholar.org/paper/72382eac0956d36291e3bf5d33e4f691aed75556",
-        "ora": null,
-        "crossref": "https://doi.org/10.4135/9781529601886"
-      },
-      "source_ids": {
-        "orcid": 133838372,
-        "scholar": "mWEH9CqjF64C",
-        "wos": null,
-        "scopus": null,
-        "semanticScholar": "72382eac0956d36291e3bf5d33e4f691aed75556",
+        "semanticScholar": "09960d891f70464270f088c19d52200048e3bdf7",
         "ora": null
       },
       "metrics": {
         "total_citations": 2,
         "citation_sources": 2
       },
-      "crossref_type": "book",
-      "publisher": "SAGE Publications, Ltd.",
+      "crossref_type": "posted-content",
+      "publisher": "Center for Open Science",
       "influentialCitations": 0,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
+      "isOpenAccess": true,
+      "openAccessPdf": "https://osf.io/2p7ws/download",
       "fieldsOfStudy": []
     },
     {
@@ -3555,7 +3515,7 @@
         "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:001815084400001&DestLinkType=FullRecord&DestApp=WOS_CPL",
         "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=105044265882&origin=inward",
         "semanticScholar": "https://www.semanticscholar.org/paper/400f8bafe154651a776254cd1c7658274b299536",
-        "ora": null,
+        "ora": "https://ora.uniurb.it/handle/11576/2779452",
         "crossref": "https://doi.org/10.1080/1369118x.2026.2696929"
       },
       "source_ids": {
@@ -3564,12 +3524,14 @@
         "wos": "WOS:001815084400001",
         "scopus": "105044265882",
         "semanticScholar": "400f8bafe154651a776254cd1c7658274b299536",
-        "ora": null
+        "ora": "11576/2779452"
       },
       "metrics": {
         "total_citations": 1,
         "citation_sources": 3
       },
+      "oraHandle": "11576/2779452",
+      "oaPdfUrl": "https://ora.uniurb.it/bitstream/11576/2779452/3/ICS-Manuscript-V1.0.pdf",
       "crossref_type": "journal-article",
       "publisher": "Informa UK Limited",
       "influentialCitations": 0,
@@ -3694,6 +3656,50 @@
         "total_citations": 1,
         "citation_sources": 1
       }
+    },
+    {
+      "title": "Using Facebook’s Advertising Platform for Recruiting Online Survey Respondents",
+      "type": "book-chapter",
+      "venue": "SAGE Publications, Ltd.",
+      "authors": "Marino, Giada; Giglietto, Fabio; Iannelli, Laura",
+      "year": 2022,
+      "month": 1,
+      "day": 1,
+      "publicationDate": "2022-01-01",
+      "doi": "10.4135/9781529601886",
+      "citations": {
+        "scholar": 1,
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": 1
+      },
+      "source_urls": {
+        "orcid": "https://ora.uniurb.it/handle/11576/2705550",
+        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:mWEH9CqjF64C",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/72382eac0956d36291e3bf5d33e4f691aed75556",
+        "ora": null,
+        "crossref": "https://doi.org/10.4135/9781529601886"
+      },
+      "source_ids": {
+        "orcid": 133838372,
+        "scholar": "mWEH9CqjF64C",
+        "wos": null,
+        "scopus": null,
+        "semanticScholar": "72382eac0956d36291e3bf5d33e4f691aed75556",
+        "ora": null
+      },
+      "metrics": {
+        "total_citations": 1,
+        "citation_sources": 2
+      },
+      "crossref_type": "book",
+      "publisher": "SAGE Publications, Ltd.",
+      "influentialCitations": 0,
+      "isOpenAccess": false,
+      "openAccessPdf": null,
+      "fieldsOfStudy": []
     },
     {
       "title": "Il patchwork mediale",
@@ -6762,10 +6768,10 @@
       "with_scholar": 151,
       "with_wos": 0,
       "with_scopus": 25,
-      "with_semanticScholar": 94,
+      "with_semanticScholar": 95,
       "with_crossref": 72,
-      "with_ora": 12
+      "with_ora": 13
     }
   },
-  "lastUpdated": "2026-12-17T14:05:46.315Z"
+  "lastUpdated": "2026-12-18T07:42:06.943Z"
 }
