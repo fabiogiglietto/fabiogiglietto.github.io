@@ -105,7 +105,7 @@
       "citations": {
         "scholar": 272,
         "wos": null,
-        "scopus": 139,
+        "scopus": 140,
         "semanticScholar": 144
       },
       "source_urls": {
@@ -551,7 +551,7 @@
         "scholar": 49,
         "wos": null,
         "scopus": 23,
-        "semanticScholar": 20
+        "semanticScholar": 21
       },
       "source_urls": {
         "orcid": "https://doi.org/10.1080/1369118X.2019.1629692",
@@ -950,7 +950,7 @@
         "scholar": 25,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 10
+        "semanticScholar": 11
       },
       "source_urls": {
         "orcid": null,
@@ -3034,14 +3034,14 @@
         "scholar": 2,
         "wos": null,
         "scopus": null,
-        "semanticScholar": null
+        "semanticScholar": 1
       },
       "source_urls": {
         "orcid": "https://ora.uniurb.it/handle/11576/2779031",
         "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:A8cqit5AE6sC",
         "wos": null,
         "scopus": null,
-        "semanticScholar": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/23111a50c424cd4fe2adc24c5cab1295253946cc",
         "ora": null
       },
       "source_ids": {
@@ -3049,13 +3049,17 @@
         "scholar": "A8cqit5AE6sC",
         "wos": null,
         "scopus": null,
-        "semanticScholar": null,
+        "semanticScholar": "23111a50c424cd4fe2adc24c5cab1295253946cc",
         "ora": null
       },
       "metrics": {
         "total_citations": 2,
-        "citation_sources": 1
-      }
+        "citation_sources": 2
+      },
+      "influentialCitations": 0,
+      "isOpenAccess": true,
+      "openAccessPdf": "https://rosa.uniroma1.it/rosa03/mediascapes/article/download/19402/18385",
+      "fieldsOfStudy": []
     },
     {
       "title": "Analisi Computazionale del Parallelismo Politico in Italia: Il Caso delle Elezioni 2022",
@@ -3496,8 +3500,8 @@
     {
       "title": "Measuring partisan community dynamics: a longitudinal analysis of affective engagement in pro-Bolsonaro Facebook networks",
       "type": "journal-article",
-      "venue": "Information, Communication &amp; Society",
-      "authors": "Marino, Giada; Paroni, Bruna; Giglietto, Fabio",
+      "venue": "Information, Communication & Society",
+      "authors": "Giada Marino; Bruna Paroni; Fabio Giglietto",
       "year": 2026,
       "month": 7,
       "day": 8,
@@ -3515,8 +3519,7 @@
         "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:001815084400001&DestLinkType=FullRecord&DestApp=WOS_CPL",
         "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=105044265882&origin=inward",
         "semanticScholar": "https://www.semanticscholar.org/paper/400f8bafe154651a776254cd1c7658274b299536",
-        "ora": "https://ora.uniurb.it/handle/11576/2779452",
-        "crossref": "https://doi.org/10.1080/1369118x.2026.2696929"
+        "ora": "https://ora.uniurb.it/handle/11576/2779452"
       },
       "source_ids": {
         "orcid": 220070903,
@@ -3532,8 +3535,6 @@
       },
       "oraHandle": "11576/2779452",
       "oaPdfUrl": "https://ora.uniurb.it/bitstream/11576/2779452/3/ICS-Manuscript-V1.0.pdf",
-      "crossref_type": "journal-article",
-      "publisher": "Informa UK Limited",
       "influentialCitations": 0,
       "isOpenAccess": false,
       "openAccessPdf": null,
@@ -5660,7 +5661,7 @@
     },
     {
       "title": "Index to Volume 60, 2016",
-      "authors": "Bieke Zaman, Marije Nouwen, J. Vanattenhoven, Evelien de Ferrerre, J. van Looy, T. Kim, D. Atkin, W. Xu, Ji Young Park, Ji Y. Kim, Dong-Hee Shin, Patricia F. Phalen, Thomas B. Ksiazek, J. B. Garber, Rebecca A. Hayes, Caleb T. Carr, D. Y. Wohn, Natalya N. Bazarova, Brian E. Weeks, Fabio Giglietto",
+      "authors": "Bieke Zaman, Marije Nouwen, J. Vanattenhoven, Evelien de Ferrerre, J. van Looy, T. Kim, D. Atkin, W. Xu, Ji Young Park, Ji Y. Kim, Donghee Don Shin, Patricia F. Phalen, Thomas B. Ksiazek, J. B. Garber, Rebecca A. Hayes, Caleb T. Carr, D. Y. Wohn, Natalya N. Bazarova, Brian E. Weeks, Fabio Giglietto",
       "venue": "Journal of Broadcasting &amp; Electronic Media",
       "year": 2016,
       "doi": "10.1080/08838151.2016.1238236",
@@ -6768,10 +6769,10 @@
       "with_scholar": 151,
       "with_wos": 0,
       "with_scopus": 25,
-      "with_semanticScholar": 95,
-      "with_crossref": 72,
+      "with_semanticScholar": 96,
+      "with_crossref": 71,
       "with_ora": 13
     }
   },
-  "lastUpdated": "2026-12-18T13:41:08.138Z"
+  "lastUpdated": "2026-12-19T11:30:41.423Z"
 }
