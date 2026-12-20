@@ -2747,6 +2747,30 @@
       "author": "Felix Gaisbauer, Armin Pournaki, Jakob Ohme",
       "doi": null,
       "own": false
+    },
+    {
+      "id": "bibtex:Yang2025-iv",
+      "bibtexKey": "Yang2025-iv",
+      "title": "The Slow Coordination Problem: Beyond Ten-Second Thresholds",
+      "description": "AI-generated podcast discussion.\n\nReference:\nYang, Y., Paudel, R., McShan, J., Hindman, M., Huang, H. H., & Broniatowski, D. (2025). Coordinated link sharing on Facebook. https://doi.org/10.1038/s41598-025-00233-w",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Yang2025-iv.mp3",
+      "pubDate": "2027-01-06T08:16:59.853831+00:00",
+      "duration": "9:45",
+      "author": "Yunkang Yang, Ramesh Paudel, Jordan McShan, Matthew Hindman, H. Howie Huang, David Broniatowski",
+      "doi": "10.1038/s41598-025-00233-w",
+      "own": false
+    },
+    {
+      "id": "bibtex:Hartmann2025-px",
+      "bibtexKey": "Hartmann2025-px",
+      "title": "Echo Chambers Exist—Depending How You Measure Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHartmann, D., Wang, S. M., Pohlmann, L., & Berendt, B. (2025). A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes. https://doi.org/10.1007/s42001-025-00381-z",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hartmann2025-px.mp3",
+      "pubDate": "2027-01-07T08:16:59.853831+00:00",
+      "duration": "10:27",
+      "author": "David Hartmann, Sonja Mei Wang, Lena Pohlmann, Bettina Berendt",
+      "doi": "10.1007/s42001-025-00381-z",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5497,6 +5521,30 @@
       "author": "Felix Gaisbauer, Armin Pournaki, Jakob Ohme",
       "doi": null,
       "own": false
+    },
+    "Yang2025-iv": {
+      "id": "bibtex:Yang2025-iv",
+      "bibtexKey": "Yang2025-iv",
+      "title": "The Slow Coordination Problem: Beyond Ten-Second Thresholds",
+      "description": "AI-generated podcast discussion.\n\nReference:\nYang, Y., Paudel, R., McShan, J., Hindman, M., Huang, H. H., & Broniatowski, D. (2025). Coordinated link sharing on Facebook. https://doi.org/10.1038/s41598-025-00233-w",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Yang2025-iv.mp3",
+      "pubDate": "2027-01-06T08:16:59.853831+00:00",
+      "duration": "9:45",
+      "author": "Yunkang Yang, Ramesh Paudel, Jordan McShan, Matthew Hindman, H. Howie Huang, David Broniatowski",
+      "doi": "10.1038/s41598-025-00233-w",
+      "own": false
+    },
+    "Hartmann2025-px": {
+      "id": "bibtex:Hartmann2025-px",
+      "bibtexKey": "Hartmann2025-px",
+      "title": "Echo Chambers Exist—Depending How You Measure Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHartmann, D., Wang, S. M., Pohlmann, L., & Berendt, B. (2025). A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes. https://doi.org/10.1007/s42001-025-00381-z",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hartmann2025-px.mp3",
+      "pubDate": "2027-01-07T08:16:59.853831+00:00",
+      "duration": "10:27",
+      "author": "David Hartmann, Sonja Mei Wang, Lena Pohlmann, Bettina Berendt",
+      "doi": "10.1007/s42001-025-00381-z",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7659,9 +7707,33 @@
       "author": "Luca Luceri, Tanishq Vijay Salkar, Ashwin Balasubramanian, Gabriela Pinto, Chenning Sun, Emilio Ferrara",
       "doi": "10.1609/icwsm.v20i1.42711",
       "own": false
+    },
+    "10.1038/s41598-025-00233-w": {
+      "id": "bibtex:Yang2025-iv",
+      "bibtexKey": "Yang2025-iv",
+      "title": "The Slow Coordination Problem: Beyond Ten-Second Thresholds",
+      "description": "AI-generated podcast discussion.\n\nReference:\nYang, Y., Paudel, R., McShan, J., Hindman, M., Huang, H. H., & Broniatowski, D. (2025). Coordinated link sharing on Facebook. https://doi.org/10.1038/s41598-025-00233-w",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Yang2025-iv.mp3",
+      "pubDate": "2027-01-06T08:16:59.853831+00:00",
+      "duration": "9:45",
+      "author": "Yunkang Yang, Ramesh Paudel, Jordan McShan, Matthew Hindman, H. Howie Huang, David Broniatowski",
+      "doi": "10.1038/s41598-025-00233-w",
+      "own": false
+    },
+    "10.1007/s42001-025-00381-z": {
+      "id": "bibtex:Hartmann2025-px",
+      "bibtexKey": "Hartmann2025-px",
+      "title": "Echo Chambers Exist—Depending How You Measure Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHartmann, D., Wang, S. M., Pohlmann, L., & Berendt, B. (2025). A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes. https://doi.org/10.1007/s42001-025-00381-z",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hartmann2025-px.mp3",
+      "pubDate": "2027-01-07T08:16:59.853831+00:00",
+      "duration": "10:27",
+      "author": "David Hartmann, Sonja Mei Wang, Lena Pohlmann, Bettina Berendt",
+      "doi": "10.1007/s42001-025-00381-z",
+      "own": false
     }
   },
-  "totalEpisodes": 229,
-  "lastUpdated": "2026-12-19T13:02:29.508Z",
+  "totalEpisodes": 231,
+  "lastUpdated": "2026-12-20T02:50:23.890Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }

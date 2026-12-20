@@ -356,7 +356,7 @@
     {
       "title": "Coordinated Link Sharing Behavior as a Signal to Surface Sources of Problematic Information on Facebook",
       "type": "conference-paper",
-      "venue": null,
+      "venue": "International Conference on Social Media and Society",
       "authors": "Giglietto, Fabio; Righetti, Nicola; Rossi, Luca; Marino, Giada",
       "year": 2020,
       "month": 1,
@@ -375,7 +375,8 @@
         "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:000779244300011&DestLinkType=FullRecord&DestApp=WOS_CPL",
         "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=85088113452&origin=inward",
         "semanticScholar": "https://www.semanticscholar.org/paper/203da29a37a983c487ce75a894b0d70698077bf5",
-        "ora": null
+        "ora": null,
+        "crossref": "https://doi.org/10.1145/3400806.3400817"
       },
       "source_ids": {
         "orcid": 133838365,
@@ -389,6 +390,8 @@
         "total_citations": 67,
         "citation_sources": 3
       },
+      "crossref_type": "proceedings-article",
+      "publisher": "ACM",
       "influentialCitations": 5,
       "isOpenAccess": false,
       "openAccessPdf": null,
@@ -411,7 +414,7 @@
         "scholar": 64,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 34
+        "semanticScholar": 36
       },
       "source_urls": {
         "orcid": "http://www.scopus.com/inward/record.url?eid=2-s2.0-84938536467&partnerID=MN8TOARS",
@@ -491,8 +494,8 @@
     {
       "title": "Networked intimacy. Intimacy and friendship among Italian Facebook users",
       "type": "journal-article",
-      "venue": "Information Communication and Society",
-      "authors": "Farci, Manolo; Rossi, Luca; Artieri, Giovanni Boccia; Giglietto, Fabio",
+      "venue": "Information, Communication &amp; Society",
+      "authors": "Farci, Manolo; Rossi, Luca; Boccia Artieri, Giovanni; Giglietto, Fabio",
       "year": 2017,
       "month": null,
       "day": null,
@@ -510,7 +513,8 @@
         "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:000396827700010&DestLinkType=FullRecord&DestApp=WOS_CPL",
         "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=84976566310&origin=inward",
         "semanticScholar": "https://www.semanticscholar.org/paper/c19a8bd4a13366e0739cf0eea322c86340826cf8",
-        "ora": null
+        "ora": null,
+        "crossref": "https://doi.org/10.1080/1369118x.2016.1203970"
       },
       "source_ids": {
         "orcid": 34344537,
@@ -524,6 +528,8 @@
         "total_citations": 51,
         "citation_sources": 3
       },
+      "crossref_type": "journal-article",
+      "publisher": "Informa UK Limited",
       "influentialCitations": 2,
       "isOpenAccess": true,
       "openAccessPdf": "https://pure.itu.dk/ws/files/82451783/Networked_Intimacy.pdf",
@@ -904,7 +910,7 @@
         "scholar": 26,
         "wos": null,
         "scopus": 14,
-        "semanticScholar": 13
+        "semanticScholar": 14
       },
       "source_urls": {
         "orcid": "https://doi.org/10.1177/20563051231196866",
@@ -1052,7 +1058,7 @@
         "total_citations": 21,
         "citation_sources": 2
       },
-      "influentialCitations": 2,
+      "influentialCitations": 1,
       "isOpenAccess": false,
       "openAccessPdf": null,
       "fieldsOfStudy": []
@@ -3533,8 +3539,8 @@
       "crossref_type": "journal-article",
       "publisher": "Informa UK Limited",
       "influentialCitations": 0,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
+      "isOpenAccess": true,
+      "openAccessPdf": "https://hdl.handle.net/11576/2779452",
       "fieldsOfStudy": []
     },
     {
@@ -6767,9 +6773,9 @@
       "with_wos": 0,
       "with_scopus": 25,
       "with_semanticScholar": 96,
-      "with_crossref": 70,
+      "with_crossref": 72,
       "with_ora": 13
     }
   },
-  "lastUpdated": "2026-12-19T13:03:03.239Z"
+  "lastUpdated": "2026-12-20T02:50:58.116Z"
 }
