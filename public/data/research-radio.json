@@ -2783,6 +2783,30 @@
       "author": "Fabio A. Votta, Tom Dobber, Benjamin Guinaudeau, Natali Helberger, Claes H. de Vreese",
       "doi": "10.1080/10584609.2024.2439317",
       "own": false
+    },
+    {
+      "id": "bibtex:Bruns2025-fz",
+      "bibtexKey": "Bruns2025-fz",
+      "title": "Untangling the Furball: When Networks Stop Making Sense",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBruns, A., Kasianenko, K., Suresh, V. P., Dehghan, E., & Vodden, L. (2025). Untangling the furball: A practice mapping approach to the analysis of multimodal interactions in social networks. https://doi.org/10.1177/20563051251331748",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bruns2025-fz.mp3",
+      "pubDate": "2027-01-09T08:16:59.853831+00:00",
+      "duration": "10:31",
+      "author": "Axel Bruns, Kateryna Kasianenko, Vish Padinjaredath Suresh, Ehsan Dehghan, Laura Vodden",
+      "doi": "10.1177/20563051251331748",
+      "own": false
+    },
+    {
+      "id": "bibtex:Esau2025-tf",
+      "bibtexKey": "Esau2025-tf",
+      "title": "Beyond the Noise: Why Real Polarization Lives in Connections, Not Posts",
+      "description": "AI-generated podcast discussion.\n\nReference:\nEsau, K. (2025). The quality of connections: Deliberative reciprocity and inclusive listening as antidote to destructive polarization online. https://doi.org/10.1177/20563051251332421",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Esau2025-tf.mp3",
+      "pubDate": "2027-01-10T08:16:59.853831+00:00",
+      "duration": "10:55",
+      "author": "Katharina Esau",
+      "doi": "10.1177/20563051251332421",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5569,6 +5593,30 @@
       "author": "Fabio A. Votta, Tom Dobber, Benjamin Guinaudeau, Natali Helberger, Claes H. de Vreese",
       "doi": "10.1080/10584609.2024.2439317",
       "own": false
+    },
+    "Bruns2025-fz": {
+      "id": "bibtex:Bruns2025-fz",
+      "bibtexKey": "Bruns2025-fz",
+      "title": "Untangling the Furball: When Networks Stop Making Sense",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBruns, A., Kasianenko, K., Suresh, V. P., Dehghan, E., & Vodden, L. (2025). Untangling the furball: A practice mapping approach to the analysis of multimodal interactions in social networks. https://doi.org/10.1177/20563051251331748",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bruns2025-fz.mp3",
+      "pubDate": "2027-01-09T08:16:59.853831+00:00",
+      "duration": "10:31",
+      "author": "Axel Bruns, Kateryna Kasianenko, Vish Padinjaredath Suresh, Ehsan Dehghan, Laura Vodden",
+      "doi": "10.1177/20563051251331748",
+      "own": false
+    },
+    "Esau2025-tf": {
+      "id": "bibtex:Esau2025-tf",
+      "bibtexKey": "Esau2025-tf",
+      "title": "Beyond the Noise: Why Real Polarization Lives in Connections, Not Posts",
+      "description": "AI-generated podcast discussion.\n\nReference:\nEsau, K. (2025). The quality of connections: Deliberative reciprocity and inclusive listening as antidote to destructive polarization online. https://doi.org/10.1177/20563051251332421",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Esau2025-tf.mp3",
+      "pubDate": "2027-01-10T08:16:59.853831+00:00",
+      "duration": "10:55",
+      "author": "Katharina Esau",
+      "doi": "10.1177/20563051251332421",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7767,9 +7815,33 @@
       "author": "Fabio A. Votta, Tom Dobber, Benjamin Guinaudeau, Natali Helberger, Claes H. de Vreese",
       "doi": "10.1080/10584609.2024.2439317",
       "own": false
+    },
+    "10.1177/20563051251331748": {
+      "id": "bibtex:Bruns2025-fz",
+      "bibtexKey": "Bruns2025-fz",
+      "title": "Untangling the Furball: When Networks Stop Making Sense",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBruns, A., Kasianenko, K., Suresh, V. P., Dehghan, E., & Vodden, L. (2025). Untangling the furball: A practice mapping approach to the analysis of multimodal interactions in social networks. https://doi.org/10.1177/20563051251331748",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bruns2025-fz.mp3",
+      "pubDate": "2027-01-09T08:16:59.853831+00:00",
+      "duration": "10:31",
+      "author": "Axel Bruns, Kateryna Kasianenko, Vish Padinjaredath Suresh, Ehsan Dehghan, Laura Vodden",
+      "doi": "10.1177/20563051251331748",
+      "own": false
+    },
+    "10.1177/20563051251332421": {
+      "id": "bibtex:Esau2025-tf",
+      "bibtexKey": "Esau2025-tf",
+      "title": "Beyond the Noise: Why Real Polarization Lives in Connections, Not Posts",
+      "description": "AI-generated podcast discussion.\n\nReference:\nEsau, K. (2025). The quality of connections: Deliberative reciprocity and inclusive listening as antidote to destructive polarization online. https://doi.org/10.1177/20563051251332421",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Esau2025-tf.mp3",
+      "pubDate": "2027-01-10T08:16:59.853831+00:00",
+      "duration": "10:55",
+      "author": "Katharina Esau",
+      "doi": "10.1177/20563051251332421",
+      "own": false
     }
   },
-  "totalEpisodes": 232,
-  "lastUpdated": "2026-12-20T09:01:07.702Z",
+  "totalEpisodes": 234,
+  "lastUpdated": "2026-12-20T11:39:43.223Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
