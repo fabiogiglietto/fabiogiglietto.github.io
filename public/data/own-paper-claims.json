@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T14:16:49.000Z",
+  "lastUpdated": "2026-12-21T16:38:26.904Z",
   "source": "https://raw.githubusercontent.com/fabiogiglietto/fg-zettelkasten/main/data/state.json",
   "papers": [
     {
@@ -399,6 +399,19 @@
       "Findings": [
         "No findings are available; the item contains no substantive content in the material provided."
       ],
+      "contentHash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bibtexKey": "Giglietto2020-37b1a5a0",
+      "title": "Coordinated Link Sharing Behavior as a Signal to Surface Sources of Problematic Information on Facebook",
+      "year": 2020,
+      "doi": "10.1145/3400806.3400817",
+      "Summary": "This paper proposes using **coordinated link sharing behavior** as a detection signal for surfacing sources of problematic information on Facebook. The central argument, as reflected in the title, is that patterns of coordinated sharing — multiple accounts or pages posting the same links within suspiciously tight time windows — can be leveraged not merely to flag inauthentic coordination but to identify the sources from which problematic information originates. The work situates itself within the broader research agenda on platform integrity, information disorder, and coordinated inauthentic behavior.\n\n> **Note:** No abstract or full text was available for this paper. The following sections are reconstructed from the title and bibliographic metadata only and should be verified against the source.",
+      "KeyContributions": [
+        "Introduces (or discusses) coordinated link sharing behavior as an analytical approach for identifying sources of problematic information on Facebook.",
+        "Frames coordinated sharing not only as a marker of inauthenticity but as a *signal* that can surface the origins of problematic content."
+      ],
+      "Findings": "No specific findings were available in the provided materials.",
       "contentHash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
     },
     {

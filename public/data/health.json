@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T14:19:59.788Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/50820065571",
+  "updatedAt": "2026-12-21T16:42:38.830Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/50848192438",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -19,7 +19,7 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 1,
+      "consecutiveBad": 2,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-12-08T17:43:04.241Z"
@@ -27,11 +27,11 @@
     "university": {
       "kind": "source",
       "label": "University profile",
-      "status": "ok",
-      "count": 1,
+      "status": "failed",
+      "count": null,
       "lastOkCount": 1,
-      "consecutiveBad": 0,
-      "consecutiveOk": 15,
+      "consecutiveBad": 1,
+      "consecutiveOk": 0,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 52,
+      "consecutiveOk": 53,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 86,
+      "consecutiveOk": 87,
       "degraded": false,
       "since": null
     },
@@ -64,7 +64,7 @@
       "count": 5,
       "lastOkCount": 5,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -97,7 +97,7 @@
       "count": 104,
       "lastOkCount": 104,
       "consecutiveBad": 0,
-      "consecutiveOk": 3,
+      "consecutiveOk": 4,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 342,
       "lastOkCount": 342,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 2,
       "lastOkCount": 109,
-      "consecutiveBad": 56,
+      "consecutiveBad": 57,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 236,
       "lastOkCount": 236,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -138,10 +138,10 @@
       "kind": "source",
       "label": "fg-zettelkasten",
       "status": "ok",
-      "count": 389,
-      "lastOkCount": 389,
+      "count": 390,
+      "lastOkCount": 390,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -149,10 +149,10 @@
       "kind": "source",
       "label": "Own paper claims",
       "status": "ok",
-      "count": 29,
-      "lastOkCount": 29,
+      "count": 30,
+      "lastOkCount": 30,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 106,
+      "consecutiveOk": 107,
       "degraded": false,
       "since": null
     }
