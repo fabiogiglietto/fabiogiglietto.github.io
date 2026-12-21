@@ -2807,6 +2807,30 @@
       "author": "Katharina Esau",
       "doi": "10.1177/20563051251332421",
       "own": false
+    },
+    {
+      "id": "bibtex:Recuero2026-kx",
+      "bibtexKey": "Recuero2026-kx",
+      "title": "How Disinformation Survives Being Debunked",
+      "description": "AI-generated podcast discussion.\n\nReference:\nR, R., O, V., & M, B. (2026). Resilience through adaptation: The evolving storyline of disinformation narratives. https://scholar.google.com/scholar?q=Resilience%20through%20adaptation%3A%20The%20evolving%20storyline%20of%20disinformation%20narratives",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Recuero2026-kx.mp3",
+      "pubDate": "2027-01-11T08:16:59.853831+00:00",
+      "duration": "9:55",
+      "author": "Recuero, R, Vinhas, O, Bastos, M",
+      "doi": null,
+      "own": false
+    },
+    {
+      "id": "bibtex:Moran2025-qn",
+      "bibtexKey": "Moran2025-qn",
+      "title": "Trust and Safety in Freefall: Inside the Great Content Moderation Upheaval",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMoran, R. E., Schafer, J., Bayar, M., & Starbird, K. (2025). The end of trust and safety?: Examining the future of content moderation and upheavals in professional online safety efforts. https://doi.org/10.1145/3706598.3713662",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Moran2025-qn.mp3",
+      "pubDate": "2027-01-12T08:16:59.853831+00:00",
+      "duration": "7:55",
+      "author": "Rachel Elizabeth Moran, Joseph Schafer, Mert Bayar, Kate Starbird",
+      "doi": "10.1145/3706598.3713662",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5617,6 +5641,30 @@
       "author": "Katharina Esau",
       "doi": "10.1177/20563051251332421",
       "own": false
+    },
+    "Recuero2026-kx": {
+      "id": "bibtex:Recuero2026-kx",
+      "bibtexKey": "Recuero2026-kx",
+      "title": "How Disinformation Survives Being Debunked",
+      "description": "AI-generated podcast discussion.\n\nReference:\nR, R., O, V., & M, B. (2026). Resilience through adaptation: The evolving storyline of disinformation narratives. https://scholar.google.com/scholar?q=Resilience%20through%20adaptation%3A%20The%20evolving%20storyline%20of%20disinformation%20narratives",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Recuero2026-kx.mp3",
+      "pubDate": "2027-01-11T08:16:59.853831+00:00",
+      "duration": "9:55",
+      "author": "Recuero, R, Vinhas, O, Bastos, M",
+      "doi": null,
+      "own": false
+    },
+    "Moran2025-qn": {
+      "id": "bibtex:Moran2025-qn",
+      "bibtexKey": "Moran2025-qn",
+      "title": "Trust and Safety in Freefall: Inside the Great Content Moderation Upheaval",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMoran, R. E., Schafer, J., Bayar, M., & Starbird, K. (2025). The end of trust and safety?: Examining the future of content moderation and upheavals in professional online safety efforts. https://doi.org/10.1145/3706598.3713662",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Moran2025-qn.mp3",
+      "pubDate": "2027-01-12T08:16:59.853831+00:00",
+      "duration": "7:55",
+      "author": "Rachel Elizabeth Moran, Joseph Schafer, Mert Bayar, Kate Starbird",
+      "doi": "10.1145/3706598.3713662",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7839,9 +7887,21 @@
       "author": "Katharina Esau",
       "doi": "10.1177/20563051251332421",
       "own": false
+    },
+    "10.1145/3706598.3713662": {
+      "id": "bibtex:Moran2025-qn",
+      "bibtexKey": "Moran2025-qn",
+      "title": "Trust and Safety in Freefall: Inside the Great Content Moderation Upheaval",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMoran, R. E., Schafer, J., Bayar, M., & Starbird, K. (2025). The end of trust and safety?: Examining the future of content moderation and upheavals in professional online safety efforts. https://doi.org/10.1145/3706598.3713662",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Moran2025-qn.mp3",
+      "pubDate": "2027-01-12T08:16:59.853831+00:00",
+      "duration": "7:55",
+      "author": "Rachel Elizabeth Moran, Joseph Schafer, Mert Bayar, Kate Starbird",
+      "doi": "10.1145/3706598.3713662",
+      "own": false
     }
   },
-  "totalEpisodes": 234,
-  "lastUpdated": "2026-12-20T15:06:56.582Z",
+  "totalEpisodes": 236,
+  "lastUpdated": "2026-12-21T14:16:48.805Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }

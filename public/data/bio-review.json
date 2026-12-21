@@ -1,32 +1,42 @@
 {
-  "reviewedAt": "2026-12-07T18:32:41.074Z",
+  "reviewedAt": "2026-12-21T14:19:59.699Z",
   "model": "claude-fable-5",
   "effort": "medium",
-  "summary": "Recast the concluded vera.ai, PROMPT and EACEA roles in the past tense, restored the authoritative biography's account of the 2025 Meta working paper's citation in a European Commission written question and Italian press coverage (without the press release's stronger causal claims), aligned the research-focus wording with the fact sheet, and tightened the prose throughout.",
+  "summary": "Tightened the prose, replaced the vague description of the Meta paper's finding with its own quantified results, downgraded the unsupported policy-impact and 'extensive coverage' claims to what the authoritative biography states, moved concluded project roles to the past tense, and added the omitted doctorate and rapporteur facts.",
   "flags": [
     {
-      "claim": "participating as a partner on the PROMPT project to track cross-European misinformation trajectories",
-      "issue": "The present-tense framing implies an ongoing role, but the fact sheet states PROMPT concluded in February 2026; restated in the past tense with the project's actual focus (monitoring disinformation narratives in Europe).",
+      "claim": "This research informed European policy discussions",
+      "issue": "The authoritative biography supports only that the paper was cited in a written question to the European Commission (E-10-2026-000086). A broader claim that it 'informed European policy discussions' is a third-party-impact claim no source states; the Open article's mention of a bipartisan law is a web mention and cannot support it. Rewritten to state only the citation.",
       "severity": "overstated"
     },
     {
-      "claim": "His recent European roles include serving as Work Package 4 Leader for the Horizon Europe project vera.ai",
-      "issue": "vera.ai concluded in October 2025 per the fact sheet; the ambiguous present-tense construction could read as ongoing, so it was recast in the past tense with the end date.",
+      "claim": "which demonstrated significant reach suppression among elected officials",
+      "issue": "The paper itself quantifies the effect (72.1% peak-to-trough decline for re-elected MPs, 24.3% for extremists, who grew total reach by posting more often). The vague intensifier was replaced with the paper's own quantification per the precision rule.",
       "severity": "overstated"
     },
     {
-      "claim": "alongside evaluating project proposals for the European Education and Culture Executive Agency",
-      "issue": "The fact sheet stamps this appointment as running to September 2026; that end date has passed, so it is a concluded role and must be stated in the past tense, not as an ongoing activity.",
+      "claim": "received extensive coverage across Italian news outlets",
+      "issue": "The authoritative biography states 'national media coverage' in Italy between January and April 2026 in named outlets; 'extensive' asserts more than the source. Rewritten as national media coverage.",
       "severity": "overstated"
     },
     {
-      "claim": "Beyond academic research, Giglietto engages in platform governance and expert advisory roles",
-      "issue": "The biography omitted the impact of his 2025 Meta working paper, which the authoritative biography states was cited in a written question to the European Commission (European Parliament, 2026) and received Italian national media coverage; this supported fact was restored. Note the university press release's stronger claim that the study 'sparked a European Parliament inquiry and an AGCOM hearing' is a web mention and was NOT added.",
+      "claim": "participating as a partner in the PROMPT consortium",
+      "issue": "PROMPT concluded in February 2026 per the authoritative biography; the present-participle framing suggests an ongoing role. Rewritten in the past tense (likewise vera.ai, concluded October 2025).",
+      "severity": "overstated"
+    },
+    {
+      "claim": "serving as an evaluator for EACEA",
+      "issue": "The authoritative biography states he was appointed evaluator and rapporteur; the biography dropped the rapporteur role. Added, without naming any call, topic or contract number.",
       "severity": "omission"
     },
     {
-      "claim": "the intersection of computational social science, platform governance, and political communication",
-      "issue": "The fact sheet describes his research as the intersection of computational social science, analysis of digital platforms and political communication; 'platform governance' is a subtle reframing, replaced with the source's wording.",
+      "claim": "Fabio Giglietto is Full Professor of Internet Studies in the Department of Communication Sciences, Humanities and International Studies at the University of Urbino Carlo Bo.",
+      "issue": "The authoritative biography notes he earned his doctorate at the same institution, a relevant fact the biography omitted. Added in the revision.",
+      "severity": "omission"
+    },
+    {
+      "claim": "Beyond his academic posts, he is active in several international professional networks",
+      "issue": "Filler phrasing ('Beyond his academic posts', 'active in several international professional networks') adds no information; tightened in the revision.",
       "severity": "style"
     }
   ]
