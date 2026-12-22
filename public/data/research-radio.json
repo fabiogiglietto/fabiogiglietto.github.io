@@ -2843,6 +2843,18 @@
       "author": "Arnav Arora, Srishti Yadav, Maria Antoniak, Serge Belongie, Isabelle Augenstein",
       "doi": null,
       "own": false
+    },
+    {
+      "id": "bibtex:Humprecht2025-ml",
+      "bibtexKey": "Humprecht2025-ml",
+      "title": "Why Misinformation Research is Stuck in the West",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHumprecht, E., Valenzuela, S., Esser, F., & Tandoc, E. C. (2025). Advancing the study of political misinformation across countries and platforms—introduction to the special issue. https://doi.org/10.1177/19401612251327530",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Humprecht2025-ml.mp3",
+      "pubDate": "2027-01-14T08:16:59.853831+00:00",
+      "duration": "8:19",
+      "author": "Edda Humprecht, Sebastián Valenzuela, Frank Esser, Edson C. Tandoc",
+      "doi": "10.1177/19401612251327530",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5689,6 +5701,18 @@
       "author": "Arnav Arora, Srishti Yadav, Maria Antoniak, Serge Belongie, Isabelle Augenstein",
       "doi": null,
       "own": false
+    },
+    "Humprecht2025-ml": {
+      "id": "bibtex:Humprecht2025-ml",
+      "bibtexKey": "Humprecht2025-ml",
+      "title": "Why Misinformation Research is Stuck in the West",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHumprecht, E., Valenzuela, S., Esser, F., & Tandoc, E. C. (2025). Advancing the study of political misinformation across countries and platforms—introduction to the special issue. https://doi.org/10.1177/19401612251327530",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Humprecht2025-ml.mp3",
+      "pubDate": "2027-01-14T08:16:59.853831+00:00",
+      "duration": "8:19",
+      "author": "Edda Humprecht, Sebastián Valenzuela, Frank Esser, Edson C. Tandoc",
+      "doi": "10.1177/19401612251327530",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -7923,9 +7947,21 @@
       "author": "Rachel Elizabeth Moran, Joseph Schafer, Mert Bayar, Kate Starbird",
       "doi": "10.1145/3706598.3713662",
       "own": false
+    },
+    "10.1177/19401612251327530": {
+      "id": "bibtex:Humprecht2025-ml",
+      "bibtexKey": "Humprecht2025-ml",
+      "title": "Why Misinformation Research is Stuck in the West",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHumprecht, E., Valenzuela, S., Esser, F., & Tandoc, E. C. (2025). Advancing the study of political misinformation across countries and platforms—introduction to the special issue. https://doi.org/10.1177/19401612251327530",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Humprecht2025-ml.mp3",
+      "pubDate": "2027-01-14T08:16:59.853831+00:00",
+      "duration": "8:19",
+      "author": "Edda Humprecht, Sebastián Valenzuela, Frank Esser, Edson C. Tandoc",
+      "doi": "10.1177/19401612251327530",
+      "own": false
     }
   },
-  "totalEpisodes": 237,
-  "lastUpdated": "2026-12-22T12:26:35.901Z",
+  "totalEpisodes": 238,
+  "lastUpdated": "2026-12-22T13:30:21.473Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
