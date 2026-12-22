@@ -241,7 +241,7 @@
         "scholar": 0,
         "wos": null,
         "scopus": null,
-        "semanticScholar": 125
+        "semanticScholar": 126
       },
       "source_urls": {
         "orcid": null,
@@ -260,7 +260,7 @@
         "ora": null
       },
       "metrics": {
-        "total_citations": 125,
+        "total_citations": 126,
         "citation_sources": 2
       },
       "influentialCitations": 5,
@@ -393,8 +393,8 @@
       "crossref_type": "proceedings-article",
       "publisher": "ACM",
       "influentialCitations": 5,
-      "isOpenAccess": false,
-      "openAccessPdf": null,
+      "isOpenAccess": true,
+      "openAccessPdf": "https://dl.acm.org/doi/pdf/10.1145/3400806.3400817",
       "fieldsOfStudy": [
         "Political Science",
         "Computer Science"
@@ -3800,14 +3800,14 @@
         "scholar": 1,
         "wos": null,
         "scopus": null,
-        "semanticScholar": null
+        "semanticScholar": 0
       },
       "source_urls": {
         "orcid": null,
         "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:YsMSGLbcyi4C",
         "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:000288986600008&DestLinkType=FullRecord&DestApp=WOS_CPL",
         "scopus": null,
-        "semanticScholar": null,
+        "semanticScholar": "https://www.semanticscholar.org/paper/e17990536d97309d79d7307c66569f92f78d383a",
         "ora": null,
         "crossref": "https://doi.org/10.1080/1369118x.2010.516760"
       },
@@ -3816,15 +3816,21 @@
         "scholar": "YsMSGLbcyi4C",
         "wos": "WOS:000288986600008",
         "scopus": null,
-        "semanticScholar": null,
+        "semanticScholar": "e17990536d97309d79d7307c66569f92f78d383a",
         "ora": null
       },
       "metrics": {
         "total_citations": 1,
-        "citation_sources": 1
+        "citation_sources": 2
       },
       "crossref_type": "journal-article",
-      "publisher": "Informa UK Limited"
+      "publisher": "Informa UK Limited",
+      "influentialCitations": 0,
+      "isOpenAccess": false,
+      "openAccessPdf": null,
+      "fieldsOfStudy": [
+        "Sociology"
+      ]
     },
     {
       "title": "Mediazione tecnologica e didattica a distanza… verso una soluzione human-centered",
@@ -6765,17 +6771,17 @@
   ],
   "metrics": {
     "total_publications": 169,
-    "total_citations": 2635,
+    "total_citations": 2636,
     "h_index": 23,
     "i10_index": 38,
     "citation_sources": {
       "with_scholar": 151,
       "with_wos": 0,
       "with_scopus": 25,
-      "with_semanticScholar": 96,
+      "with_semanticScholar": 97,
       "with_crossref": 72,
       "with_ora": 13
     }
   },
-  "lastUpdated": "2026-12-22T13:30:56.268Z"
+  "lastUpdated": "2026-12-22T14:54:15.549Z"
 }
