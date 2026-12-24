@@ -2903,6 +2903,30 @@
       "author": "Timothy Graham",
       "doi": "10.1080/15295036.2025.2473002",
       "own": false
+    },
+    {
+      "id": "bibtex:Le-Mens2025-qz",
+      "bibtexKey": "Le-Mens2025-qz",
+      "title": "Ask an LLM, Average the Answers: Why Simple Beats Complex",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMens, G. L., & Gallego, A. (2025). Positioning political texts with large language models by asking and averaging. https://doi.org/10.1017/pan.2024.29",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Le-Mens2025-qz.mp3",
+      "pubDate": "2027-01-19T08:16:59.853831+00:00",
+      "duration": "9:57",
+      "author": "Gaël Le Mens, Aina Gallego",
+      "doi": "10.1017/pan.2024.29",
+      "own": false
+    },
+    {
+      "id": "bibtex:DiGiuseppe2025-es",
+      "bibtexKey": "DiGiuseppe2025-es",
+      "title": "When LLMs Rate Open Answers: A Better Way",
+      "description": "AI-generated podcast discussion.\n\nReference:\nDiGiuseppe, M., & Flynn, M. E. (2025). Scaling open-ended survey responses using LLM-paired comparisons. https://doi.org/10.31235/osf.io/39ajg_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/DiGiuseppe2025-es.mp3",
+      "pubDate": "2027-01-20T08:16:59.853831+00:00",
+      "duration": "9:16",
+      "author": "Matthew DiGiuseppe, Michael E Flynn",
+      "doi": "10.31235/osf.io/39ajg_v2",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5809,6 +5833,30 @@
       "author": "Timothy Graham",
       "doi": "10.1080/15295036.2025.2473002",
       "own": false
+    },
+    "Le-Mens2025-qz": {
+      "id": "bibtex:Le-Mens2025-qz",
+      "bibtexKey": "Le-Mens2025-qz",
+      "title": "Ask an LLM, Average the Answers: Why Simple Beats Complex",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMens, G. L., & Gallego, A. (2025). Positioning political texts with large language models by asking and averaging. https://doi.org/10.1017/pan.2024.29",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Le-Mens2025-qz.mp3",
+      "pubDate": "2027-01-19T08:16:59.853831+00:00",
+      "duration": "9:57",
+      "author": "Gaël Le Mens, Aina Gallego",
+      "doi": "10.1017/pan.2024.29",
+      "own": false
+    },
+    "DiGiuseppe2025-es": {
+      "id": "bibtex:DiGiuseppe2025-es",
+      "bibtexKey": "DiGiuseppe2025-es",
+      "title": "When LLMs Rate Open Answers: A Better Way",
+      "description": "AI-generated podcast discussion.\n\nReference:\nDiGiuseppe, M., & Flynn, M. E. (2025). Scaling open-ended survey responses using LLM-paired comparisons. https://doi.org/10.31235/osf.io/39ajg_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/DiGiuseppe2025-es.mp3",
+      "pubDate": "2027-01-20T08:16:59.853831+00:00",
+      "duration": "9:16",
+      "author": "Matthew DiGiuseppe, Michael E Flynn",
+      "doi": "10.31235/osf.io/39ajg_v2",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -8079,9 +8127,33 @@
       "author": "Timothy Graham",
       "doi": "10.1080/15295036.2025.2473002",
       "own": false
+    },
+    "10.1017/pan.2024.29": {
+      "id": "bibtex:Le-Mens2025-qz",
+      "bibtexKey": "Le-Mens2025-qz",
+      "title": "Ask an LLM, Average the Answers: Why Simple Beats Complex",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMens, G. L., & Gallego, A. (2025). Positioning political texts with large language models by asking and averaging. https://doi.org/10.1017/pan.2024.29",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Le-Mens2025-qz.mp3",
+      "pubDate": "2027-01-19T08:16:59.853831+00:00",
+      "duration": "9:57",
+      "author": "Gaël Le Mens, Aina Gallego",
+      "doi": "10.1017/pan.2024.29",
+      "own": false
+    },
+    "10.31235/osf.io/39ajg_v2": {
+      "id": "bibtex:DiGiuseppe2025-es",
+      "bibtexKey": "DiGiuseppe2025-es",
+      "title": "When LLMs Rate Open Answers: A Better Way",
+      "description": "AI-generated podcast discussion.\n\nReference:\nDiGiuseppe, M., & Flynn, M. E. (2025). Scaling open-ended survey responses using LLM-paired comparisons. https://doi.org/10.31235/osf.io/39ajg_v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/DiGiuseppe2025-es.mp3",
+      "pubDate": "2027-01-20T08:16:59.853831+00:00",
+      "duration": "9:16",
+      "author": "Matthew DiGiuseppe, Michael E Flynn",
+      "doi": "10.31235/osf.io/39ajg_v2",
+      "own": false
     }
   },
-  "totalEpisodes": 242,
-  "lastUpdated": "2026-12-23T14:42:39.839Z",
+  "totalEpisodes": 244,
+  "lastUpdated": "2026-12-24T13:15:36.859Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
