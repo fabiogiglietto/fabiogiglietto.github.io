@@ -2927,6 +2927,30 @@
       "author": "Matthew DiGiuseppe, Michael E Flynn",
       "doi": "10.31235/osf.io/39ajg_v2",
       "own": false
+    },
+    {
+      "id": "bibtex:Kristensen2025-ni",
+      "bibtexKey": "Kristensen2025-ni",
+      "title": "Same Link, Different Heat: Where Does Polarization Live?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBæk, K. J., & Bæk, K. J. (2025). Platform polarization. Do alternative platforms drive discursive polarization?. https://scholar.google.com/scholar?q=Platform%20polarization.%20Do%20alternative%20platforms%20drive%20discursive%20polarization%3F",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Kristensen2025-ni.mp3",
+      "pubDate": "2027-01-21T08:16:59.853831+00:00",
+      "duration": "8:47",
+      "author": "Kristensen, Jakob Bæk, Kristensen, Jakob Bæk",
+      "doi": null,
+      "own": false
+    },
+    {
+      "id": "bibtex:Minici2024-tf",
+      "bibtexKey": "Minici2024-tf",
+      "title": "Catching the Coordinators: How AI Unmasks Information Operations",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMinici, M., Luceri, L., Fabbri, F., & Ferrara, E. (2024). IOHunter: Graph foundation model to uncover online information operations. http://arxiv.org/abs/2412.14663v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Minici2024-tf.mp3",
+      "pubDate": "2027-01-22T08:16:59.853831+00:00",
+      "duration": "8:42",
+      "author": "Marco Minici, Luca Luceri, Francesco Fabbri, Emilio Ferrara",
+      "doi": null,
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -5857,6 +5881,30 @@
       "author": "Matthew DiGiuseppe, Michael E Flynn",
       "doi": "10.31235/osf.io/39ajg_v2",
       "own": false
+    },
+    "Kristensen2025-ni": {
+      "id": "bibtex:Kristensen2025-ni",
+      "bibtexKey": "Kristensen2025-ni",
+      "title": "Same Link, Different Heat: Where Does Polarization Live?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBæk, K. J., & Bæk, K. J. (2025). Platform polarization. Do alternative platforms drive discursive polarization?. https://scholar.google.com/scholar?q=Platform%20polarization.%20Do%20alternative%20platforms%20drive%20discursive%20polarization%3F",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Kristensen2025-ni.mp3",
+      "pubDate": "2027-01-21T08:16:59.853831+00:00",
+      "duration": "8:47",
+      "author": "Kristensen, Jakob Bæk, Kristensen, Jakob Bæk",
+      "doi": null,
+      "own": false
+    },
+    "Minici2024-tf": {
+      "id": "bibtex:Minici2024-tf",
+      "bibtexKey": "Minici2024-tf",
+      "title": "Catching the Coordinators: How AI Unmasks Information Operations",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMinici, M., Luceri, L., Fabbri, F., & Ferrara, E. (2024). IOHunter: Graph foundation model to uncover online information operations. http://arxiv.org/abs/2412.14663v2",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Minici2024-tf.mp3",
+      "pubDate": "2027-01-22T08:16:59.853831+00:00",
+      "duration": "8:42",
+      "author": "Marco Minici, Luca Luceri, Francesco Fabbri, Emilio Ferrara",
+      "doi": null,
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -8153,7 +8201,7 @@
       "own": false
     }
   },
-  "totalEpisodes": 244,
-  "lastUpdated": "2026-12-24T14:41:50.087Z",
+  "totalEpisodes": 246,
+  "lastUpdated": "2026-12-25T13:04:25.401Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
