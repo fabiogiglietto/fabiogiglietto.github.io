@@ -29,8 +29,8 @@
       </button>
 
       <div class="papers-carousel" id="papersCarousel">
-      {%- assign recent_papers = toread_data.papers | sort: 'dateAdded' | reverse -%}
-      {%- for paper in recent_papers -%}
+      {%- comment -%} Already ordered by scripts/collectors/toread.js, newest first. {%- endcomment -%}
+      {%- for paper in toread_data.papers -%}
         {%- if paper.doi -%}
           {%- assign paper_link = "https://doi.org/" | append: paper.doi -%}
         {%- elsif paper.url -%}
@@ -105,7 +105,9 @@
             {% endif %}
             
             <div class="paper-footer">
-                <span class="date-added">Added {{ paper.dateAdded | date: "%b %d, %Y" }}</span>
+                {% if paper.dateAdded %}
+                  <span class="date-added">Added {{ paper.dateAdded | date: "%b %d, %Y" }}</span>
+                {% endif %}
                 {% if paper.doi %}
                   <span class="doi-text">DOI: {{ paper.doi }}</span>
                 {% endif %}

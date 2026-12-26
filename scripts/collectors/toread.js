@@ -42,6 +42,25 @@ class ToreadCollector {
     return isNaN(date.getFullYear()) ? null : date.getFullYear();
   }
 
+  /**
+   * The day the paper entered the reading list, or null when the feed does not
+   * say. `date_published` is no substitute: it is the journal's date, often a
+   * future issue or 1 January of a bare year.
+   */
+  extractDateAdded(item) {
+    const added = item._discovery_date;
+    return added && !isNaN(Date.parse(added)) ? added : null;
+  }
+
+  /**
+   * Sort in place, most recently added first, undated papers last. Ties keep
+   * the feed's own order. The page prints papers in this order.
+   */
+  sortByDateAdded(papers) {
+    const time = (paper) => (paper.dateAdded ? Date.parse(paper.dateAdded) : 0);
+    return papers.sort((a, b) => time(b) - time(a));
+  }
+
   extractDoi(url) {
     if (!url) return null;
     // Extract DOI from URL like https://doi.org/10.1234/example
@@ -131,7 +150,7 @@ class ToreadCollector {
           doi: doi,
           abstract: item.content_text,
           tags: item.tags || [],
-          dateAdded: item.date_published,
+          dateAdded: this.extractDateAdded(item),
           status: "to-read", // Default status for all papers
           citationCount: academic.citation_count || 0,
           referenceCount: academic.reference_count || 0,
@@ -141,8 +160,7 @@ class ToreadCollector {
         };
       });
 
-      // Sort papers by date added (most recent first)
-      papers.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+      this.sortByDateAdded(papers);
 
       // Calculate metadata
       const metadata = {
