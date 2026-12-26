@@ -537,14 +537,20 @@ describe('Gemini call token budgets', () => {
   test.each(cases)('%s config caps output tokens', (_name, cfg) => {
     expect(typeof cfg.maxOutputTokens).toBe('number');
     expect(cfg.maxOutputTokens).toBeGreaterThan(0);
-    expect(cfg.maxOutputTokens).toBeLessThanOrEqual(2500);
+    expect(cfg.maxOutputTokens).toBeLessThanOrEqual(6000);
   });
 
   test.each(cases)('%s config constrains thinking', (_name, cfg) => {
     expect(cfg.thinkingConfig).toBeDefined();
-    const constrained =
-      cfg.thinkingConfig.thinkingBudget === 0 || cfg.thinkingConfig.thinkingLevel === 'low';
-    expect(constrained).toBe(true);
+    // 3.8 Flash has no off switch: 'low' is the floor, and thinkingBudget is
+    // replaced by thinkingLevel.
+    expect(cfg.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+  });
+
+  test.each(cases)('%s cap leaves room for thinking', (_name, cfg) => {
+    // Thinking counts against the cap. The old 40- and 600-token caps relied on
+    // thinking being off and would return empty or cut-off answers.
+    expect(cfg.maxOutputTokens).toBeGreaterThanOrEqual(2000);
   });
 
   test('only the discovery call enables Google Search grounding', () => {

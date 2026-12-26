@@ -2,7 +2,7 @@
  * Wire-level cost-control tests for the Gemini call configs.
  *
  * `websearch.test.js` already asserts the *shape* of the exported call
- * configs — that each declares an output cap and a thinking budget, and that
+ * configs — that each declares an output cap and a thinking level, and that
  * only discovery enables grounding. Those tests read the config objects, one
  * layer above the thing that actually costs money: what the SDK puts on the
  * wire. An SDK upgrade that quietly stopped forwarding `thinkingConfig` would
@@ -22,6 +22,7 @@
 const http = require('http');
 const { GoogleGenAI } = require('@google/genai');
 const { _testing } = require('../scripts/collectors/websearch');
+const { MODELS } = require('../scripts/helpers/gemini-client');
 
 const CONFIGS = [
   ['validation', _testing.VALIDATION_CALL_CONFIG],
@@ -64,7 +65,7 @@ async function captureRequest(config) {
     httpOptions: { baseUrl }
   });
   await ai.models.generateContent({
-    model: 'gemini-3.5-flash',
+    model: MODELS.FLASH,
     contents: 'wire capture',
     config
   });
@@ -72,7 +73,7 @@ async function captureRequest(config) {
 }
 
 describe('Gemini cost controls reach the wire', () => {
-  test.each(CONFIGS)('%s sends a thinking budget', async (_name, config) => {
+  test.each(CONFIGS)('%s sends the thinking level', async (_name, config) => {
     const { body } = await captureRequest(config);
 
     // The SDK nests call config under generationConfig. If a future major
@@ -82,7 +83,8 @@ describe('Gemini cost controls reach the wire', () => {
     expect(body.generationConfig.thinkingConfig).toBeDefined();
 
     const { thinkingBudget, thinkingLevel } = body.generationConfig.thinkingConfig;
-    expect(thinkingBudget === 0 || thinkingLevel === 'low').toBe(true);
+    expect(String(thinkingLevel).toLowerCase()).toBe('low');
+    expect(thinkingBudget).toBeUndefined();
   });
 
   test.each(CONFIGS)('%s sends an output cap', async (_name, config) => {

@@ -13,9 +13,9 @@
  */
 
 const MODELS = {
-  // Fable 5: thinking is always on and bills as output, so every call site must
+  // Opus 5.6: thinking is always on and bills as output, so every call site must
   // pass an explicit output_config.effort — see REVIEW_CALL_CONFIG.
-  REVIEWER: 'claude-fable-5',
+  REVIEWER: 'claude-opus-5-6',
 };
 
 /**

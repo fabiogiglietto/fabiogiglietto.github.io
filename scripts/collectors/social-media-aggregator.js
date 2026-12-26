@@ -320,9 +320,10 @@ Respond with valid JSON only, no other text.`;
       contents: prompt,
       config: {
         // Deduplicating and rewriting a short list of posts — bounded work,
-        // so cap thinking (billed as output) and the response length.
+        // so cap thinking (billed as output) and the response length. Thinking
+        // counts against the cap: at 2000 the JSON was sometimes cut off.
         thinkingConfig: { thinkingLevel: 'low' },
-        maxOutputTokens: 2000,
+        maxOutputTokens: 8000,
       },
     });
     const aiResponse = result.text || '';

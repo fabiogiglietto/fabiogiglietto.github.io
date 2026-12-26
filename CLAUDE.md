@@ -157,8 +157,10 @@ Thinking tokens are billed as **output** (~6x the input rate) on every call.
   (default 72), cached in `public/data/websearch-discovery-cache.json`. Set
   `FORCE_WEBSEARCH_DISCOVERY=1` to bypass the cache.
 - Every `generateContent` call must pass a `config` with `maxOutputTokens` and a
-  `thinkingConfig` (`thinkingBudget: 0` for extraction/classification,
-  `thinkingLevel: 'low'` for generation). `tests/websearch.test.js` asserts this
+  `thinkingConfig: { thinkingLevel: 'low' }`. Gemini 3.8 Flash cannot turn
+  thinking off (`thinkingBudget` is replaced, `minimal` is an error), and
+  thinking counts against `maxOutputTokens`, so never size a cap for the visible
+  answer alone. Send no `temperature`. `tests/websearch.test.js` asserts this
   on the config objects, and `tests/gemini-wire.test.js` asserts it one layer
   down — it points a real client at a local HTTP server via
   `httpOptions.baseUrl` and checks the cost controls actually survive into the
@@ -251,11 +253,11 @@ biography before it is published — a **source-consistency check, not a
 fact-check**: the call is ungrounded, so it can only verify the bio against the
 sources it is handed, never against the world.
 
-- Thinking bills as **output** here too, and on Fable 5 it is always on:
-  omitting `output_config.effort` silently defaults to `high`. **Every Anthropic
+- Thinking bills as **output** here too, and on Opus 5.6 it is always on:
+  omitting `output_config.effort` leaves it to the model's default. **Every Anthropic
   call must pass explicit `max_tokens` and `output_config.effort`**;
-  `tests/bio-reviewer.test.js` asserts it. Drop `effort` to `low` to roughly
-  halve the per-call cost.
+  `tests/bio-reviewer.test.js` asserts it. Thinking also counts against
+  `max_tokens`, and a cap hit discards a review already paid for.
 - The reviewer **fails open** in every path — no credentials, refusal, cap hit,
   malformed revision — and publishes the Gemini output unchanged. A rewriter in
   a publish path must never make the result worse than not running. Look for one
