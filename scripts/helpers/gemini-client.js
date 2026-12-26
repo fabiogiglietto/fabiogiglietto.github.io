@@ -9,7 +9,10 @@
 const { GoogleGenAI } = require('@google/genai');
 
 const MODELS = {
-  FLASH: 'gemini-3.5-flash',
+  // 3.8 Flash cannot turn thinking off: use thinkingLevel ('low' is the floor,
+  // 'minimal' is an error), not thinkingBudget, and send no temperature/topP/topK.
+  // Thinking counts against maxOutputTokens, so even a one-word answer needs room.
+  FLASH: 'gemini-3.8-flash',
   FLASH_LATEST: 'gemini-flash-latest',
 };
 

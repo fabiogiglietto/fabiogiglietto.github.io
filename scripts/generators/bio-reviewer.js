@@ -27,11 +27,12 @@ const path = require('path');
 const { getAnthropicClient, credentialSource, MODELS } = require('../helpers/anthropic-client');
 
 // Thinking bills as output at ~6x the input rate on every Anthropic model, and
-// on Fable 5 it is always on — omitting `effort` silently defaults to 'high'.
+// on Opus 5.6 it is always on — omitting `effort` leaves it to the model's default.
 // Both fields are mandatory at every call site; tests/bio-reviewer.test.js
-// asserts it. Drop effort to 'low' to roughly halve the per-call cost.
+// asserts it. Thinking counts against maxTokens, and a cap hit pays for a review
+// that is then thrown away, so the cap leaves headroom (a run uses ~4.5k).
 const REVIEW_CALL_CONFIG = {
-  maxTokens: 8000,
+  maxTokens: 16000,
   effort: 'medium',
 };
 
@@ -156,8 +157,9 @@ async function reviewBio(html, sources) {
       messages: [{ role: 'user', content: buildPrompt(html, sources) }],
     });
 
-    // A policy decline is HTTP 200 with stop_reason 'refusal'; a cap hit is
-    // 'max_tokens'. Either way the content is not a usable revision.
+    // A policy decline is HTTP 200 with stop_reason 'refusal', a cap hit is
+    // 'max_tokens', and output that never matched the schema is
+    // 'schema_enforcement_failed'. None of them is a usable revision.
     if (response.stop_reason !== 'end_turn') {
       console.warn(`Bio reviewer failed: stop_reason=${response.stop_reason}${response.stop_details ? ` (${response.stop_details.category})` : ''} — publishing the original`);
       return null;

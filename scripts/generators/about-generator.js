@@ -568,7 +568,6 @@ ${formattedData}
           // Ungrounded: recency now comes from the validated mentions in
           // websearch.json (collected once per discovery TTL), not from a
           // second per-search-billed grounding loop.
-          temperature: 0.7,
           // Thinking bills as output and counts against maxOutputTokens. Left
           // unbounded it intermittently consumed the whole budget and the call
           // returned finishReason=MAX_TOKENS, dropping the run to the fallback.
@@ -646,7 +645,6 @@ ${formattedData}
           model: MODELS.FLASH_LATEST,
           contents: prompt,
           config: {
-            temperature: 0.7,
             thinkingConfig: { thinkingLevel: 'low' },
             maxOutputTokens: 8000,
           },

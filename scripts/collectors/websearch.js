@@ -1292,16 +1292,18 @@ function saveDateCache(cache) {
 const VALIDATION_PROMPT_VERSION = 1;
 
 // Token budget for the ungrounded validation call. Thinking tokens bill as
-// output at 6x the input rate, so classification calls run with thinking off.
+// output, so classification calls run at the lowest level (3.8 Flash cannot turn
+// thinking off). They also count against the cap, and a truncated verdict lets
+// the mention through unvalidated, so the cap leaves room for both.
 const VALIDATION_CALL_CONFIG = {
-  thinkingConfig: { thinkingBudget: 0 },
-  maxOutputTokens: 600,
+  thinkingConfig: { thinkingLevel: 'low' },
+  maxOutputTokens: 4000,
 };
 
-// The date call returns a single YYYY-MM-DD token — no reasoning required.
+// The date call returns a single YYYY-MM-DD; the rest of the cap is thinking room.
 const DATE_CALL_CONFIG = {
-  thinkingConfig: { thinkingBudget: 0 },
-  maxOutputTokens: 40,
+  thinkingConfig: { thinkingLevel: 'low' },
+  maxOutputTokens: 2000,
 };
 
 // Grounded discovery is the single most expensive call in the whole site
@@ -1312,7 +1314,7 @@ const DATE_CALL_CONFIG = {
 const DISCOVERY_CALL_CONFIG = {
   tools: [{ googleSearch: {} }],
   thinkingConfig: { thinkingLevel: 'low' },
-  maxOutputTokens: 2500,
+  maxOutputTokens: 6000,
 };
 
 // Grounded discovery re-finds the same handful of news items run after run

@@ -9,16 +9,16 @@ const { isUsableRevision, buildPrompt, REVIEW_CALL_CONFIG, REVIEW_SCHEMA } = _te
 const para = (n, filler = 'word ') => Array.from({ length: n }, (_, i) => `<p>${filler.repeat(20)}${i}</p>`).join('\n');
 
 describe('Anthropic call cost controls', () => {
-  // Thinking bills as output and is always on for Fable 5; omitting `effort`
-  // defaults to 'high'. This is the same failure mode as an unset Gemini
+  // Thinking bills as output and is always on for Opus 5.6; omitting `effort`
+  // leaves it to the model's default. This is the same failure mode as an unset Gemini
   // thinkingConfig — invisible until the monthly bill arrives.
   test('declares an explicit output token cap', () => {
     expect(typeof REVIEW_CALL_CONFIG.maxTokens).toBe('number');
     expect(REVIEW_CALL_CONFIG.maxTokens).toBeGreaterThan(0);
-    expect(REVIEW_CALL_CONFIG.maxTokens).toBeLessThanOrEqual(8000);
+    expect(REVIEW_CALL_CONFIG.maxTokens).toBeLessThanOrEqual(16000);
   });
 
-  test('declares an explicit, non-default effort level', () => {
+  test('declares an explicit, bounded effort level', () => {
     expect(['low', 'medium']).toContain(REVIEW_CALL_CONFIG.effort);
   });
 });
