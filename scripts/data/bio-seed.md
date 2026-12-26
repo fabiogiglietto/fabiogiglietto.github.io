@@ -35,7 +35,7 @@ As of August 2026 he is a member of the International Communication Association 
 | Period | Project | Role | Funding body |
 |---|---|---|---|
 | Founded 2017; active as of Aug 2026 | **MINE — Mapping Italian News Research Program** (research umbrella hosting the funded sub-projects listed below) | Founder, PI and Coordinator | Various (see individual sub-projects) |
-| 2023 – Feb 2026 (concluded) | PROMPT — Predictive Research On Misinformation and Narratives Propagation Trajectories (MINE sub-project) | Partner | European Commission, DG CNECT (grant CNECT/LC-02629302) |
+| 2024 – Feb 2026 (concluded) | PROMPT — Predictive Research On Misinformation and Narratives Propagation Trajectories (MINE sub-project) | Partner | European Commission, DG CNECT (grant CNECT/LC-02629302) |
 | 2022 – Oct 2025 (concluded) | vera.ai — VERification Assisted by Artificial Intelligence (Horizon Europe, MINE sub-project) | WP4 Leader | European Commission |
 | 2021–2022 (concluded) | Mapping Coordinated Networks That Circulate Problematic Health Content in India and Nigeria (MINE sub-project) | PI | Gates Foundation (grant INV-004543-02) via Media Ecosystems Analysis Group |
 | 2021–2022 (concluded) | Coordinated behaviour in the lead-up to the 2021 German Federal Election (MINE sub-project; PI: Nicola Righetti) | Co-I | Media Authority of North Rhine-Westphalia |
