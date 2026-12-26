@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T10:05:16.567Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/51931933807",
+  "updatedAt": "2026-12-26T10:52:01.777Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/51936938607",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -19,7 +19,7 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 1,
+      "consecutiveBad": 2,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-12-08T17:43:04.241Z"
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 11,
+      "consecutiveOk": 12,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 64,
+      "consecutiveOk": 65,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 98,
+      "consecutiveOk": 99,
       "degraded": false,
       "since": null
     },
@@ -61,10 +61,10 @@
       "kind": "source",
       "label": "Web mentions",
       "status": "ok",
-      "count": 6,
-      "lastOkCount": 6,
+      "count": 4,
+      "lastOkCount": 4,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -97,18 +97,18 @@
       "count": 105,
       "lastOkCount": 105,
       "consecutiveBad": 0,
-      "consecutiveOk": 9,
+      "consecutiveOk": 10,
       "degraded": false,
       "since": null
     },
     "toread": {
       "kind": "source",
       "label": "toread feed",
-      "status": "empty",
-      "count": 0,
+      "status": "ok",
+      "count": 343,
       "lastOkCount": 343,
-      "consecutiveBad": 1,
-      "consecutiveOk": 0,
+      "consecutiveBad": 0,
+      "consecutiveOk": 1,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 2,
       "lastOkCount": 109,
-      "consecutiveBad": 68,
+      "consecutiveBad": 69,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -127,10 +127,10 @@
       "kind": "source",
       "label": "Research Radio",
       "status": "ok",
-      "count": 248,
-      "lastOkCount": 248,
+      "count": 251,
+      "lastOkCount": 251,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 391,
       "lastOkCount": 391,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 30,
       "lastOkCount": 30,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,7 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 118,
+      "consecutiveOk": 119,
       "degraded": false,
       "since": null
     }
