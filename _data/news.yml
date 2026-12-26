@@ -1,22 +1,23 @@
 - date: '2026-11-30'
   content: >-
-    A two-year postdoctoral research position has opened at the University of
+    A two-year postdoctoral research position is open at the University of
     Urbino Carlo Bo (DISCUI) within the Mapping Italian News initiative. The
     project, titled "Beyond the Campaign: Threats to Civic Discourse and
     Electoral Integrity in a Multi-Country Comparative Perspective," focuses on
-    analyzing electoral integrity and digital civic discourse across the
-    2026–2028 national election cycles.
+    analyzing national elections between 2026 and 2028 as observation windows
+    for ongoing comparative research into electoral integrity and civic
+    discourse.
   url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7533158628355338240
   platforms:
     - LinkedIn
 - date: '2026-12-22'
   content: >-
-    Detecting coordinated inauthentic behavior without relying on scarce labeled
-    datasets is the focus of a new study published in IEEE Transactions on
-    Computational Social Systems. The authors present TempGT-LLM, a novel
-    temporal dynamics framework that tracks the co-evolution of narrative
-    content and network structure to uncover adversarial manipulation campaigns
-    on social platforms.
+    Detecting coordinated inauthentic behavior on social media receives a new
+    methodological boost with TempGT-LLM, a framework introduced by Zeng, Shao,
+    and Xu in IEEE Transactions on Computational Social Systems. By modeling the
+    co-evolution of narrative content and network structure over time rather
+    than depending on scarce labeled data, the approach reliably pinpoints
+    unnatural misalignments and resists adversarial evasion tactics.
   url: https://doi.org/10.1109/tcss.2026.3758239
   platforms:
     - BlueSky
@@ -25,12 +26,12 @@
   toread: true
 - date: '2026-12-17'
   content: >-
-    Independent scientific inquiry into digital technologies faces critical
-    structural bottlenecks, according to a recent Nature perspective by Matias,
-    Tromble, Nelson, and Lazer. The authors emphasize that platform data access
-    restrictions and proprietary barriers severely limit replication and
-    public-interest research, arguing that science urgently requires a new
-    collaborative framework with major technology companies.
+    A call for independent scientific access to proprietary tech data appeared
+    in Nature, where Matias, Tromble, Nelson, and Lazer argue for a "new deal"
+    between science and technology platforms. Highlighting that 83% of digital
+    researchers encounter severe barriers to data access and three-quarters of
+    platform studies resist replication, the authors emphasize the systemic
+    constraints currently undermining research into societal harms.
   url: https://doi.org/10.1038/d41586-026-04047-2
   platforms:
     - BlueSky
@@ -39,26 +40,13 @@
   toread: true
 - date: '2026-12-15'
   content: >-
-    A Delphi expert consensus study involving 63 cross-disciplinary scholars
-    warns that coordinated networks of persistent AI agents—termed "AI
-    swarms"—pose an imminent risk of eroding public trust and degrading online
-    information ecosystems within the next two years, while highlighting a stark
-    lack of both effective and politically feasible countermeasures.
+    A Delphi forecast with 63 domain experts across eight fields assesses the
+    emerging impact of persistent AI swarms on democratic processes. Published
+    on arXiv by Kunst et al., the study suggests coordinated networks of AI
+    agents will likely degrade public trust and information ecosystems within
+    two years, while highlighting a critical lack of both feasible and effective
+    policy countermeasures to mitigate the threat.
   url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538547919768088577
-  platforms:
-    - BlueSky
-    - LinkedIn
-    - Mastodon
-  toread: true
-- date: '2026-12-18'
-  content: >-
-    Bridging the gap between individual-level effects and systemic social
-    platform impacts requires a methodological synthesis of observational and
-    experimental approaches, argues a new publication in Nature Communications.
-    The paper demonstrates how emergent collective dynamics and feedback loops
-    can produce macro-level societal impacts far exceeding individual causal
-    measurements.
-  url: https://doi.org/10.1038/s41467-026-79963-y
   platforms:
     - BlueSky
     - LinkedIn
