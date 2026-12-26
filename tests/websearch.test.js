@@ -12,14 +12,12 @@ const {
   areDuplicateMentions,
   deduplicateMentions,
   shouldSkipResult,
-  isDatePlausible,
-  extractDateFromHTTP,
-  extractDateFromUrl,
-  extractJsonLdDate,
-  parseToYMD
+  isDatePlausible
 } = _testing;
+const {
+  extractDateFromHtml, extractDateFromUrl, extractJsonLdDate, parseToYMD
+} = require('../scripts/helpers/article-page');
 
-// Mock axios for extractDateFromHTTP tests
 jest.mock('axios', () => ({
   get: jest.fn(),
   head: jest.fn()
@@ -211,140 +209,29 @@ describe('isDatePlausible', () => {
   });
 });
 
-describe('extractDateFromHTTP', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
+describe('extractDateFromHtml', () => {
+  const cases = [
+    ['OG meta', '<meta property="article:published_time" content="2025-11-15T10:30:00Z">', '2025-11-15', 'og-meta'],
+    ['JSON-LD', '<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2025-10-20T14:00:00+02:00"}</script>', '2025-10-20', 'jsonld'],
+    ['JSON-LD @graph', '<script type="application/ld+json">{"@graph":[{"@type":"WebPage"},{"datePublished":"2025-09-05"}]}</script>', '2025-09-05', 'jsonld'],
+    ['Dublin Core', '<meta name="DC.date.issued" content="2025-08-12">', '2025-08-12', 'meta-tag'],
+    ['a single time element', '<time datetime="2025-07-22T09:00:00Z">July 22, 2025</time>', '2025-07-22', 'time-element']
+  ];
+
+  test.each(cases)('reads %s', (_name, html, date, source) => {
+    expect(extractDateFromHtml(html)).toMatchObject({ date, source });
   });
 
-  test('extracts date from OG meta tag (high confidence)', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><head>
-        <meta property="article:published_time" content="2025-11-15T10:30:00Z">
-      </head><body></body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/article');
-    expect(result).toEqual({
-      date: '2025-11-15',
-      confidence: 'high',
-      source: 'og-meta'
-    });
+  test('prefers OG meta over JSON-LD', () => {
+    expect(extractDateFromHtml(cases[1][1] + cases[0][1]).source).toBe('og-meta');
   });
 
-  test('extracts date from JSON-LD (high confidence)', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><head>
-        <script type="application/ld+json">
-        {"@type": "NewsArticle", "datePublished": "2025-10-20T14:00:00+02:00"}
-        </script>
-      </head><body></body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/news');
-    expect(result).toEqual({
-      date: '2025-10-20',
-      confidence: 'high',
-      source: 'jsonld'
-    });
-  });
-
-  test('extracts date from JSON-LD @graph array', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><head>
-        <script type="application/ld+json">
-        {"@graph": [{"@type": "WebPage"}, {"@type": "Article", "datePublished": "2025-09-05"}]}
-        </script>
-      </head><body></body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/page');
-    expect(result).toEqual({
-      date: '2025-09-05',
-      confidence: 'high',
-      source: 'jsonld'
-    });
-  });
-
-  test('extracts date from Dublin Core meta tag (medium confidence)', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><head>
-        <meta name="DC.date.issued" content="2025-08-12">
-      </head><body></body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/dc');
-    expect(result).toEqual({
-      date: '2025-08-12',
-      confidence: 'medium',
-      source: 'meta-tag'
-    });
-  });
-
-  test('extracts date from time element (medium confidence)', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><body>
-        <time datetime="2025-07-22T09:00:00Z">July 22, 2025</time>
-      </body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/time');
-    expect(result).toEqual({
-      date: '2025-07-22',
-      confidence: 'medium',
-      source: 'time-element'
-    });
-  });
-
-  test('extracts date from Last-Modified header (low confidence)', async () => {
-    axios.get.mockResolvedValue({
-      data: '<html><body>No metadata</body></html>',
-      headers: { 'last-modified': 'Wed, 15 Oct 2025 12:00:00 GMT' }
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/header');
-    expect(result).toEqual({
-      date: '2025-10-15',
-      confidence: 'low',
-      source: 'http-header'
-    });
-  });
-
-  test('returns null when no date found', async () => {
-    axios.get.mockResolvedValue({
-      data: '<html><body>No metadata at all</body></html>',
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/nodate');
-    expect(result).toBeNull();
-  });
-
-  test('returns null on network error', async () => {
-    axios.get.mockRejectedValue(new Error('Network timeout'));
-
-    const result = await extractDateFromHTTP('https://example.com/error');
-    expect(result).toBeNull();
-  });
-
-  test('prioritizes OG meta over JSON-LD', async () => {
-    axios.get.mockResolvedValue({
-      data: `<html><head>
-        <meta property="article:published_time" content="2025-11-01">
-        <script type="application/ld+json">
-        {"datePublished": "2025-10-01"}
-        </script>
-      </head><body></body></html>`,
-      headers: {}
-    });
-
-    const result = await extractDateFromHTTP('https://example.com/both');
-    expect(result.date).toBe('2025-11-01');
-    expect(result.source).toBe('og-meta');
+  test('gives no date rather than a doubtful one', () => {
+    expect(extractDateFromHtml('<p>No metadata</p>')).toBeNull();
+    // Edited, not published.
+    expect(extractDateFromHtml('<meta property="article:modified_time" content="2026-08-17">')).toBeNull();
+    // Several times on a page: the first is often a sidebar item's.
+    expect(extractDateFromHtml('<time datetime="2026-07-11"></time><time datetime="2026-04-15"></time>')).toBeNull();
   });
 });
 
@@ -418,6 +305,10 @@ describe('extractDateFromUrl', () => {
 
   test('extracts YYYY-MM-DD in query string', () => {
     expect(extractDateFromUrl('https://example.com/article?published=2025-06-01&id=123')).toBe('2025-06-01');
+  });
+
+  test('extracts /DD-MM-YYYY/ pattern', () => {
+    expect(extractDateFromUrl('https://www.dire.it/14-04-2026/1199342-agcom/')).toBe('2026-04-14');
   });
 
   test('extracts compact YYYYMMDD format', () => {
@@ -530,7 +421,6 @@ describe('Gemini call token budgets', () => {
   // are invisible until the monthly bill arrives.
   const cases = [
     ['validation', _testing.VALIDATION_CALL_CONFIG],
-    ['date extraction', _testing.DATE_CALL_CONFIG],
     ['grounded discovery', _testing.DISCOVERY_CALL_CONFIG],
   ];
 
@@ -555,7 +445,6 @@ describe('Gemini call token budgets', () => {
 
   test('only the discovery call enables Google Search grounding', () => {
     expect(_testing.VALIDATION_CALL_CONFIG.tools).toBeUndefined();
-    expect(_testing.DATE_CALL_CONFIG.tools).toBeUndefined();
     expect(_testing.DISCOVERY_CALL_CONFIG.tools).toEqual([{ googleSearch: {} }]);
   });
 });
@@ -586,7 +475,7 @@ describe('wrong-person filtering for medical outlets', () => {
 });
 
 describe('article snippet extraction', () => {
-  const { extractSnippetFromHtml, isAggregatorBoilerplate, isSnippetCacheUsable, SNIPPET_RETRY_DAYS } = _testing;
+  const { extractSnippetFromHtml, isAggregatorBoilerplate } = require('../scripts/helpers/article-page');
 
   // Google News RSS supplies no usable summary: its <description> repeats the
   // title and outlet, and its /rss/articles/ URLs serve an interstitial. The
@@ -614,15 +503,6 @@ describe('article snippet extraction', () => {
     const blurb = 'Comprehensive up-to-date news coverage, aggregated from sources all over the world by Google News.';
     expect(isAggregatorBoilerplate(blurb)).toBe(true);
     expect(extractSnippetFromHtml(`<html><head><meta name="description" content="${blurb}"></head></html>`)).toBeNull();
-  });
-
-  test('snippet cache keeps hits and retries misses after the backoff', () => {
-    const daysAgo = (d) => new Date(Date.now() - d * 864e5).toISOString();
-    expect(isSnippetCacheUsable({ snippet: 'text' })).toBe(true);
-    expect(isSnippetCacheUsable({ snippet: null, fetchedAt: daysAgo(1) })).toBe(true);
-    expect(isSnippetCacheUsable({ snippet: null, fetchedAt: daysAgo(SNIPPET_RETRY_DAYS + 1) })).toBe(false);
-    expect(isSnippetCacheUsable(null)).toBe(false);
-    expect(isSnippetCacheUsable({ snippet: null })).toBe(false);
   });
 });
 

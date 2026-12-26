@@ -26,7 +26,6 @@ const { MODELS } = require('../scripts/helpers/gemini-client');
 
 const CONFIGS = [
   ['validation', _testing.VALIDATION_CALL_CONFIG],
-  ['date extraction', _testing.DATE_CALL_CONFIG],
   ['grounded discovery', _testing.DISCOVERY_CALL_CONFIG]
 ];
 
@@ -99,11 +98,9 @@ describe('Gemini cost controls reach the wire', () => {
     // agentic multi-query loop, so an extra grounded call site is the most
     // expensive regression this repo can ship.
     const validation = await captureRequest(_testing.VALIDATION_CALL_CONFIG);
-    const date = await captureRequest(_testing.DATE_CALL_CONFIG);
     const discovery = await captureRequest(_testing.DISCOVERY_CALL_CONFIG);
 
     expect(validation.body.tools).toBeUndefined();
-    expect(date.body.tools).toBeUndefined();
     expect(discovery.body.tools).toEqual([{ googleSearch: {} }]);
   });
 

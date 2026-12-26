@@ -218,14 +218,33 @@ no embedded URL to decode. So the validator judges person-match from a headline
 alone for every Google-News-sourced mention. That is how an article about a
 different researcher was confirmed as being about Fabio.
 
-`fetchSnippet()` reads the article's own `og:description` (cached in
-`public/data/websearch-snippet-cache.json`; hits kept, misses retried after 30
-days) and closes the gap **wherever the URL resolves** — today that means
-Gemini-discovered mentions, not RSS ones. It refuses `news.google.com` URLs
-outright and rejects aggregator boilerplate, because storing "Comprehensive
-up-to-date news coverage… by Google News" as a snippet is worse than storing
-nothing. Making this help RSS items requires fixing URL resolution, which needs
-Google's undocumented `batchexecute` RPC.
+`scripts/helpers/article-page.js` closes the gap **wherever the link is direct**:
+it reads the page itself, at no API cost, and reports whether the page exists,
+names Fabio, and states a publication date (cached in
+`public/data/websearch-page-cache.json`; `ok` kept, anything else asked again
+after 7 days). It runs before the validator, so pages that are gone or never name
+him cost no Gemini call. Grounded search does return addresses that do not exist:
+the archive holds several slugs for one Open article.
+
+### Web mentions are published from the archive
+`websearch.json` is not the last run's results. Each run adds its confirmed
+mentions to `websearch-history.json`, and `selectPublishedMentions()` builds the
+published list from the whole archive, so an article stays when a later search
+misses it. The archive is append-only and keeps weak entries; the rules are
+applied when publishing:
+
+- **News only.** `isNewsArticle()` drops papers, conference sites, podcast
+  listings, course pages, social networks and his own projects' sites. To hide
+  another kind of page, extend `NOT_NEWS_HOSTS` / `NOT_NEWS_PATH`; do not edit the
+  archive.
+- **No guessed dates.** `trustedDate()` accepts the Google News feed date, the
+  date the page states, or the one in its address. Model estimates and
+  `Last-Modified` headers once dated a January 2026 article May 2025; an item with
+  no trusted date is not published.
+- **One entry per article.** Copies merge, preferring a page that has been read,
+  then a Google News link, then a direct link nobody could read.
+- **Wider Google News searches** (MINE, recent paper titles) are marked `wide` and
+  count only once his full name has been read on the page.
 
 ### Sourcing rule for generated prose
 **Nothing may be asserted that is not stated in Fabio's own publications, his own
