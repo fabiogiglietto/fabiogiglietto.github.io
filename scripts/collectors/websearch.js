@@ -237,44 +237,14 @@ async function collectWebSearchResults() {
       `"${config.name}" news coverage, interviews and expert mentions`
       ];
       const discoveryResults = [];
+      let searched = false;
 
       // Run searches for each query using Gemini with Google Search
     for (const query of queries) {
       console.log(`Searching for: ${query}`);
 
       try {
-        let searchResults = [];
-
-        // Create search prompt - all focused on NEWS coverage
-        const searchPrompt = `Search for recent NEWS ARTICLES and MEDIA COVERAGE that mention "${config.name}" from the past 6 months.
-
-IMPORTANT CONTEXT:
-- ${config.name} is a ${config.title} at ${config.institution}
-- Specializes in: ${config.expertise.join(', ')}
-
-WHAT TO FIND (prioritize these):
-1. News articles from newspapers, magazines, or news websites that quote or mention this person
-2. Media interviews, podcasts, or TV/radio appearances
-3. Press coverage about research findings
-4. Articles where journalists cite this person as an expert source
-5. Conference or event announcements where this person is a speaker
-
-WHAT TO EXCLUDE (do NOT include):
-- Profile pages (ORCID, Google Scholar, ResearchGate profile, LinkedIn, personal website)
-- Direct links to academic papers or publications
-- Academic repository pages (IRIS, arXiv, SSRN)
-- Pages that just list publications without news context
-- ResearchGate "Request PDF" pages
-
-For each NEWS result found, provide:
-1. The exact title of the news article/page
-2. The full URL (must be a real URL, not a Google redirect)
-3. A brief description of how the person is mentioned in the news
-4. The source domain (e.g., "bbc.com", "wired.it", "ansa.it")
-
-Format your response as a JSON array of objects with keys: title, url, description, source
-
-Only include results with REAL, direct URLs to news sources.`;
+        const searchPrompt = discoveryPrompt();
 
         console.log(`Attempting web search with Gemini...`);
 
@@ -283,7 +253,6 @@ Only include results with REAL, direct URLs to news sources.`;
           contents: searchPrompt,
           config: DISCOVERY_CALL_CONFIG,
         });
-        const text = response.text || '';
         // webSearchQueries is frequently absent from the response even when the
         // call was billed for searches, so log the grounding-chunk count too and
         // never read a zero here as "no searches were charged".
@@ -297,81 +266,8 @@ Only include results with REAL, direct URLs to news sources.`;
 
         console.log(`API response received for query "${query}"`);
 
-        // Extract JSON from response
-        try {
-          // Try to find JSON array in the response
-          const jsonMatch = text.match(/\[[\s\S]*\]/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            if (Array.isArray(parsed)) {
-              // Filter and process results
-              for (const item of parsed) {
-                if (item.url && item.title) {
-                  // Resolve redirect URLs first
-                  let resolvedUrl = item.url;
-                  if (item.url.includes('vertexaisearch.cloud.google.com') ||
-                      item.url.includes('grounding-api-redirect')) {
-                    resolvedUrl = await resolveRedirectUrl(item.url);
-                  }
-
-                  // Skip unwanted results
-                  if (shouldSkipResult(resolvedUrl, item.title)) {
-                    console.log(`Skipping filtered result: ${resolvedUrl || item.url}`);
-                    continue;
-                  }
-
-                  searchResults.push({
-                    title: item.title,
-                    url: resolvedUrl,
-                    snippet: item.description || '',
-                    date: null,
-                    source: item.source || extractDomainFromUrl(resolvedUrl),
-                    searchEngine: 'gemini'
-                  });
-                }
-              }
-              console.log(`Extracted ${searchResults.length} results from Gemini response`);
-            }
-          } else {
-            console.log('No JSON array found in response');
-          }
-        } catch (parseError) {
-          console.log(`Failed to parse JSON from response: ${parseError.message}`);
-        }
-
-        // Also extract grounding metadata if available
-        const groundingMetadata = response.candidates?.[0]?.groundingMetadata;
-        if (groundingMetadata?.groundingChunks) {
-          console.log(`Found ${groundingMetadata.groundingChunks.length} grounding chunks`);
-          for (const chunk of groundingMetadata.groundingChunks) {
-            if (chunk.web?.uri && chunk.web?.title) {
-              let url = chunk.web.uri;
-              const title = chunk.web.title;
-
-              // Resolve redirect URLs
-              if (url.includes('vertexaisearch.cloud.google.com') ||
-                  url.includes('grounding-api-redirect')) {
-                url = await resolveRedirectUrl(url);
-              }
-
-              // Skip if already added or should be filtered
-              if (!url || searchResults.some(r => r.url === url)) continue;
-              if (shouldSkipResult(url, title)) {
-                console.log(`Skipping filtered grounding result: ${url}`);
-                continue;
-              }
-
-              searchResults.push({
-                title: title,
-                url: url,
-                snippet: '',
-                date: null,
-                source: extractDomainFromUrl(url),
-                searchEngine: 'gemini'
-              });
-            }
-          }
-        }
+        const searchResults = await resultsFromGrounding(gm);
+        searched = true;
 
         // Add results to collection
         allResults = [...allResults, ...searchResults];
@@ -383,12 +279,10 @@ Only include results with REAL, direct URLs to news sources.`;
         // Continue with other queries even if one fails
       }
     }
-    // Only cache a non-empty run: caching an empty result set (e.g. the
-    // grounded call threw) would suppress discovery for the whole TTL window.
-    if (discoveryResults.length > 0) {
+    // Cache an empty answer too: it was paid for, and asking again on every run
+    // would be paid for as well. Only a call that threw is retried next run.
+    if (searched) {
       saveDiscoveryCache(discoveryResults);
-    } else {
-      console.log('Grounded discovery returned no results — not caching');
     }
     } // End of Gemini search block
 
@@ -426,7 +320,7 @@ Only include results with REAL, direct URLs to news sources.`;
     savePageCache(pageCache);
     const readable = allResults.filter(result => {
       const status = pageCache[result.url]?.status;
-      const rejected = status === 'gone' || status === 'no-name' || (result.wide && status !== 'ok');
+      const rejected = status === 'gone' || status === 'no-name' || ((result.wide || result.searchEngine === 'gemini') && status !== 'ok');
       if (rejected) console.log(`Page check rejects (${status || 'not readable'}): ${result.title}`);
       return !rejected;
     }).map(result => ({
@@ -580,6 +474,41 @@ Only include results with REAL, direct URLs to news sources.`;
     // null keeps the last published file
     return null;
   }
+}
+
+/**
+ * Ask for prose, never JSON. Asked for JSON, the API returned no grounding
+ * chunks (12 of 12 runs, Nov-Dec 2026), which left only the addresses the model
+ * wrote itself, and most of those did not exist.
+ */
+function discoveryPrompt() {
+  return `Use Google Search to find recent news coverage that mentions "${config.name}", from the past 6 months.
+
+${config.name} is ${config.title} at ${config.institution}, working on ${config.expertise.join(', ')}.
+
+Look for newspaper, magazine, radio and TV coverage, interviews, and articles that quote this person as an expert. Leave out profile pages, academic papers and repositories, and course pages.
+
+Search in Italian and in English. Then write one sentence for each article you found, saying which outlet published it and how it mentions this person. Do not write any web addresses.`;
+}
+
+/** The pages Google Search actually returned, with their redirects resolved. */
+async function resultsFromGrounding(groundingMetadata) {
+  const results = [];
+  for (const { web } of groundingMetadata?.groundingChunks || []) {
+    if (!web?.uri || !web.title) continue;
+    const url = await resolveRedirectUrl(web.uri);
+    if (!url || results.some(r => r.url === url) || shouldSkipResult(url, web.title)) continue;
+    results.push({
+      title: web.title, // the site's domain; the page check supplies the headline
+      url,
+      snippet: '',
+      date: null,
+      source: extractDomainFromUrl(url),
+      searchEngine: 'gemini'
+    });
+  }
+  console.log(`Grounding gave ${results.length} usable pages`);
+  return results;
 }
 
 /**
@@ -1657,6 +1586,8 @@ module.exports = {
     trustedDate,
     paperTitleQueries,
     parseBingNews,
+    discoveryPrompt,
+    resultsFromGrounding,
     fetchBingNews,
     selectPublishedMentions,
     shouldSkipResult,

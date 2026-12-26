@@ -224,7 +224,11 @@ names Fabio, and states a publication date (cached in
 `public/data/websearch-page-cache.json`; `ok` kept, anything else asked again
 after 7 days). It runs before the validator, so pages that are gone or never name
 him cost no Gemini call. Grounded search does return addresses that do not exist:
-of ten BergamoNews and Open links it gave us, one worked on 2026-12-26.
+of ten BergamoNews and Open links it gave us, one worked on 2026-12-26. Those were
+addresses the model wrote itself: the prompt asked for JSON, and every run then
+came back with 0 grounding chunks. `discoveryPrompt()` asks for prose and
+`resultsFromGrounding()` reads only the chunks. If the `[cost]` line still shows 0
+chunks, grounded search is finding nothing we can use.
 
 ### Web mentions are published from the archive
 `websearch.json` is not the last run's results. Each run adds its confirmed

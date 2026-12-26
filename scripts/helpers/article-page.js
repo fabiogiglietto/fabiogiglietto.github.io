@@ -30,11 +30,11 @@ function extractDateFromUrl(urlString) {
   try {
     const urlPath = new URL(urlString).pathname;
 
-    // Pattern 1: /YYYY/MM/DD/ in path (most common blog/news pattern)
-    const slashDate = urlPath.match(/\/(\d{4})\/(\d{2})\/(\d{2})\//);
+    // Pattern 1: /YYYY/MM/DD/ in path, also without leading zeros (lespresso.it)
+    const slashDate = urlPath.match(/\/(\d{4})\/(\d{1,2})\/(\d{1,2})\//);
     if (slashDate) {
       const [, y, m, d] = slashDate;
-      const candidate = `${y}-${m}-${d}`;
+      const candidate = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
       if (!isNaN(new Date(candidate).getTime())) return candidate;
     }
 
