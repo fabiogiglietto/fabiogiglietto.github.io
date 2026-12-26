@@ -213,8 +213,8 @@ into copy mode in the first place, and they get published.
 ### Google News RSS gives titles, not evidence
 Its `<description>` repeats the title and outlet (verified live: three sampled
 items added zero words), and its `/rss/articles/` URLs serve an interstitial —
-`resolveGoogleNewsUrl` currently resolves **none** of them, and the token carries
-no embedded URL to decode. So the validator judges person-match from a headline
+none of them redirects to the article (checked again 2026-12-26), and the token
+carries no embedded URL to decode. So the validator judges person-match from a headline
 alone for every Google-News-sourced mention. That is how an article about a
 different researcher was confirmed as being about Fabio.
 
@@ -224,7 +224,7 @@ names Fabio, and states a publication date (cached in
 `public/data/websearch-page-cache.json`; `ok` kept, anything else asked again
 after 7 days). It runs before the validator, so pages that are gone or never name
 him cost no Gemini call. Grounded search does return addresses that do not exist:
-the archive holds several slugs for one Open article.
+of ten BergamoNews and Open links it gave us, one worked on 2026-12-26.
 
 ### Web mentions are published from the archive
 `websearch.json` is not the last run's results. Each run adds its confirmed
@@ -241,10 +241,16 @@ applied when publishing:
   date the page states, or the one in its address. Model estimates and
   `Last-Modified` headers once dated a January 2026 article May 2025; an item with
   no trusted date is not published.
-- **One entry per article.** Copies merge, preferring a page that has been read,
-  then a Google News link, then a direct link nobody could read.
-- **Wider Google News searches** (MINE, recent paper titles) are marked `wide` and
-  count only once his full name has been read on the page.
+- **No unread links.** An address from grounded search is published only once its
+  page has been read. A site that blocks the runner therefore shows up only
+  through Google News or Bing.
+- **One entry per article.** Copies merge, preferring a page that has been read.
+- **Google News links stay as they are** unless another copy has the direct
+  address; they do not redirect, and decoding them needs an undocumented RPC.
+- **Bing News** (`fetchBingNews()`, free) gives direct links and loose matching, so
+  it also runs the wider searches: `config.newsQueries` and recent paper titles. A
+  result counts only once his full name has been read on the page. It is off
+  (`config.bingNewsEnabled`) until Fabio accepts its personal-use terms.
 
 ### Sourcing rule for generated prose
 **Nothing may be asserted that is not stated in Fabio's own publications, his own

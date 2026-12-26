@@ -6,6 +6,7 @@ const path = require('path');
 const { promisify } = require('util');
 const writeFileAsync = promisify(fs.writeFile);
 const axios = require('axios');
+const cheerio = require('cheerio');
 const config = require('../config');
 const { getGeminiClient, MODELS } = require('../helpers/gemini-client');
 const {
@@ -398,6 +399,11 @@ Only include results with REAL, direct URLs to news sources.`;
       allResults = [...allResults, ...googleNewsResults];
     }
 
+    // First, so that a copy found by grounded search merges into these and
+    // needs no validation call.
+    const bingResults = await fetchBingNews();
+    allResults = [...bingResults, ...allResults];
+
     // Fetch Crossref Event Data (DOI-based mention tracking)
     const crossrefResults = await fetchCrossrefEventData();
     if (crossrefResults.length > 0) {
@@ -405,7 +411,7 @@ Only include results with REAL, direct URLs to news sources.`;
       allResults = [...allResults, ...crossrefResults];
     }
 
-    console.log(`\nTotal combined results: ${allResults.length} (Gemini + Google News + Crossref)`);
+    console.log(`\nTotal combined results: ${allResults.length} (Bing News + Gemini + Google News + Crossref)`);
 
     if (allResults.length === 0) {
       console.log('No search results this run - publishing the archive as it stands');
@@ -425,6 +431,7 @@ Only include results with REAL, direct URLs to news sources.`;
       return !rejected;
     }).map(result => ({
       ...result,
+      title: (isBareDomain(result.title) && pageCache[result.url]?.title) || result.title,
       snippet: pageCache[result.url]?.snippet || result.snippet,
       nameOnPage: pageCache[result.url]?.status === 'ok'
     }));
@@ -457,9 +464,9 @@ Only include results with REAL, direct URLs to news sources.`;
 
       try {
         // Trust Google News RSS results - they come from a name-specific search
-        // or, from the wider searches, the name was read on the page itself.
-        if (result.searchEngine === 'google-news-rss') {
-          console.log(`  Trusting Google News RSS result`);
+        if (result.searchEngine === 'google-news-rss' || result.searchEngine === 'bing-news-rss') {
+          // Bing results got here only with the name in their summary or on the page.
+          console.log(`  Trusting ${result.searchEngine} result`);
           validatedResults.push({
             title: result.title,
             snippet: result.snippet,
@@ -736,8 +743,13 @@ const NOT_NEWS_TITLE = /conference (programme?|agenda|schedule)|\bcall for paper
 // headers are not on the list, and neither are archive entries from before
 // date sources were recorded: many of those carry the day they were collected.
 const TRUSTED_DATE_RANK = {
-  'rss-pubdate': 3, 'og-meta': 3, jsonld: 3, 'crossref-api': 2, 'url-path': 2, 'meta-tag': 1, 'time-element': 1
+  'rss-pubdate': 3, 'og-meta': 3, jsonld: 3, 'crossref-api': 2, 'url-path': 2, 'meta-tag': 1, 'time-element': 1, 'bing-pubdate': 1
 };
+
+/** Grounding chunks have real addresses but give the site's domain as the title. */
+function isBareDomain(title) {
+  return /^[\w-]+(\.[\w-]+)+$/.test(title || '');
+}
 
 function hostOf(url) {
   try {
@@ -784,6 +796,9 @@ function trustedDate(mention, page) {
   }
   const urlDate = extractDateFromUrl(mention.url);
   if (urlDate) candidates.push({ date: urlDate, source: 'url-path', confidence: 'medium' });
+  if (mention.searchEngine === 'bing-news-rss' && mention.date) {
+    candidates.push({ date: mention.date, source: 'bing-pubdate', confidence: 'medium' });
+  }
   return candidates
     .filter(c => isDatePlausible(c.date))
     .sort((a, b) => TRUSTED_DATE_RANK[b.source] - TRUSTED_DATE_RANK[a.source])[0] || null;
@@ -792,8 +807,7 @@ function trustedDate(mention, page) {
 /** Preference among copies of one article: a page we have read comes first. */
 function copyRank({ mention, page }) {
   if (page?.status === 'ok') return 3;
-  // Google News links work; an unread link from grounded search may be invented.
-  if (!isGoogleNewsUrl(mention.url)) return 1;
+  if (mention.searchEngine === 'bing-news-rss') return 2.5;
   // MSN republishes other outlets' articles; credit the outlet.
   return normalizeSource(mention.source) === 'msn' ? 1.5 : 2;
 }
@@ -808,11 +822,13 @@ function selectPublishedMentions(archive, pageCache, limit = PUBLISHED_LIMIT) {
     const page = pageCache[mention.url];
     if (mention.personMatch !== 'confirmed' || !isNewsArticle(mention)) continue;
     if (page?.status === 'gone' || page?.status === 'no-name') continue;
+    // Most article addresses grounded search returns do not exist, so one that
+    // could not be read (a site that blocks us, a timeout) is not published.
+    if (isCheckableUrl(mention.url) && mention.searchEngine !== 'bing-news-rss' && page?.status !== 'ok') continue;
 
     const date = trustedDate(mention, page);
-    // Grounding chunks give the site's domain as the title.
-    const isBareDomain = /^[\w-]+(\.[\w-]+)+$/.test(mention.title);
-    const title = isBareDomain ? page?.title : mention.title;
+    const isCut = /(\.\.\.|…)$/.test(mention.title);
+    const title = isBareDomain(mention.title) ? page?.title : (isCut && page?.title) || mention.title;
     if (!title) continue;
     const source = /vertexaisearch/.test(mention.source || '') ? hostOf(mention.url) : mention.source;
     const copy = { page, date, mention: { ...mention, title, source, date: date?.date || null } };
@@ -1421,56 +1437,105 @@ function extractDomainFromUrl(url) {
 }
 
 const OWN_PUBLICATIONS_PATH = path.join(__dirname, '../../public/data/own-publications.json');
-const WIDE_TITLE_LIMIT = 8;
-const WIDE_TITLE_MIN_WORDS = 4;
+const PAPER_TITLE_LIMIT = 8;
+const PAPER_TITLE_MIN_WORDS = 4;
+const BING_DELAY_MS = 300;
 
 /**
- * Searches for coverage that may leave the name out of the headline and
- * summary: the research programme, and the titles of his latest papers without
- * their subtitles. Short titles are left out because they match anything.
+ * The latest paper titles, without subtitles, as exact-phrase searches. Short
+ * titles are left out because they match anything.
  */
-function wideNewsQueries(publications) {
+function paperTitleQueries(publications) {
   const titles = [...publications]
     .sort((a, b) => String(b.date_published).localeCompare(String(a.date_published)))
     .map(p => decodeHtmlEntities(p.title || '').replace(/[{}"“”]/g, '').split(':')[0].trim())
-    .filter(title => title.split(/\s+/).length >= WIDE_TITLE_MIN_WORDS);
-  return ['Mapping Italian News', ...new Set(titles.slice(0, WIDE_TITLE_LIMIT))];
+    .filter(title => title.split(/\s+/).length >= PAPER_TITLE_MIN_WORDS);
+  return [...new Set(titles)].slice(0, PAPER_TITLE_LIMIT).map(title => `"${title}"`);
 }
 
 function loadOwnPublications() {
   try {
     return JSON.parse(fs.readFileSync(OWN_PUBLICATIONS_PATH, 'utf8')).items || [];
   } catch (e) {
-    console.log(`Could not read own publications, searching by name only: ${e.message}`);
+    console.log(`Could not read own publications, skipping title searches: ${e.message}`);
     return [];
   }
 }
 
+/** Parse a Bing News RSS document; its links wrap the article's own address. */
+function parseBingNews(xml) {
+  const $ = cheerio.load(xml, { xmlMode: true });
+  return $('item').toArray().map(el => {
+    const text = tag => $(el).children(tag).text().trim();
+    let url = null;
+    try {
+      url = new URL(text('link')).searchParams.get('url');
+    } catch {
+      // No usable link
+    }
+    return { title: text('title'), url, snippet: text('description'), date: parseToYMD(text('pubDate')), source: text('News\\:Source') };
+  }).filter(item => item.title && item.url);
+}
+
 /**
- * Fetch Google News RSS feeds for mentions, in the Italian and English editions.
- * Exact-name results are trusted. Results of the wider searches carry
- * `wide: true` and count only once the name has been read on the page.
+ * Search Bing News, which is free and, unlike Google News, links to the article
+ * itself. Bing matches loosely, so a result is marked `wide` (it counts only
+ * once the name has been read on the page) unless its own text has the name.
+ */
+async function fetchBingNews(enabled = config.bingNewsEnabled) {
+  if (!enabled) return [];
+  console.log('\n=== Fetching Bing News RSS ===');
+  const searches = [
+    { q: `"${config.name}"`, market: 'it-IT' },
+    { q: `"${config.name}"`, market: 'en-US' },
+    ...config.newsQueries.map(q => ({ q, market: 'it-IT' })),
+    ...paperTitleQueries(loadOwnPublications()).map(q => ({ q, market: 'en-US' }))
+  ];
+  const byUrl = new Map();
+  for (const { q, market } of searches) {
+    try {
+      const response = await axios.get('https://www.bing.com/news/search', {
+        params: { q, format: 'rss', setmkt: market, setlang: market.slice(0, 2) },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+        timeout: 10000
+      });
+      for (const item of parseBingNews(response.data)) {
+        if (!isDatePlausible(item.date) || shouldSkipResult(item.url, item.title)) continue;
+        const named = `${item.title} ${item.snippet}`.toLowerCase().includes(config.name.toLowerCase());
+        byUrl.set(normalizeUrl(item.url), { ...item, searchEngine: 'bing-news-rss', wide: !named });
+      }
+    } catch (error) {
+      console.log(`Bing News error for ${q}: ${error.message}`);
+      // No response at all means the service is down, not that this search is bad.
+      if (!error.response) break;
+    }
+    await new Promise(resolve => setTimeout(resolve, BING_DELAY_MS));
+  }
+  console.log(`Bing News: ${byUrl.size} recent articles to check from ${searches.length} searches`);
+  return [...byUrl.values()];
+}
+
+/**
+ * Fetch Google News RSS feeds for exact-name mentions, in the Italian and
+ * English editions. Its links lead to news.google.com and carry no usable
+ * address for the article; the archive swaps in a direct link when another
+ * source has the same article.
  */
 async function fetchGoogleNewsRSS() {
   console.log('\n=== Fetching Google News RSS Feed ===');
 
-  const searches = [
-    { query: config.name, wide: false },
-    ...wideNewsQueries(loadOwnPublications()).map(query => ({ query, wide: true }))
+  // Use exact-match quotes for more precise results
+  const encodedName = encodeURIComponent(`"${config.name}"`).replace(/%20/g, '+');
+  const feeds = [
+    { url: `https://news.google.com/rss/search?q=${encodedName}&hl=it&gl=IT&ceid=IT:it`, locale: 'IT' },
+    { url: `https://news.google.com/rss/search?q=${encodedName}&hl=en&gl=US&ceid=US:en`, locale: 'EN' }
   ];
-  const feeds = searches.flatMap(({ query, wide }) => {
-    const q = encodeURIComponent(`"${query}"`).replace(/%20/g, '+');
-    return [
-      { url: `https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it`, locale: 'IT', query, wide },
-      { url: `https://news.google.com/rss/search?q=${q}&hl=en&gl=US&ceid=US:en`, locale: 'EN', query, wide }
-    ];
-  });
 
   const allResults = [];
 
   for (const feed of feeds) {
     try {
-      console.log(`Fetching Google News RSS (${feed.locale}): "${feed.query}"`);
+      console.log(`Fetching Google News RSS (${feed.locale})...`);
       const response = await axios.get(feed.url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
@@ -1494,20 +1559,8 @@ async function fetchGoogleNewsRSS() {
         const source = extractXmlTag(itemContent, 'source');
 
         if (title && link) {
-          // Resolve Google News redirect URL to get actual article URL
-          let resolvedUrl = link;
-          if (link.includes('news.google.com/rss/articles/')) {
-            resolvedUrl = await resolveGoogleNewsUrl(link);
-          }
-
-          // Skip if URL resolution failed or should be filtered
-          if (!resolvedUrl) {
-            console.log(`Google News: Could not resolve URL for: ${title}`);
-            continue;
-          }
-
-          if (shouldSkipResult(resolvedUrl, title)) {
-            console.log(`Google News: Skipping filtered result: ${resolvedUrl}`);
+          if (shouldSkipResult(link, title)) {
+            console.log(`Google News: Skipping filtered result: ${title}`);
             continue;
           }
 
@@ -1529,12 +1582,11 @@ async function fetchGoogleNewsRSS() {
 
           allResults.push({
             title: decodeHtmlEntities(title),
-            url: resolvedUrl,
-            snippet: '', // RSS carries none; the page check supplies it
+            url: link,
+            snippet: '',
             date: dateStr,
-            source: source ? decodeHtmlEntities(source) : extractDomainFromUrl(resolvedUrl),
-            searchEngine: 'google-news-rss',
-            wide: feed.wide
+            source: source ? decodeHtmlEntities(source) : extractDomainFromUrl(link),
+            searchEngine: 'google-news-rss'
           });
         }
       }
@@ -1554,57 +1606,6 @@ async function fetchGoogleNewsRSS() {
 
   console.log(`Google News RSS: Found ${uniqueResults.length} unique recent items (from ${allResults.length} total)`);
   return uniqueResults;
-}
-
-/**
- * Resolve Google News article URL to get actual destination
- */
-async function resolveGoogleNewsUrl(googleNewsUrl) {
-  try {
-    // Follow the redirect to get the actual article URL
-    const response = await axios.get(googleNewsUrl, {
-      maxRedirects: 5,
-      timeout: 10000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
-    });
-
-    // The final URL after redirects is the actual article
-    if (response.request && response.request.res && response.request.res.responseUrl) {
-      return response.request.res.responseUrl;
-    }
-
-    // Fallback: try to extract from response URL
-    if (response.config && response.config.url) {
-      return response.config.url;
-    }
-
-    return googleNewsUrl;
-  } catch (error) {
-    // If redirect fails, try HEAD request
-    try {
-      const headResponse = await axios.head(googleNewsUrl, {
-        maxRedirects: 0,
-        validateStatus: status => status >= 200 && status < 400,
-        timeout: 5000,
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
-      });
-
-      if (headResponse.headers.location) {
-        return headResponse.headers.location;
-      }
-    } catch (headError) {
-      if (headError.response && headError.response.headers && headError.response.headers.location) {
-        return headError.response.headers.location;
-      }
-    }
-
-    console.log(`Could not resolve Google News URL: ${error.message}`);
-    return null;
-  }
 }
 
 /**
@@ -1654,7 +1655,9 @@ module.exports = {
     addToArchive,
     isNewsArticle,
     trustedDate,
-    wideNewsQueries,
+    paperTitleQueries,
+    parseBingNews,
+    fetchBingNews,
     selectPublishedMentions,
     shouldSkipResult,
     isDatePlausible,

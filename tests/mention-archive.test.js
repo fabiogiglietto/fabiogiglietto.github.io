@@ -8,7 +8,7 @@ jest.mock('axios', () => ({ get: jest.fn(), head: jest.fn() }));
 const axios = require('axios');
 const { _testing } = require('../scripts/collectors/websearch');
 const { checkPage, checkPages, isPageCheckFresh, PAGE_RETRY_DAYS } = require('../scripts/helpers/article-page');
-const { addToArchive, isNewsArticle, trustedDate, selectPublishedMentions, wideNewsQueries } = _testing;
+const { addToArchive, isNewsArticle, trustedDate, selectPublishedMentions, paperTitleQueries, parseBingNews, fetchBingNews } = _testing;
 
 const daysAgo = d => new Date(Date.now() - d * 864e5).toISOString().split('T')[0];
 const DAY = daysAgo(30);
@@ -22,9 +22,11 @@ const googleNews = extra => mention({
   source: 'Outlet', searchEngine: 'google-news-rss', date: DAY, ...extra
 });
 
+const ok = m => ({ [m.url]: { status: 'ok' } });
+
 describe('selectPublishedMentions', () => {
   test('keeps an archived article that no recent search returned', () => {
-    const out = selectPublishedMentions([mention({ collectedAt: 'x', collectionRun: 'y' })], {});
+    const out = selectPublishedMentions([mention({ collectedAt: 'x', collectionRun: 'y' })], ok(mention()));
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ date: DAY, dateSource: 'url-path' });
     expect(out[0]).not.toHaveProperty('collectedAt');
@@ -37,7 +39,10 @@ describe('selectPublishedMentions', () => {
     expect(out[0]).toMatchObject({ url: direct.url, date: DAY, dateSource: 'rss-pubdate' });
   });
 
-  test('prefers a Google News link to a direct one nobody has been able to read', () => {
+  test('does not publish a grounded-search link that could not be read', () => {
+    expect(selectPublishedMentions([mention()], { [mention().url]: { status: 'unreachable' } })).toEqual([]);
+    expect(selectPublishedMentions([mention()], {})).toEqual([]);
+
     const out = selectPublishedMentions([mention(), googleNews()], { [mention().url]: { status: 'unreachable' } });
     expect(out.map(m => m.url)).toEqual([googleNews().url]);
   });
@@ -52,20 +57,21 @@ describe('selectPublishedMentions', () => {
   test('drops pages that do not name the person, unconfirmed matches and undated items', () => {
     const undated = mention({ url: 'https://www.outlet.it/a', title: 'Undated', date: DAY, dateSource: 'http-header' });
     expect(selectPublishedMentions([mention()], { [mention().url]: { status: 'no-name' } })).toEqual([]);
-    expect(selectPublishedMentions([mention({ personMatch: 'uncertain' })], {})).toEqual([]);
-    expect(selectPublishedMentions([undated], {})).toEqual([]);
+    expect(selectPublishedMentions([mention({ personMatch: 'uncertain' })], ok(mention()))).toEqual([]);
+    expect(selectPublishedMentions([undated], ok(undated))).toEqual([]);
   });
 
   test('replaces a bare domain title with the page title, or drops the item', () => {
     const bare = mention({ title: 'outlet.it' });
     expect(selectPublishedMentions([bare], { [bare.url]: { status: 'ok', title: 'Real headline' } })[0].title).toBe('Real headline');
-    expect(selectPublishedMentions([bare], {})).toEqual([]);
+    expect(selectPublishedMentions([bare], ok(bare))).toEqual([]);
   });
 
   test('sorts newest first and respects the limit', () => {
     const older = mention({ title: 'Older story entirely', url: 'https://b.it/x', searchEngine: 'crossref-events', date: daysAgo(90) });
-    expect(selectPublishedMentions([older, mention()], {}).map(m => m.date)).toEqual([DAY, daysAgo(90)]);
-    expect(selectPublishedMentions([older, mention()], {}, 1)).toHaveLength(1);
+    const cache = { ...ok(older), ...ok(mention()) };
+    expect(selectPublishedMentions([older, mention()], cache).map(m => m.date)).toEqual([DAY, daysAgo(90)]);
+    expect(selectPublishedMentions([older, mention()], cache, 1)).toHaveLength(1);
   });
 });
 
@@ -156,12 +162,33 @@ describe('checkPage', () => {
   });
 });
 
-describe('wideNewsQueries', () => {
-  test('uses the programme and distinctive paper titles without subtitles', () => {
-    expect(wideNewsQueries([
+describe('Bing News', () => {
+  test('makes no request while it is switched off', async () => {
+    axios.get.mockReset();
+    expect(await fetchBingNews(false)).toEqual([]);
+    expect(axios.get).not.toHaveBeenCalled();
+  });
+
+  test('searches distinctive paper titles as phrases, without subtitles', () => {
+    expect(paperTitleQueries([
       { title: 'Viralità', date_published: '2026-02-01' },
       { title: '"A Pretty Blunt Approach": Meta\'s Policy', date_published: '2025-12-30' },
       { title: 'Media &amp; politics in {AI} times', date_published: '2026-01-01' }
-    ])).toEqual(['Mapping Italian News', 'Media & politics in AI times', 'A Pretty Blunt Approach']);
+    ])).toEqual(['"Media & politics in AI times"', '"A Pretty Blunt Approach"']);
+  });
+
+  test('unwraps the article address and reads the outlet and date', () => {
+    const link = 'http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;url=https%3a%2f%2fwww.bergamonews.it%2f2026%2fa%2f&amp;mkt=it-it';
+    const xml = `<rss xmlns:News="x"><channel><title>feed</title><item><title>L&#236; e l&amp;agrave;</title><link>${link}</link>` +
+      '<description>Sommario</description><pubDate>Tue, 22 Dec 2026 22:18:00 GMT</pubDate><News:Source>BergamoNews</News:Source></item>' +
+      '<item><title>No link</title><link>broken</link></item></channel></rss>';
+    expect(parseBingNews(xml)).toEqual([{
+      title: 'Lì e l&agrave;', url: 'https://www.bergamonews.it/2026/a/', snippet: 'Sommario', date: '2026-12-22', source: 'BergamoNews'
+    }]);
+  });
+
+  test('a cut headline is replaced by the full one from the page', () => {
+    const cut = mention({ title: 'Meno contenuti ...', searchEngine: 'bing-news-rss' });
+    expect(selectPublishedMentions([cut], { [cut.url]: { status: 'ok', title: 'Meno contenuti politici' } })[0].title).toBe('Meno contenuti politici');
   });
 });
