@@ -307,6 +307,10 @@ describe('extractDateFromUrl', () => {
     expect(extractDateFromUrl('https://example.com/article?published=2025-06-01&id=123')).toBe('2025-06-01');
   });
 
+  test('extracts a date without leading zeros', () => {
+    expect(extractDateFromUrl('https://lespresso.it/c/innovazione/2026/1/14/fact-checking/59128')).toBe('2026-01-14');
+  });
+
   test('extracts /DD-MM-YYYY/ pattern', () => {
     expect(extractDateFromUrl('https://www.dire.it/14-04-2026/1199342-agcom/')).toBe('2026-04-14');
   });
@@ -525,6 +529,25 @@ describe('fetchCrossrefEventData circuit breaker', () => {
     await fetchCrossrefEventData();
     expect(axios.get.mock.calls.length).toBeGreaterThan(1);
   }, 30000);
+});
+
+describe('grounded discovery', () => {
+  const { discoveryPrompt, resultsFromGrounding } = _testing;
+
+  test('does not ask for JSON, which suppresses the grounding chunks', () => {
+    expect(discoveryPrompt()).not.toMatch(/json/i);
+  });
+
+  test('takes addresses from the search results, with redirects resolved', async () => {
+    const redirect = 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/A';
+    axios.head.mockResolvedValue({ headers: { location: 'https://www.outlet.it/a' } });
+    const chunk = { web: { uri: redirect, title: 'outlet.it' } };
+    const profile = { web: { uri: 'https://orcid.org/0000-0001-8019-1035', title: 'Fabio Giglietto' } };
+    const out = await resultsFromGrounding({ groundingChunks: [chunk, chunk, profile] });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ url: 'https://www.outlet.it/a', title: 'outlet.it', source: 'outlet.it' });
+    expect(await resultsFromGrounding(undefined)).toEqual([]);
+  });
 });
 
 describe('deduplicateMentions', () => {
