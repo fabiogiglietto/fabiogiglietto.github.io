@@ -23,6 +23,20 @@ const config = {
   universityProfileUrl: 'https://www.uniurb.it/persone/fabio-giglietto',
 
   // Research
+  // Bing News search (scripts/collectors/websearch.js). Off until the owner
+  // accepts its terms: the feed is licensed for display in an RSS aggregator for
+  // personal, non-commercial use, and using it counts as acceptance.
+  bingNewsEnabled: false,
+  // Extra Bing News searches, for articles whose headline or summary leaves the
+  // name out. Each result counts only once the full name is read on its page.
+  newsQueries: [
+    'Giglietto Urbino',
+    'Giglietto disinformazione',
+    'Giglietto Meta algoritmo',
+    'Università di Urbino studio Meta algoritmo',
+    'Università di Urbino studio disinformazione social',
+    '"Mapping Italian News"'
+  ],
   researchInterests: [
     'Social Media Analysis',
     'Computational Social Science',

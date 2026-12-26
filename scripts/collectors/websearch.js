@@ -9,6 +9,9 @@ const axios = require('axios');
 const cheerio = require('cheerio');
 const config = require('../config');
 const { getGeminiClient, MODELS } = require('../helpers/gemini-client');
+const {
+  checkPages, loadPageCache, isHomePage, extractDateFromUrl, parseToYMD
+} = require('../helpers/article-page');
 
 // Check for API key in environment
 const hasGeminiApiKey = !!process.env.GEMINI_API_KEY;
@@ -210,11 +213,9 @@ async function collectWebSearchResults() {
         console.error('Please add the GEMINI_API_KEY secret.');
       } else {
         console.log('No API key found (GEMINI_API_KEY)');
-        console.log('Clearing web mentions data - section will be hidden without valid API key');
+        console.log('Nothing new collected - publishing the archive as it stands');
       }
-
-      // Save empty results when no API key is available - never invent results
-      return await saveEmptyResults();
+      return await publishFromArchive([]);
     }
 
     let allResults = [];
@@ -398,6 +399,11 @@ Only include results with REAL, direct URLs to news sources.`;
       allResults = [...allResults, ...googleNewsResults];
     }
 
+    // First, so that a copy found by grounded search merges into these and
+    // needs no validation call.
+    const bingResults = await fetchBingNews();
+    allResults = [...bingResults, ...allResults];
+
     // Fetch Crossref Event Data (DOI-based mention tracking)
     const crossrefResults = await fetchCrossrefEventData();
     if (crossrefResults.length > 0) {
@@ -405,17 +411,38 @@ Only include results with REAL, direct URLs to news sources.`;
       allResults = [...allResults, ...crossrefResults];
     }
 
-    console.log(`\nTotal combined results: ${allResults.length} (Gemini + Google News + Crossref)`);
+    console.log(`\nTotal combined results: ${allResults.length} (Bing News + Gemini + Google News + Crossref)`);
 
-    // If we didn't get any REAL results, save empty results (hide section)
     if (allResults.length === 0) {
-      console.log('No real search results found. Saving empty results to hide section.');
-      return await saveEmptyResults();
+      console.log('No search results this run - publishing the archive as it stands');
+      return await publishFromArchive([]);
     }
 
-    // Remove duplicates using enhanced URL normalization and title matching
-    const uniqueResults = deduplicateMentions(allResults);
-    console.log(`After deduplication: ${uniqueResults.length} unique results (removed ${allResults.length - uniqueResults.length} duplicates)`);
+    // Read the pages before merging copies or asking Gemini about them: a link
+    // that does not exist must not displace the real one, and a page that never
+    // names the person needs no verdict.
+    const pageCache = loadPageCache(PAGE_CACHE_PATH);
+    await checkPages(allResults.map(r => r.url).filter(isCheckableUrl), config.name, pageCache);
+    savePageCache(pageCache);
+    const readable = allResults.filter(result => {
+      const status = pageCache[result.url]?.status;
+      const rejected = status === 'gone' || status === 'no-name' || (result.wide && status !== 'ok');
+      if (rejected) console.log(`Page check rejects (${status || 'not readable'}): ${result.title}`);
+      return !rejected;
+    }).map(result => ({
+      ...result,
+      title: (isBareDomain(result.title) && pageCache[result.url]?.title) || result.title,
+      snippet: pageCache[result.url]?.snippet || result.snippet,
+      nameOnPage: pageCache[result.url]?.status === 'ok'
+    }));
+
+    // Merge copies, keeping Google News items apart from direct links: they cost
+    // no validation call, and their feed date dates the article in the archive.
+    const uniqueResults = [
+      ...deduplicateMentions(readable.filter(r => !isGoogleNewsUrl(r.url))),
+      ...deduplicateMentions(readable.filter(r => isGoogleNewsUrl(r.url)))
+    ];
+    console.log(`After page checks and deduplication: ${uniqueResults.length} unique results (from ${allResults.length})`);
 
     // Add validation layer - verify each result with Gemini (if available)
     console.log(`\n=== Starting validation of ${uniqueResults.length} results ===`);
@@ -437,8 +464,9 @@ Only include results with REAL, direct URLs to news sources.`;
 
       try {
         // Trust Google News RSS results - they come from a name-specific search
-        if (result.searchEngine === 'google-news-rss') {
-          console.log(`  Trusting Google News RSS result (name-specific search)`);
+        if (result.searchEngine === 'google-news-rss' || result.searchEngine === 'bing-news-rss') {
+          // Bing results got here only with the name in their summary or on the page.
+          console.log(`  Trusting ${result.searchEngine} result`);
           validatedResults.push({
             title: result.title,
             snippet: result.snippet,
@@ -478,26 +506,13 @@ Only include results with REAL, direct URLs to news sources.`;
           continue;
         }
 
-        // Skip validation if no Gemini API key, include result with default score
-        if (!validationAi) {
-          console.log(`  Skipping validation (no Gemini API key), including by default`);
-          validatedResults.push({
-            title: result.title,
-            snippet: result.snippet,
-            url: result.url,
-            date: result.date || null,
-            source: result.source || extractDomainFromUrl(result.url),
-            description: result.snippet || result.title,
-            relevanceScore: 0.6,
-            searchEngine: result.searchEngine,
-            dateConfidence: result.dateConfidence || null,
-            dateSource: result.dateSource || null
-          });
-          continue;
-        }
-
         const cacheKey = normalizeUrl(result.url);
         let validation = getValidVerdict(validationCache, cacheKey);
+        // An old "not mentioned" was judged from the headline. If the name has
+        // since been read on the page, ask once more.
+        if (validation && !validation.mentionedByName && result.nameOnPage && !validationCache[cacheKey].pageRead) {
+          validation = null;
+        }
         if (validation) {
           validationCacheHits++;
           console.log(`  Cached verdict (${validation.isRelevant ? 'relevant' : 'rejected'}) — no Gemini call`);
@@ -510,12 +525,17 @@ Only include results with REAL, direct URLs to news sources.`;
             validationCache[cacheKey] = {
               v: VALIDATION_PROMPT_VERSION,
               cachedAt: new Date().toISOString(),
+              pageRead: result.nameOnPage,
               verdict: validation,
             };
             validationCacheUpdated = true;
           }
         }
-        if (validation.isRelevant) {
+        if (validation._fallback) {
+          // No verdict: leave it out and ask again next run. The archive must
+          // hold only mentions something has confirmed.
+          console.log(`? No verdict, will retry: ${result.title}`);
+        } else if (validation.isRelevant) {
           console.log(`✓ Validated: ${result.title}`);
           console.log(`  - Mentioned by name: ${validation.mentionedByName}`);
           console.log(`  - Person match: ${validation.personMatch}`);
@@ -545,19 +565,6 @@ Only include results with REAL, direct URLs to news sources.`;
         }
       } catch (validationError) {
         console.error(`Error validating result "${result.title}":`, validationError.message);
-        // Include result without validation if validation fails
-        validatedResults.push({
-          title: result.title,
-          snippet: result.snippet,
-          url: result.url,
-          date: result.published_date || result.date || null,
-          source: result.source || extractDomainFromUrl(result.url),
-          description: "Description unavailable due to validation error",
-          relevanceScore: 0.5,
-          searchEngine: result.searchEngine,
-          dateConfidence: result.dateConfidence || null,
-          dateSource: result.dateSource || null
-        });
       }
     }
 
@@ -567,153 +574,11 @@ Only include results with REAL, direct URLs to news sources.`;
     console.log(`\nValidation: ${validationCacheHits} cache hits, ${validationCalls} Gemini calls`);
     console.log(`Validation complete: ${validatedResults.length}/${uniqueResults.length} results passed validation`);
 
-    // Multi-signal date extraction pipeline
-    console.log('\n=== Extracting publication dates (multi-signal pipeline) ===');
-    const dateGeminiAi = geminiAi;
-
-    // Load persistent date cache to avoid re-requesting dates for known URLs
-    const dateCache = loadDateCache();
-    let dateCacheUpdated = false;
-
-    for (const result of validatedResults) {
-      const label = result.title.substring(0, 50);
-
-      // Google News RSS results already have reliable dates from pubDate
-      if (result.searchEngine === 'google-news-rss' && result.date) {
-        result.dateConfidence = 'high';
-        result.dateSource = 'rss-pubdate';
-        console.log(`  ${label}... - RSS date: ${result.date}`);
-        continue;
-      }
-
-      // Crossref event data results already have reliable dates
-      if (result.searchEngine === 'crossref-events' && result.date) {
-        result.dateConfidence = result.dateConfidence || 'high';
-        result.dateSource = result.dateSource || 'crossref-api';
-        console.log(`  ${label}... - Crossref date: ${result.date}`);
-        continue;
-      }
-
-      // Skip if already has a plausible date (e.g. from source-specific extraction)
-      if (result.date && isDatePlausible(result.date)) {
-        result.dateConfidence = result.dateConfidence || 'medium';
-        result.dateSource = result.dateSource || 'existing';
-        console.log(`  ${label}... - keeping existing date: ${result.date}`);
-        continue;
-      }
-
-      // Check persistent date cache before any extraction
-      const cached = dateCache[result.url];
-      if (cached && isDatePlausible(cached.date)) {
-        result.date = cached.date;
-        result.dateConfidence = cached.confidence || 'medium';
-        result.dateSource = 'cache (' + (cached.source || 'unknown') + ')';
-        console.log(`  ${label}... - cached date: ${cached.date}`);
-        continue;
-      }
-
-      // Signal 0: Try extracting date from the URL path (instant, no network)
-      const urlDate = extractDateFromUrl(result.url);
-      if (urlDate && isDatePlausible(urlDate)) {
-        result.date = urlDate;
-        result.dateConfidence = 'medium';
-        result.dateSource = 'url-path';
-        dateCache[result.url] = { date: urlDate, confidence: 'medium', source: 'url-path' };
-        dateCacheUpdated = true;
-        console.log(`  ${label}... - URL path date: ${urlDate}`);
-        continue;
-      }
-
-      // Signal 1: Try HTTP metadata extraction (fast, deterministic, no API cost)
-      try {
-        const httpDate = await extractDateFromHTTP(result.url);
-        if (httpDate && isDatePlausible(httpDate.date)) {
-          if (httpDate.confidence === 'high' || httpDate.confidence === 'medium') {
-            result.date = httpDate.date;
-            result.dateConfidence = httpDate.confidence;
-            result.dateSource = httpDate.source;
-            dateCache[result.url] = { date: httpDate.date, confidence: httpDate.confidence, source: httpDate.source };
-            dateCacheUpdated = true;
-            console.log(`  ${label}... - HTTP ${httpDate.confidence}-confidence date: ${httpDate.date} (${httpDate.source})`);
-            continue;
-          }
-          // Low confidence — store but try Gemini too
-          result.date = httpDate.date;
-          result.dateConfidence = 'low';
-          result.dateSource = httpDate.source;
-        }
-      } catch (e) {
-        // HTTP extraction failed, continue to next signal
-      }
-
-      // Signal 2: Fall back to Gemini page-reading estimation (if no date yet or low confidence)
-      if (dateGeminiAi && (!result.date || result.dateConfidence === 'low')) {
-        try {
-          const geminiDate = await extractPublicationDate(dateGeminiAi, result);
-          if (geminiDate && isDatePlausible(geminiDate)) {
-            result.date = geminiDate;
-            result.dateConfidence = 'medium';
-            result.dateSource = 'gemini-page-estimate';
-            dateCache[result.url] = { date: geminiDate, confidence: 'medium', source: 'gemini-page-estimate' };
-            dateCacheUpdated = true;
-            console.log(`  ${label}... - Gemini page estimate: ${geminiDate}`);
-          }
-        } catch (error) {
-          console.log(`  Failed Gemini date extraction for: ${label}...`);
-        }
-      }
-
-      // Final plausibility check
-      if (result.date && !isDatePlausible(result.date)) {
-        console.log(`  ${label}... - date ${result.date} failed plausibility check, clearing`);
-        result.date = null;
-        result.dateConfidence = null;
-        result.dateSource = null;
-      }
-
-      if (!result.date) {
-        console.log(`  ${label}... - no date found`);
-      }
-    }
-
-    // Save date cache if updated
-    if (dateCacheUpdated) {
-      saveDateCache(dateCache);
-    }
-
-    // Filter out results with no plausible date
-    const datedResults = validatedResults.filter(r => {
-      if (!r.date || !isDatePlausible(r.date)) {
-        console.log(`Excluding result with no plausible date: ${r.title}`);
-        return false;
-      }
-      return true;
-    });
-
-    console.log(`After date filtering: ${datedResults.length}/${validatedResults.length} results have plausible dates`);
-
-    // Sort by date (newest first)
-    datedResults.sort((a, b) => {
-      return new Date(b.date) - new Date(a.date);
-    });
-
-    // Second dedup pass now that every result has a date (the same-outlet,
-    // same-day rule needs it), then limit to the 10 most recent
-    const recentResults = deduplicateMentions(datedResults).slice(0, 10);
-
-    // Write current results to JSON file
-    const outputPath = path.join(__dirname, '../../public/data/websearch.json');
-    await writeFileAsync(outputPath, JSON.stringify(recentResults, null, 2));
-
-    // Maintain historical log of all validated web mentions
-    await updateHistoricalLog(recentResults);
-
-    console.log(`Successfully collected ${recentResults.length} REAL web search results and saved to ${outputPath}`);
-    return recentResults;
+    return await publishFromArchive(validatedResults);
   } catch (error) {
     console.error('Error collecting web search results:', error);
-    // Return empty results if there's an error - never invent results
-    return await saveEmptyResults();
+    // null keeps the last published file
+    return null;
   }
 }
 
@@ -849,64 +714,198 @@ function shouldSkipResult(url, title) {
   return false;
 }
 
-/**
- * Update historical log of validated web mentions
- */
-async function updateHistoricalLog(newResults) {
+const HISTORY_PATH = path.join(__dirname, '../../public/data/websearch-history.json');
+const PAGE_CACHE_PATH = path.join(__dirname, '../../public/data/websearch-page-cache.json');
+const OUTPUT_PATH = path.join(__dirname, '../../public/data/websearch.json');
+const PUBLISHED_LIMIT = 30;
+
+// Sites whose pages are never news about him: papers and repositories,
+// conference sites, podcast listings, social networks, and the sites of his own
+// projects. Matched on the host and its subdomains.
+const NOT_NEWS_HOSTS = [
+  'vertexaisearch.cloud.google.com',
+  'arxiv.org', 'osf.io', 'zenodo.org', 'figshare.com', 'sciety.org', 'ssrn.com', 'researchgate.net',
+  'frontiersin.org', 'sagepub.com', 'springer.com', 'tandfonline.com', 'wiley.com', 'sciencedirect.com',
+  'journalqd.org', 'sociologica.unibo.it', 'dokumen.pub', 'studocu.com', 'amazonaws.com',
+  'icahdq.org', 'ica26.org', 'ymaws.com', 'conftool.org', 'aoir.org', 'smsociety.org', 'smsociety.net',
+  'socialmediaandsociety.org', 'sciencesconf.org', 'icwsm.org', 'sicss.io', 'nosocss.org', 'cs2nordics.org',
+  'cs2italy.org', 'cs2italy.it', 'cs2italy.eu', 'github.io', 'eurotech-universities.eu',
+  'podcasts.apple.com', 'podcastaddict.com', 'open.spotify.com',
+  'bsky.app', 'aoir.social', 'x.com', 'twitter.com', 'facebook.com', 'linkedin.com', 'threads.net',
+  'veraai.eu', 'vera.ai', 'disinfo-prompt.eu', 'mine.uniurb.it', 'ora.uniurb.it'
+];
+// The same, for Google News items, whose link hides the host.
+const NOT_NEWS_LABELS = new Set(['studocu', 'frontiers', 'researchgate', 'arxiv']);
+const NOT_NEWS_PATH = /\.pdf$|\/(taxonomy|tags?|topics?|category|organization|authors?|speakers?|people|persone|syllabi|corsi|agenda|programme?|sessions\.php|initiatives)(\/|$)/i;
+const NOT_NEWS_TITLE = /conference (programme?|agenda|schedule)|\bcall for papers\b|\b(credits|cfu) \d/i;
+
+// Where a publication date may come from. Model estimates and Last-Modified
+// headers are not on the list, and neither are archive entries from before
+// date sources were recorded: many of those carry the day they were collected.
+const TRUSTED_DATE_RANK = {
+  'rss-pubdate': 3, 'og-meta': 3, jsonld: 3, 'crossref-api': 2, 'url-path': 2, 'meta-tag': 1, 'time-element': 1, 'bing-pubdate': 1
+};
+
+/** Grounding chunks have real addresses but give the site's domain as the title. */
+function isBareDomain(title) {
+  return /^[\w-]+(\.[\w-]+)+$/.test(title || '');
+}
+
+function hostOf(url) {
   try {
-    const logPath = path.join(__dirname, '../../public/data/websearch-history.json');
-
-    // Load existing historical log
-    let historicalLog = [];
-    try {
-      if (fs.existsSync(logPath)) {
-        const existingData = fs.readFileSync(logPath, 'utf8');
-        historicalLog = JSON.parse(existingData);
-      }
-    } catch (readError) {
-      console.log('Could not read existing historical log, starting fresh:', readError.message);
-      historicalLog = [];
-    }
-
-    // Add metadata to new results
-    const timestamp = new Date().toISOString();
-    const resultsWithMetadata = newResults.map(result => ({
-      ...result,
-      collectedAt: timestamp,
-      collectionRun: timestamp.split('T')[0] // Date part for grouping
-    }));
-
-    // Check for duplicates using enhanced matching (URL normalization + title matching)
-    const newEntries = resultsWithMetadata.filter(result =>
-      !historicalLog.some(existing => areDuplicateMentions(existing, result))
-    );
-
-    if (newEntries.length > 0) {
-      // Add new entries to the historical log
-      historicalLog = [...historicalLog, ...newEntries];
-
-      // Sort by collection date (newest first)
-      historicalLog.sort((a, b) => new Date(b.collectedAt) - new Date(a.collectedAt));
-
-      // Optionally limit historical log size (keep last 500 entries)
-      if (historicalLog.length > 500) {
-        historicalLog = historicalLog.slice(0, 500);
-      }
-
-      // Save updated historical log
-      await writeFileAsync(logPath, JSON.stringify(historicalLog, null, 2));
-      console.log(`Historical log updated: added ${newEntries.length} new entries, total: ${historicalLog.length}`);
-    } else {
-      console.log('Historical log: no new entries to add (all URLs already exist)');
-    }
-
-    // Create a summary log for easy analysis
-    await createHistoricalSummary(historicalLog);
-
-  } catch (error) {
-    console.error('Error updating historical log:', error.message);
-    // Don't fail the main process if logging fails
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
   }
+}
+
+/** Whether a link leads to an outlet's page that can be fetched and read. */
+function isCheckableUrl(url) {
+  return /^https?:\/\//i.test(url || '') && !isGoogleNewsUrl(url) &&
+    hostOf(url) !== 'vertexaisearch.cloud.google.com';
+}
+
+/** Whether a mention is an article, going by its address, outlet and title. */
+function isNewsArticle(mention) {
+  const { url, title, source } = mention;
+  if (shouldSkipResult(url, title || '') || NOT_NEWS_TITLE.test(title || '')) return false;
+  if (isGoogleNewsUrl(url)) return !NOT_NEWS_LABELS.has(normalizeSource(source));
+  if (!isCheckableUrl(url) || isHomePage(url)) return false;
+  const host = hostOf(url);
+  if (NOT_NEWS_HOSTS.some(h => host === h || host.endsWith(`.${h}`))) return false;
+  const { pathname, search } = new URL(url);
+  if (NOT_NEWS_PATH.test(pathname.replace(/\/$/, '')) || /[?&]page=/.test(search)) return false;
+  // On the university's own site only the news pages count.
+  if (host === 'uniurb.it') return /^\/(news|comunicati)\//.test(pathname);
+  return true;
+}
+
+/**
+ * The best publication date known for a mention, or null when the only one on
+ * record is a guess. `page` is its page check, if any.
+ */
+function trustedDate(mention, page) {
+  const candidates = [];
+  if (page?.date) candidates.push({ date: page.date, source: page.dateSource, confidence: page.dateConfidence });
+  // Google News dates always came from the feed, even before the source was recorded.
+  if (mention.searchEngine === 'google-news-rss' && mention.date) {
+    candidates.push({ date: mention.date, source: 'rss-pubdate', confidence: 'high' });
+  }
+  if (mention.searchEngine === 'crossref-events' && mention.date) {
+    candidates.push({ date: mention.date, source: 'crossref-api', confidence: 'high' });
+  }
+  const urlDate = extractDateFromUrl(mention.url);
+  if (urlDate) candidates.push({ date: urlDate, source: 'url-path', confidence: 'medium' });
+  if (mention.searchEngine === 'bing-news-rss' && mention.date) {
+    candidates.push({ date: mention.date, source: 'bing-pubdate', confidence: 'medium' });
+  }
+  return candidates
+    .filter(c => isDatePlausible(c.date))
+    .sort((a, b) => TRUSTED_DATE_RANK[b.source] - TRUSTED_DATE_RANK[a.source])[0] || null;
+}
+
+/** Preference among copies of one article: a page we have read comes first. */
+function copyRank({ mention, page }) {
+  if (page?.status === 'ok') return 3;
+  if (mention.searchEngine === 'bing-news-rss') return 2.5;
+  // MSN republishes other outlets' articles; credit the outlet.
+  return normalizeSource(mention.source) === 'msn' ? 1.5 : 2;
+}
+
+/**
+ * Build the published list from the archive: confirmed news articles with a
+ * known date, one entry per article, newest first.
+ */
+function selectPublishedMentions(archive, pageCache, limit = PUBLISHED_LIMIT) {
+  const groups = [];
+  for (const mention of archive) {
+    const page = pageCache[mention.url];
+    if (mention.personMatch !== 'confirmed' || !isNewsArticle(mention)) continue;
+    if (page?.status === 'gone' || page?.status === 'no-name') continue;
+    // Most article addresses grounded search returns do not exist, so one that
+    // could not be read (a site that blocks us, a timeout) is not published.
+    if (isCheckableUrl(mention.url) && mention.searchEngine !== 'bing-news-rss' && page?.status !== 'ok') continue;
+
+    const date = trustedDate(mention, page);
+    const isCut = /(\.\.\.|…)$/.test(mention.title);
+    const title = isBareDomain(mention.title) ? page?.title : (isCut && page?.title) || mention.title;
+    if (!title) continue;
+    const source = /vertexaisearch/.test(mention.source || '') ? hostOf(mention.url) : mention.source;
+    const copy = { page, date, mention: { ...mention, title, source, date: date?.date || null } };
+
+    // An undated copy joins its group too: it may be the one with the real link.
+    const matches = groups.filter(g => g.some(c => areDuplicateMentions(c.mention, copy.mention)));
+    const merged = [copy, ...matches.flat()];
+    for (const match of matches) groups.splice(groups.indexOf(match), 1);
+    groups.push(merged);
+  }
+
+  return groups.map(copies => {
+    const dates = copies.map(c => c.date).filter(Boolean)
+      .sort((a, b) => TRUSTED_DATE_RANK[b.source] - TRUSTED_DATE_RANK[a.source] || a.date.localeCompare(b.date));
+    if (dates.length === 0) return null;
+    const { mention, page } = copies.reduce((best, c) => (copyRank(c) > copyRank(best) ? c : best));
+    const { collectedAt: _at, collectionRun: _run, ...published } = mention;
+    return {
+      ...published,
+      snippet: page?.snippet || mention.snippet,
+      date: dates[0].date,
+      dateConfidence: dates[0].confidence,
+      dateSource: dates[0].source
+    };
+  }).filter(Boolean)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
+}
+
+/**
+ * Add new mentions to the archive. A known article found at another address is
+ * kept as a second copy, because the first address may turn out not to exist;
+ * selectPublishedMentions merges them.
+ */
+function addToArchive(archive, results, now = new Date()) {
+  const collectedAt = now.toISOString();
+  const known = new Set(archive.map(entry => normalizeUrl(entry.url)));
+  const added = [];
+  for (const result of results) {
+    const key = normalizeUrl(result.url);
+    if (known.has(key)) continue;
+    // Google News re-issues its opaque ids, so match those by article instead.
+    if (isGoogleNewsUrl(result.url) &&
+        archive.some(entry => isGoogleNewsUrl(entry.url) && areDuplicateMentions(entry, result))) continue;
+    known.add(key);
+    added.push({ ...result, collectedAt, collectionRun: collectedAt.split('T')[0] });
+  }
+  return [...added, ...archive];
+}
+
+function savePageCache(cache) {
+  fs.writeFileSync(PAGE_CACHE_PATH, JSON.stringify(cache, null, 2));
+}
+
+/**
+ * Archive this run's confirmed mentions, then publish from the whole archive,
+ * so an article stays on the site when a later search misses it.
+ */
+async function publishFromArchive(newResults) {
+  // Throws on a corrupt file rather than overwriting the archive with one run.
+  const previous = fs.existsSync(HISTORY_PATH) ? JSON.parse(fs.readFileSync(HISTORY_PATH, 'utf8')) : [];
+  const archive = addToArchive(previous, newResults);
+  if (archive.length > previous.length) {
+    await writeFileAsync(HISTORY_PATH, JSON.stringify(archive, null, 2));
+  }
+  console.log(`Archive: added ${archive.length - previous.length} entries, total ${archive.length}`);
+  await createHistoricalSummary(archive);
+
+  const pageCache = loadPageCache(PAGE_CACHE_PATH);
+  const candidates = archive.filter(m => m.personMatch === 'confirmed' && isNewsArticle(m) && isCheckableUrl(m.url));
+  const fetched = await checkPages(candidates.map(m => m.url), config.name, pageCache);
+  savePageCache(pageCache);
+
+  const published = selectPublishedMentions(archive, pageCache);
+  await writeFileAsync(OUTPUT_PATH, JSON.stringify(published, null, 2));
+  console.log(`Published ${published.length} mentions from the archive (${fetched} pages read this run)`);
+  return published;
 }
 
 /**
@@ -998,294 +997,6 @@ function isDatePlausible(dateStr) {
   return date <= maxFuture && date >= maxPast;
 }
 
-/**
- * Extract a publication date from a URL path.
- * Many news/blog URLs encode dates like /2025/03/10/headline or /2025-12-12_en
- * Returns 'YYYY-MM-DD' or null.
- */
-function extractDateFromUrl(urlString) {
-  try {
-    const urlPath = new URL(urlString).pathname;
-
-    // Pattern 1: /YYYY/MM/DD/ in path (most common blog/news pattern)
-    const slashDate = urlPath.match(/\/(\d{4})\/(\d{2})\/(\d{2})\//);
-    if (slashDate) {
-      const [, y, m, d] = slashDate;
-      const candidate = `${y}-${m}-${d}`;
-      if (!isNaN(new Date(candidate).getTime())) return candidate;
-    }
-
-    // Pattern 2: YYYY-MM-DD anywhere in path or query (e.g. /news/title-2025-12-12_en)
-    const dashDate = urlString.match(/(\d{4})-(\d{2})-(\d{2})/);
-    if (dashDate) {
-      const [, y, m, d] = dashDate;
-      const candidate = `${y}-${m}-${d}`;
-      if (!isNaN(new Date(candidate).getTime())) return candidate;
-    }
-
-    // Pattern 3: /YYYYMMDD in path (compact format, e.g. /20250115-headline)
-    const compactDate = urlPath.match(/\/(\d{4})(\d{2})(\d{2})[^\/\d]/);
-    if (compactDate) {
-      const [, y, m, d] = compactDate;
-      const month = parseInt(m, 10);
-      const day = parseInt(d, 10);
-      if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-        const candidate = `${y}-${m}-${d}`;
-        if (!isNaN(new Date(candidate).getTime())) return candidate;
-      }
-    }
-
-    return null;
-  } catch (e) {
-    return null;
-  }
-}
-
-
-// Google News RSS gives titles and opaque redirect URLs, and its <description>
-// is only the title plus the outlet again (verified against the live feed: three
-// sampled items added zero words beyond the title). That left the validator
-// judging person-match from a headline alone, which is how an article about a
-// different researcher was confirmed as being about Fabio. Fetching the resolved
-// article and reading its own summary gives the validator real evidence.
-const SNIPPET_CACHE_PATH = path.join(__dirname, '../../public/data/websearch-snippet-cache.json');
-// Re-attempt a page that yielded nothing only after this long: paywalls and
-// dead links do not improve on a daily retry.
-const SNIPPET_RETRY_DAYS = 30;
-const SNIPPET_MAX_CHARS = 600;
-
-function loadSnippetCache() {
-  try {
-    return JSON.parse(fs.readFileSync(SNIPPET_CACHE_PATH, 'utf8'));
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveSnippetCache(cache) {
-  try {
-    fs.writeFileSync(SNIPPET_CACHE_PATH, JSON.stringify(cache, null, 2));
-  } catch (e) {
-    console.log(`Failed to save snippet cache: ${e.message}`);
-  }
-}
-
-/**
- * Whether a cached snippet entry can be reused. A hit is kept forever; a miss
- * is retried after SNIPPET_RETRY_DAYS.
- */
-function isSnippetCacheUsable(entry, now = Date.now()) {
-  if (!entry || typeof entry !== 'object') return false;
-  if (entry.snippet) return true;
-  if (!entry.fetchedAt) return false;
-  const ageDays = (now - new Date(entry.fetchedAt).getTime()) / 864e5;
-  return isFinite(ageDays) && ageDays >= 0 && ageDays < SNIPPET_RETRY_DAYS;
-}
-
-/**
- * Pull a page's own summary from its metadata, falling back to its first
- * substantial paragraph.
- * @return {String|null}
- */
-// Text an aggregator serves about itself, which is not evidence about anything.
-// Google News returns exactly this for an unresolved /rss/articles/ URL.
-const AGGREGATOR_BOILERPLATE = [
-  /aggregated from sources all over the world by google news/i,
-  /comprehensive up-to-date news coverage/i,
-];
-
-function isAggregatorBoilerplate(text) {
-  return AGGREGATOR_BOILERPLATE.some(pattern => pattern.test(text || ''));
-}
-
-function extractSnippetFromHtml(html) {
-  const $ = cheerio.load(html);
-  const candidates = [
-    $('meta[property="og:description"]').attr('content'),
-    $('meta[name="description"]').attr('content'),
-    $('meta[name="twitter:description"]').attr('content'),
-  ];
-  for (const candidate of candidates) {
-    const text = (candidate || '').replace(/\s+/g, ' ').trim();
-    if (text.length >= 40 && !isAggregatorBoilerplate(text)) return text.substring(0, SNIPPET_MAX_CHARS);
-  }
-  // Paragraph fallback — skip cookie banners and other boilerplate shorter than
-  // a real sentence of body copy.
-  let best = null;
-  $('article p, main p, p').each((_, el) => {
-    if (best) return;
-    const text = $(el).text().replace(/\s+/g, ' ').trim();
-    if (text.length >= 80 && !isAggregatorBoilerplate(text)) best = text.substring(0, SNIPPET_MAX_CHARS);
-  });
-  return best;
-}
-
-/**
- * Fetch a resolved article URL and return its summary, or null.
- */
-async function fetchSnippet(url) {
-  // An unresolved Google News redirect serves the aggregator's landing page, not
-  // the article. Fetching it costs a round trip to learn nothing.
-  if (/(^|\.)news\.google\.com/i.test((url || '').replace(/^https?:\/\//, '').split('/')[0])) {
-    return null;
-  }
-  try {
-    const response = await axios.get(url, {
-      timeout: 8000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      },
-      maxRedirects: 5,
-      maxContentLength: 1024 * 1024
-    });
-    return extractSnippetFromHtml(response.data);
-  } catch (error) {
-    console.log(`  Snippet fetch failed for ${url}: ${error.message}`);
-    return null;
-  }
-}
-
-/**
- * Extract publication date from a web page's HTML metadata
- * Returns { date: 'YYYY-MM-DD', confidence: 'high'|'medium'|'low', source: string } or null
- */
-async function extractDateFromHTTP(url) {
-  try {
-    const response = await axios.get(url, {
-      timeout: 8000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      },
-      maxRedirects: 5,
-      // Limit response size to avoid downloading huge pages
-      maxContentLength: 1024 * 1024
-    });
-
-    const $ = cheerio.load(response.data);
-
-    // 1. Open Graph article:published_time (most reliable)
-    const ogDate = $('meta[property="article:published_time"]').attr('content');
-    if (ogDate) {
-      const parsed = parseToYMD(ogDate);
-      if (parsed) return { date: parsed, confidence: 'high', source: 'og-meta' };
-    }
-
-    // 2. JSON-LD datePublished
-    const jsonLdScripts = $('script[type="application/ld+json"]');
-    for (let i = 0; i < jsonLdScripts.length; i++) {
-      try {
-        const jsonLd = JSON.parse($(jsonLdScripts[i]).html());
-        const datePublished = extractJsonLdDate(jsonLd);
-        if (datePublished) {
-          const parsed = parseToYMD(datePublished);
-          if (parsed) return { date: parsed, confidence: 'high', source: 'jsonld' };
-        }
-      } catch (e) {
-        // Skip malformed JSON-LD
-      }
-    }
-
-    // 3. Dublin Core and other meta tags
-    const dcDate = $('meta[name="DC.date.issued"]').attr('content') ||
-                   $('meta[name="dc.date.issued"]').attr('content') ||
-                   $('meta[name="date"]').attr('content') ||
-                   $('meta[name="pubdate"]').attr('content') ||
-                   $('meta[name="publish-date"]').attr('content') ||
-                   $('meta[property="article:modified_time"]').attr('content');
-    if (dcDate) {
-      const parsed = parseToYMD(dcDate);
-      if (parsed) return { date: parsed, confidence: 'medium', source: 'meta-tag' };
-    }
-
-    // 4. <time datetime="..."> element
-    const timeEl = $('time[datetime]').first().attr('datetime');
-    if (timeEl) {
-      const parsed = parseToYMD(timeEl);
-      if (parsed) return { date: parsed, confidence: 'medium', source: 'time-element' };
-    }
-
-    // 5. HTTP Last-Modified header (least reliable)
-    const lastModified = response.headers['last-modified'];
-    if (lastModified) {
-      const parsed = parseToYMD(lastModified);
-      if (parsed) return { date: parsed, confidence: 'low', source: 'http-header' };
-    }
-
-    return null;
-  } catch (error) {
-    console.log(`  HTTP date extraction failed for ${url}: ${error.message}`);
-    return null;
-  }
-}
-
-/**
- * Extract datePublished from a JSON-LD object (handles nested and array structures)
- */
-function extractJsonLdDate(jsonLd) {
-  if (!jsonLd) return null;
-  if (Array.isArray(jsonLd)) {
-    for (const item of jsonLd) {
-      const date = extractJsonLdDate(item);
-      if (date) return date;
-    }
-    return null;
-  }
-  if (jsonLd.datePublished) return jsonLd.datePublished;
-  if (jsonLd['@graph']) return extractJsonLdDate(jsonLd['@graph']);
-  return null;
-}
-
-/**
- * Parse various date formats to YYYY-MM-DD
- */
-function parseToYMD(dateStr) {
-  if (!dateStr) return null;
-  try {
-    // Handle YYYY-MM-DD directly
-    const ymdMatch = dateStr.match(/^(\d{4}-\d{2}-\d{2})/);
-    if (ymdMatch) {
-      const d = new Date(ymdMatch[1]);
-      if (!isNaN(d.getTime())) return ymdMatch[1];
-    }
-    // Try general parsing
-    const d = new Date(dateStr);
-    if (!isNaN(d.getTime())) {
-      return d.toISOString().split('T')[0];
-    }
-    return null;
-  } catch (e) {
-    return null;
-  }
-}
-
-/**
- * Load persistent date cache from disk.
- * Maps URL → { date, confidence, source }
- */
-function loadDateCache() {
-  const cachePath = path.join(__dirname, '../../public/data/websearch-date-cache.json');
-  try {
-    if (fs.existsSync(cachePath)) {
-      return JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-    }
-  } catch (e) {
-    console.log('Could not load date cache, starting fresh');
-  }
-  return {};
-}
-
-/**
- * Save persistent date cache to disk.
- */
-function saveDateCache(cache) {
-  const cachePath = path.join(__dirname, '../../public/data/websearch-date-cache.json');
-  try {
-    fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2));
-    console.log(`Date cache saved (${Object.keys(cache).length} entries)`);
-  } catch (e) {
-    console.log(`Failed to save date cache: ${e.message}`);
-  }
-}
 
 // Bump whenever the validateWebMention prompt (or the config identity fields
 // it interpolates) changes — invalidates every cached verdict at once.
@@ -1298,12 +1009,6 @@ const VALIDATION_PROMPT_VERSION = 1;
 const VALIDATION_CALL_CONFIG = {
   thinkingConfig: { thinkingLevel: 'low' },
   maxOutputTokens: 4000,
-};
-
-// The date call returns a single YYYY-MM-DD; the rest of the cap is thinking room.
-const DATE_CALL_CONFIG = {
-  thinkingConfig: { thinkingLevel: 'low' },
-  maxOutputTokens: 2000,
 };
 
 // Grounded discovery is the single most expensive call in the whole site
@@ -1424,75 +1129,6 @@ function getValidVerdict(cache, key, now = Date.now()) {
 }
 
 /**
- * Estimate publication date by asking Gemini to read the actual page content.
- * This is the last-resort signal — used only when URL, HTTP metadata, and
- * existing dates all failed.
- */
-async function extractPublicationDate(ai, result) {
-  try {
-    const todayStr = new Date().toISOString().split('T')[0];
-
-    const prompt = `Visit and read this page, then estimate when it was published:
-
-URL: ${result.url}
-Title: "${result.title}"
-
-Look at the page content for any clues about the publication date:
-- A visible date near the title or byline
-- Event dates mentioned in the content
-- Copyright years or "last updated" notices
-- Contextual clues (e.g., "this week", "in January 2025", conference dates)
-
-RULES:
-- Return ONLY the estimated date in YYYY-MM-DD format, nothing else.
-- If the page mentions a specific date, use that.
-- If only a month and year are mentioned, use the 1st of that month.
-- If you truly cannot estimate any date, return "unknown".
-- Do NOT return today's date (${todayStr}) as a default. Only return it if the page explicitly says it was published today.
-
-Examples of valid responses:
-2025-06-15
-2024-11-01
-unknown`;
-
-    const response = await ai.models.generateContent({
-      model: MODELS.FLASH,
-      contents: prompt,
-      config: DATE_CALL_CONFIG,
-    });
-    const text = (response.text || '').trim();
-
-    // Validate date format
-    const dateMatch = text.match(/^\d{4}-\d{2}-\d{2}$/);
-    if (dateMatch) {
-      const parsed = new Date(dateMatch[0]);
-      if (isNaN(parsed.getTime())) {
-        return null;
-      }
-
-      // Reject dates that are today or within the last 2 days — Gemini often
-      // hallucinates the current date when it cannot find the real one.
-      // Legitimate same-day articles will already have dates from HTTP metadata.
-      const candidateDate = new Date(dateMatch[0]);
-      const now = new Date();
-      const twoDaysAgo = new Date(now);
-      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
-      if (candidateDate >= twoDaysAgo) {
-        console.log(`  Gemini returned near-today date ${dateMatch[0]}, likely hallucinated — rejecting`);
-        return null;
-      }
-
-      return dateMatch[0];
-    }
-
-    return null;
-  } catch (error) {
-    console.log(`  Date extraction error: ${error.message}`);
-    return null;
-  }
-}
-
-/**
  * Validate a web mention using Gemini to verify relevance and generate description
  */
 async function validateWebMention(ai, result, configOverride) {
@@ -1508,7 +1144,7 @@ Title: "${result.title}"
 URL: ${result.url}
 Source: ${result.source}
 Context: ${result.snippet || 'No snippet available'}
-
+${result.nameOnPage ? `The page was fetched and its text contains the name "${config.name}".\n` : ''}
 CRITICAL VALIDATION STEPS:
 1. MENTION VERIFICATION: Does this content actually mention "${config.name}" by name? Look carefully in the title, URL, and any available context.
 2. PERSON IDENTIFICATION: If ${config.name} is mentioned, is it the ${config.title} at ${config.institution} (not a medical researcher or someone else)?
@@ -1534,7 +1170,7 @@ STRICT EVALUATION CRITERIA:
   * Content relates to research areas (${config.researchInterests.join(', ')})
   * Not a direct link to authored papers (we want third-party mentions)
 
-- mentionedByName = true only if "${config.name}" appears in the title, URL, or context
+- mentionedByName = true only if "${config.name}" appears in the title, URL, or context, or the page is stated to contain it
 - isRecent = true only if the content appears to be from the last 6 months or discusses recent events/research
 - relevanceScore should be high (0.8-1.0) only for high-quality third-party mentions that clearly discuss the work
 
@@ -1593,17 +1229,6 @@ Respond with valid JSON only.`;
       _fallback: true
     };
   }
-}
-
-/**
- * Save empty results to hide the web mentions section
- */
-async function saveEmptyResults() {
-  const emptyData = [];
-  const outputPath = path.join(__dirname, '../../public/data/websearch.json');
-  await writeFileAsync(outputPath, JSON.stringify(emptyData, null, 2));
-  console.log(`Saved empty results to ${outputPath} - web mentions section will be hidden`);
-  return emptyData;
 }
 
 const CROSSREF_EVENT_TIMEOUT_MS = 5000;
@@ -1811,16 +1436,93 @@ function extractDomainFromUrl(url) {
   }
 }
 
+const OWN_PUBLICATIONS_PATH = path.join(__dirname, '../../public/data/own-publications.json');
+const PAPER_TITLE_LIMIT = 8;
+const PAPER_TITLE_MIN_WORDS = 4;
+const BING_DELAY_MS = 300;
+
 /**
- * Fetch Google News RSS feed for mentions
- * Uses exact-match query and fetches both Italian and English locale feeds
+ * The latest paper titles, without subtitles, as exact-phrase searches. Short
+ * titles are left out because they match anything.
+ */
+function paperTitleQueries(publications) {
+  const titles = [...publications]
+    .sort((a, b) => String(b.date_published).localeCompare(String(a.date_published)))
+    .map(p => decodeHtmlEntities(p.title || '').replace(/[{}"“”]/g, '').split(':')[0].trim())
+    .filter(title => title.split(/\s+/).length >= PAPER_TITLE_MIN_WORDS);
+  return [...new Set(titles)].slice(0, PAPER_TITLE_LIMIT).map(title => `"${title}"`);
+}
+
+function loadOwnPublications() {
+  try {
+    return JSON.parse(fs.readFileSync(OWN_PUBLICATIONS_PATH, 'utf8')).items || [];
+  } catch (e) {
+    console.log(`Could not read own publications, skipping title searches: ${e.message}`);
+    return [];
+  }
+}
+
+/** Parse a Bing News RSS document; its links wrap the article's own address. */
+function parseBingNews(xml) {
+  const $ = cheerio.load(xml, { xmlMode: true });
+  return $('item').toArray().map(el => {
+    const text = tag => $(el).children(tag).text().trim();
+    let url = null;
+    try {
+      url = new URL(text('link')).searchParams.get('url');
+    } catch {
+      // No usable link
+    }
+    return { title: text('title'), url, snippet: text('description'), date: parseToYMD(text('pubDate')), source: text('News\\:Source') };
+  }).filter(item => item.title && item.url);
+}
+
+/**
+ * Search Bing News, which is free and, unlike Google News, links to the article
+ * itself. Bing matches loosely, so a result is marked `wide` (it counts only
+ * once the name has been read on the page) unless its own text has the name.
+ */
+async function fetchBingNews(enabled = config.bingNewsEnabled) {
+  if (!enabled) return [];
+  console.log('\n=== Fetching Bing News RSS ===');
+  const searches = [
+    { q: `"${config.name}"`, market: 'it-IT' },
+    { q: `"${config.name}"`, market: 'en-US' },
+    ...config.newsQueries.map(q => ({ q, market: 'it-IT' })),
+    ...paperTitleQueries(loadOwnPublications()).map(q => ({ q, market: 'en-US' }))
+  ];
+  const byUrl = new Map();
+  for (const { q, market } of searches) {
+    try {
+      const response = await axios.get('https://www.bing.com/news/search', {
+        params: { q, format: 'rss', setmkt: market, setlang: market.slice(0, 2) },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+        timeout: 10000
+      });
+      for (const item of parseBingNews(response.data)) {
+        if (!isDatePlausible(item.date) || shouldSkipResult(item.url, item.title)) continue;
+        const named = `${item.title} ${item.snippet}`.toLowerCase().includes(config.name.toLowerCase());
+        byUrl.set(normalizeUrl(item.url), { ...item, searchEngine: 'bing-news-rss', wide: !named });
+      }
+    } catch (error) {
+      console.log(`Bing News error for ${q}: ${error.message}`);
+      // No response at all means the service is down, not that this search is bad.
+      if (!error.response) break;
+    }
+    await new Promise(resolve => setTimeout(resolve, BING_DELAY_MS));
+  }
+  console.log(`Bing News: ${byUrl.size} recent articles to check from ${searches.length} searches`);
+  return [...byUrl.values()];
+}
+
+/**
+ * Fetch Google News RSS feeds for exact-name mentions, in the Italian and
+ * English editions. Its links lead to news.google.com and carry no usable
+ * address for the article; the archive swaps in a direct link when another
+ * source has the same article.
  */
 async function fetchGoogleNewsRSS() {
   console.log('\n=== Fetching Google News RSS Feed ===');
-
-  const snippetCache = loadSnippetCache();
-  let snippetCacheHits = 0;
-  let snippetCacheMisses = 0;
 
   // Use exact-match quotes for more precise results
   const encodedName = encodeURIComponent(`"${config.name}"`).replace(/%20/g, '+');
@@ -1857,20 +1559,8 @@ async function fetchGoogleNewsRSS() {
         const source = extractXmlTag(itemContent, 'source');
 
         if (title && link) {
-          // Resolve Google News redirect URL to get actual article URL
-          let resolvedUrl = link;
-          if (link.includes('news.google.com/rss/articles/')) {
-            resolvedUrl = await resolveGoogleNewsUrl(link);
-          }
-
-          // Skip if URL resolution failed or should be filtered
-          if (!resolvedUrl) {
-            console.log(`Google News: Could not resolve URL for: ${title}`);
-            continue;
-          }
-
-          if (shouldSkipResult(resolvedUrl, title)) {
-            console.log(`Google News: Skipping filtered result: ${resolvedUrl}`);
+          if (shouldSkipResult(link, title)) {
+            console.log(`Google News: Skipping filtered result: ${title}`);
             continue;
           }
 
@@ -1890,25 +1580,12 @@ async function fetchGoogleNewsRSS() {
             continue;
           }
 
-          // RSS carries no usable summary, so read the article's own. Cached by
-          // URL: a hit is kept, a miss retried after SNIPPET_RETRY_DAYS.
-          let snippet = '';
-          const cached = snippetCache[resolvedUrl];
-          if (isSnippetCacheUsable(cached)) {
-            snippet = cached.snippet || '';
-            snippetCacheHits++;
-          } else {
-            snippet = (await fetchSnippet(resolvedUrl)) || '';
-            snippetCache[resolvedUrl] = { snippet: snippet || null, fetchedAt: new Date().toISOString() };
-            snippetCacheMisses++;
-          }
-
           allResults.push({
             title: decodeHtmlEntities(title),
-            url: resolvedUrl,
-            snippet,
+            url: link,
+            snippet: '',
             date: dateStr,
-            source: source ? decodeHtmlEntities(source) : extractDomainFromUrl(resolvedUrl),
+            source: source ? decodeHtmlEntities(source) : extractDomainFromUrl(link),
             searchEngine: 'google-news-rss'
           });
         }
@@ -1927,61 +1604,8 @@ async function fetchGoogleNewsRSS() {
     return true;
   });
 
-  saveSnippetCache(snippetCache);
-  const withSnippet = uniqueResults.filter(r => r.snippet).length;
-  console.log(`Google News RSS: Found ${uniqueResults.length} unique recent items (from ${allResults.length} total); ${withSnippet} have an article summary (${snippetCacheHits} cached, ${snippetCacheMisses} fetched)`);
+  console.log(`Google News RSS: Found ${uniqueResults.length} unique recent items (from ${allResults.length} total)`);
   return uniqueResults;
-}
-
-/**
- * Resolve Google News article URL to get actual destination
- */
-async function resolveGoogleNewsUrl(googleNewsUrl) {
-  try {
-    // Follow the redirect to get the actual article URL
-    const response = await axios.get(googleNewsUrl, {
-      maxRedirects: 5,
-      timeout: 10000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
-    });
-
-    // The final URL after redirects is the actual article
-    if (response.request && response.request.res && response.request.res.responseUrl) {
-      return response.request.res.responseUrl;
-    }
-
-    // Fallback: try to extract from response URL
-    if (response.config && response.config.url) {
-      return response.config.url;
-    }
-
-    return googleNewsUrl;
-  } catch (error) {
-    // If redirect fails, try HEAD request
-    try {
-      const headResponse = await axios.head(googleNewsUrl, {
-        maxRedirects: 0,
-        validateStatus: status => status >= 200 && status < 400,
-        timeout: 5000,
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
-      });
-
-      if (headResponse.headers.location) {
-        return headResponse.headers.location;
-      }
-    } catch (headError) {
-      if (headError.response && headError.response.headers && headError.response.headers.location) {
-        return headError.response.headers.location;
-      }
-    }
-
-    console.log(`Could not resolve Google News URL: ${error.message}`);
-    return null;
-  }
 }
 
 /**
@@ -2019,28 +1643,24 @@ module.exports = {
   name: 'websearch',
   _testing: {
     fetchCrossrefEventData,
-    extractSnippetFromHtml,
-    isAggregatorBoilerplate,
-    fetchSnippet,
-    isSnippetCacheUsable,
-    SNIPPET_RETRY_DAYS,
     validateWebMention,
-    extractPublicationDate,
     discoveryCacheAgeHours,
     DISCOVERY_TTL_HOURS,
     VALIDATION_CALL_CONFIG,
-    DATE_CALL_CONFIG,
     DISCOVERY_CALL_CONFIG,
     normalizeUrl,
     normalizeTitle,
     areDuplicateMentions,
     deduplicateMentions,
+    addToArchive,
+    isNewsArticle,
+    trustedDate,
+    paperTitleQueries,
+    parseBingNews,
+    fetchBingNews,
+    selectPublishedMentions,
     shouldSkipResult,
     isDatePlausible,
-    extractDateFromHTTP,
-    extractDateFromUrl,
-    extractJsonLdDate,
-    parseToYMD,
     getValidVerdict,
     VALIDATION_PROMPT_VERSION,
     POSITIVE_VERDICT_TTL_MS

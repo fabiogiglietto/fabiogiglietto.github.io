@@ -213,19 +213,44 @@ into copy mode in the first place, and they get published.
 ### Google News RSS gives titles, not evidence
 Its `<description>` repeats the title and outlet (verified live: three sampled
 items added zero words), and its `/rss/articles/` URLs serve an interstitial —
-`resolveGoogleNewsUrl` currently resolves **none** of them, and the token carries
-no embedded URL to decode. So the validator judges person-match from a headline
+none of them redirects to the article (checked again 2026-12-26), and the token
+carries no embedded URL to decode. So the validator judges person-match from a headline
 alone for every Google-News-sourced mention. That is how an article about a
 different researcher was confirmed as being about Fabio.
 
-`fetchSnippet()` reads the article's own `og:description` (cached in
-`public/data/websearch-snippet-cache.json`; hits kept, misses retried after 30
-days) and closes the gap **wherever the URL resolves** — today that means
-Gemini-discovered mentions, not RSS ones. It refuses `news.google.com` URLs
-outright and rejects aggregator boilerplate, because storing "Comprehensive
-up-to-date news coverage… by Google News" as a snippet is worse than storing
-nothing. Making this help RSS items requires fixing URL resolution, which needs
-Google's undocumented `batchexecute` RPC.
+`scripts/helpers/article-page.js` closes the gap **wherever the link is direct**:
+it reads the page itself, at no API cost, and reports whether the page exists,
+names Fabio, and states a publication date (cached in
+`public/data/websearch-page-cache.json`; `ok` kept, anything else asked again
+after 7 days). It runs before the validator, so pages that are gone or never name
+him cost no Gemini call. Grounded search does return addresses that do not exist:
+of ten BergamoNews and Open links it gave us, one worked on 2026-12-26.
+
+### Web mentions are published from the archive
+`websearch.json` is not the last run's results. Each run adds its confirmed
+mentions to `websearch-history.json`, and `selectPublishedMentions()` builds the
+published list from the whole archive, so an article stays when a later search
+misses it. The archive is append-only and keeps weak entries; the rules are
+applied when publishing:
+
+- **News only.** `isNewsArticle()` drops papers, conference sites, podcast
+  listings, course pages, social networks and his own projects' sites. To hide
+  another kind of page, extend `NOT_NEWS_HOSTS` / `NOT_NEWS_PATH`; do not edit the
+  archive.
+- **No guessed dates.** `trustedDate()` accepts the Google News feed date, the
+  date the page states, or the one in its address. Model estimates and
+  `Last-Modified` headers once dated a January 2026 article May 2025; an item with
+  no trusted date is not published.
+- **No unread links.** An address from grounded search is published only once its
+  page has been read. A site that blocks the runner therefore shows up only
+  through Google News or Bing.
+- **One entry per article.** Copies merge, preferring a page that has been read.
+- **Google News links stay as they are** unless another copy has the direct
+  address; they do not redirect, and decoding them needs an undocumented RPC.
+- **Bing News** (`fetchBingNews()`, free) gives direct links and loose matching, so
+  it also runs the wider searches: `config.newsQueries` and recent paper titles. A
+  result counts only once his full name has been read on the page. It is off
+  (`config.bingNewsEnabled`) until Fabio accepts its personal-use terms.
 
 ### Sourcing rule for generated prose
 **Nothing may be asserted that is not stated in Fabio's own publications, his own
