@@ -38,10 +38,12 @@ layout: page
     {% for year_group in grouped_publications %}
     <div class="publication-year" data-year="{{ year_group.name }}">
       <h2 class="year-heading">{{ year_group.name }}</h2>
+      <div class="year-items">
       
       {% assign sorted_items = year_group.items | sort: "title" %}
       {% for publication in sorted_items %}
-      <div class="publication-item" 
+      {%- assign doi_key = publication.doi | downcase -%}
+      <div class="publication-item{% if publication.doi and site.data.research-radio.episodesByDoi[doi_key] %} has-podcast{% endif %}" 
            data-year="{{ publication.year }}" 
            data-type="{{ publication.type | default: 'article' }}">
         <h3 class="publication-title">{{ publication.title }}</h3>
@@ -111,6 +113,7 @@ layout: page
         </div>
       </div>
       {% endfor %}
+      </div>
     </div>
     {% endfor %}
   </div>

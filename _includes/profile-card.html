@@ -1,23 +1,49 @@
-<section class="profile-card">
-  <div class="profile-card__content">
-    <div class="profile-card__image">
-      <img src="{{ site.profile_image | default: '/assets/images/profile.jpg' }}" alt="{{ site.name }}" class="profile-image">
+<section class="hero">
+  <svg class="hero__map" viewBox="0 0 700 600" role="img" aria-label="Portrait of {{ site.name }} inside a network of nodes">
+    <defs><clipPath id="portrait"><circle cx="360" cy="290" r="150"/></clipPath></defs>
+    <g fill="none" stroke-width="3">
+      <path d="M500 92 Q430 90 390 140" stroke="#F9B342"/>
+      <path d="M360 290 Q200 180 130 200" stroke="#294973"/>
+      <path d="M500 92 Q640 20 1300 90" stroke="#E7344C"/>
+      <path d="M500 92 Q640 190 608 340" stroke="#4D91B3"/>
+      <path d="M608 340 Q600 440 480 400" stroke="#E7344C"/>
+      <path d="M608 340 Q760 480 1300 380" stroke="#294973"/>
+      <path d="M360 290 Q250 440 150 450" stroke="#E7344C"/>
+      <path d="M130 200 Q60 330 150 450" stroke="#4D91B3"/>
+      <path d="M150 450 Q230 560 330 540" stroke="#F9B342"/>
+      <path d="M330 540 Q520 590 608 340" stroke="#294973"/>
+      <path d="M130 200 Q120 90 220 60" stroke="#F9B342"/>
+    </g>
+    <g fill="#F2F2F2" stroke-width="9">
+      <circle cx="360" cy="290" r="176" stroke="#4D91B3" stroke-width="11"/>
+      <circle cx="500" cy="92" r="46" stroke="#E7344C"/>
+      <circle cx="130" cy="200" r="34" stroke="#294973"/>
+      <circle cx="608" cy="340" r="50" stroke="#F9B342"/>
+      <circle cx="150" cy="450" r="40" stroke="#E7344C"/>
+      <circle cx="330" cy="540" r="24" stroke="#4D91B3" stroke-width="6"/>
+      <circle cx="220" cy="60" r="16" stroke="#E7344C" stroke-width="6"/>
+    </g>
+    <circle cx="500" cy="92" r="26" fill="#F9B342"/>
+    <circle cx="130" cy="200" r="16" fill="#E7344C"/>
+    <circle cx="608" cy="340" r="28" fill="#E7344C"/>
+    <circle cx="150" cy="450" r="21" fill="#F9B342"/>
+    <circle cx="330" cy="540" r="10" fill="#294973"/>
+    <circle cx="220" cy="60" r="6" fill="#F9B342"/>
+    <image href="{{ site.profile_image | default: '/assets/images/profile.jpg' }}" x="180" y="92" width="360" height="360" clip-path="url(#portrait)"/>
+  </svg>
+  <div class="hero__text">
+    <h1 class="hero__name">{{ site.name }}</h1>
+    <div class="hero__role">
+      <p class="hero__title">{{ site.title }}</p>
+      <p>{{ site.affiliation }}<br>{{ site.location }}</p>
     </div>
-    <div class="profile-card__info">
-      <h1 class="profile-card__name">{{ site.name }}</h1>
-      <h2 class="profile-card__title">{{ site.title }}</h2>
-      <p class="profile-card__affiliation">{{ site.affiliation }}</p>
-      <div class="profile-card__contact">
-        <p><i class="fas fa-envelope"></i> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-        <p><i class="fas fa-map-marker-alt"></i> {{ site.location }}</p>
-      </div>
-      <div class="profile-card__social">
-        <a href="https://github.com/{{ site.github_username }}" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
-        <a href="https://scholar.google.com/citations?user={{ site.scholar_id }}" aria-label="Google Scholar Profile"><i class="fas fa-graduation-cap"></i></a>
-        <a href="https://orcid.org/{{ site.orcid_id }}" aria-label="ORCID Profile"><i class="fab fa-orcid"></i></a>
-        <a href="https://{{ site.mastodon_instance }}/@{{ site.mastodon_username }}" aria-label="Mastodon Profile"><i class="fab fa-mastodon"></i></a>
-        <a href="https://www.threads.net/@{{ site.threads_username }}" aria-label="Threads Profile"><i class="fab fa-threads"></i></a>
-      </div>
+    <p class="hero__mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <div class="hero__social">
+      <a href="https://github.com/{{ site.github_username }}" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_id }}" aria-label="Google Scholar Profile"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://orcid.org/{{ site.orcid_id }}" aria-label="ORCID Profile"><i class="fab fa-orcid"></i></a>
+      <a href="https://{{ site.mastodon_instance }}/@{{ site.mastodon_username }}" aria-label="Mastodon Profile"><i class="fab fa-mastodon"></i></a>
+      <a href="https://www.threads.net/@{{ site.threads_username }}" aria-label="Threads Profile"><i class="fab fa-threads"></i></a>
     </div>
   </div>
 </section>

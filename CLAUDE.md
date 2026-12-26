@@ -53,6 +53,14 @@ All collectors export `{ collect: async () => data | null }`. See `scripts/colle
 ### Jekyll Site Structure
 `index.html` composes the homepage from includes: `profile-card`, `generated-about`, `recent-publications`, `research-projects`, `toread-papers`, `web-mentions`, plus an inline News & Updates list from `_data/news.yml`. Top-level pages: `publications.html`, `projects.html`, `teaching.html`.
 
+### Visual style (MINE × Uniurb)
+The site uses the look of the MINE × Uniurb slide template: palette, fonts and
+map-grid variables sit at the top of `assets/css/main.css`. Gold and light blue
+are for nodes and arcs only, never text on a light ground; red is never used for
+small text. On publication lists a red and gold node marks a paper with a podcast
+episode (`has-podcast`). The logos in `assets/images/logos/` must not be
+recoloured or cropped.
+
 ### CI/CD
 GitHub Actions workflow (`.github/workflows/`) runs daily at 06:00 UTC:
 - Core data collection runs every day

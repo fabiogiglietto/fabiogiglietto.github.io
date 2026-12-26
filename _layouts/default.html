@@ -32,7 +32,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Raleway:wght@700;800;900&display=swap" rel="stylesheet">
   
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
@@ -61,19 +61,17 @@
   <!-- SEO Tags -->
   {% seo %}
 </head>
-<body>
+<body{% if page.url == '/' %} class="is-home"{% endif %}>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   
   <header class="site-header">
     <div class="container">
       <nav class="site-nav">
         <a href="/" class="site-title">
-          <svg class="site-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6"></circle>
-            <text x="100" y="132" text-anchor="middle" font-family="Saira, sans-serif" font-weight="600" font-size="92" letter-spacing="-4" fill="currentColor">FG</text>
-          </svg>
+          <span class="node node--red" aria-hidden="true"></span>
           <span>{{ site.name }}</span>
         </a>
+        <p class="dateline"><span>Urbino</span><i aria-hidden="true"></i><span>43°43′N 12°38′E</span></p>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">
           <span class="hamburger-icon"></span>
         </button>
@@ -96,6 +94,10 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-content">
+        <div class="footer-logos">
+          <a href="https://www.uniurb.it"><img src="/assets/images/logos/uniurb_logo.svg" alt="Università degli Studi di Urbino Carlo Bo" width="150" height="72"></a>
+          <a href="https://mine.uniurb.it"><img src="/assets/images/logos/mine_logo.svg" alt="MINE, Mapping Italian News, Social Media &amp; Democracy" width="182" height="64"></a>
+        </div>
         <div class="footer-info">
           <p>&copy; {{ site.time | date: '%Y' }} {{ site.name }}</p>
           <p>Last updated: {{ site.time | date: '%B %d, %Y' }}</p>
