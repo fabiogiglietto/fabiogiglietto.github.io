@@ -3,7 +3,8 @@
   <div class="publications-list">
     {% comment %} Publications are pre-sorted by year (desc) then citations (desc) in publications.yml {% endcomment %}
     {% for publication in site.data.publications limit:5 %}
-    <div class="publication-item">
+    {%- assign doi_key = publication.doi | downcase -%}
+    <div class="publication-item{% if publication.doi and site.data.research-radio.episodesByDoi[doi_key] %} has-podcast{% endif %}">
       <h3 class="publication-title">{{ publication.title }}</h3>
       <p class="publication-citation">
         {% include apa7-citation.html publication=publication %}

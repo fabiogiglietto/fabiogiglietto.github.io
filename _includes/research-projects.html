@@ -6,7 +6,7 @@
       <div class="project-image-container">
         <img src="{{ project.image | default: '/assets/images/projects/default-project.jpg' }}" alt="{{ project.title }}" class="project-image">
       </div>
-      <div class="project-card__content">
+      <div class="project-content">
         <h3 class="project-title">{{ project.title }}</h3>
         <p class="project-description">{{ project.description }}</p>
         {% if project.url %}
