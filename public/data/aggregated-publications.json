@@ -11,7 +11,7 @@
       "publicationDate": "2014-01-01",
       "doi": "10.1111/jcom.12085",
       "citations": {
-        "scholar": 420,
+        "scholar": 422,
         "wos": null,
         "scopus": null,
         "semanticScholar": 219
@@ -34,7 +34,7 @@
         "ora": null
       },
       "metrics": {
-        "total_citations": 420,
+        "total_citations": 422,
         "citation_sources": 2
       },
       "crossref_type": "journal-article",
@@ -103,7 +103,7 @@
       "publicationDate": "2020-05-11",
       "doi": "10.1080/1369118X.2020.1739732",
       "citations": {
-        "scholar": 274,
+        "scholar": 275,
         "wos": null,
         "scopus": 141,
         "semanticScholar": 145
@@ -126,7 +126,7 @@
         "ora": null
       },
       "metrics": {
-        "total_citations": 274,
+        "total_citations": 275,
         "citation_sources": 3
       },
       "crossref_type": "journal-article",
@@ -1064,6 +1064,43 @@
       "fieldsOfStudy": []
     },
     {
+      "title": "Integrating Large Language Models in Political Discourse Studies on Social Media: Challenges of Validating an LLMs-in-the-loop Pipeline",
+      "type": "journal-article",
+      "venue": "Sociologica",
+      "authors": "Marino, Giada; Giglietto, Fabio",
+      "year": 2024,
+      "month": 10,
+      "day": 30,
+      "publicationDate": "2024-10-30",
+      "doi": "10.6092/issn.1971-8853/19524",
+      "citations": {
+        "scholar": 20,
+        "wos": null,
+        "scopus": 5,
+        "semanticScholar": null
+      },
+      "source_urls": {
+        "orcid": null,
+        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:-DxkuPiZhfEC",
+        "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:001356688800005&DestLinkType=FullRecord&DestApp=WOS_CPL",
+        "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=85213417206&origin=inward",
+        "semanticScholar": null,
+        "ora": null
+      },
+      "source_ids": {
+        "orcid": 170629178,
+        "scholar": "-DxkuPiZhfEC",
+        "wos": "WOS:001356688800005",
+        "scopus": "85213417206",
+        "semanticScholar": null,
+        "ora": null
+      },
+      "metrics": {
+        "total_citations": 20,
+        "citation_sources": 2
+      }
+    },
+    {
       "title": "Moving towards a socially-driven internet architectural design",
       "type": "journal-article",
       "venue": "ACM SIGCOMM Computer Communication Review",
@@ -1108,43 +1145,6 @@
       "fieldsOfStudy": [
         "Computer Science"
       ]
-    },
-    {
-      "title": "Integrating Large Language Models in Political Discourse Studies on Social Media: Challenges of Validating an LLMs-in-the-loop Pipeline",
-      "type": "journal-article",
-      "venue": "Sociologica",
-      "authors": "Marino, Giada; Giglietto, Fabio",
-      "year": 2024,
-      "month": 10,
-      "day": 30,
-      "publicationDate": "2024-10-30",
-      "doi": "10.6092/issn.1971-8853/19524",
-      "citations": {
-        "scholar": 19,
-        "wos": null,
-        "scopus": 5,
-        "semanticScholar": null
-      },
-      "source_urls": {
-        "orcid": null,
-        "scholar": "https://scholar.google.com/citations?user=FmenbcUAAAAJ&citation_for_view=FmenbcUAAAAJ:-DxkuPiZhfEC",
-        "wos": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=fg_cv&SrcAuth=WosAPI&KeyUT=WOS:001356688800005&DestLinkType=FullRecord&DestApp=WOS_CPL",
-        "scopus": "https://www.scopus.com/inward/record.uri?partnerID=HzOxMe3b&scp=85213417206&origin=inward",
-        "semanticScholar": null,
-        "ora": null
-      },
-      "source_ids": {
-        "orcid": 170629178,
-        "scholar": "-DxkuPiZhfEC",
-        "wos": "WOS:001356688800005",
-        "scopus": "85213417206",
-        "semanticScholar": null,
-        "ora": null
-      },
-      "metrics": {
-        "total_citations": 19,
-        "citation_sources": 2
-      }
     },
     {
       "title": "Steering the world from where we are: An introduction to the sociocybernetics perspective",
@@ -6771,7 +6771,7 @@
   ],
   "metrics": {
     "total_publications": 169,
-    "total_citations": 2646,
+    "total_citations": 2650,
     "h_index": 23,
     "i10_index": 38,
     "citation_sources": {
@@ -6783,5 +6783,5 @@
       "with_ora": 13
     }
   },
-  "lastUpdated": "2026-12-27T12:42:01.207Z"
+  "lastUpdated": "2026-12-27T14:09:51.247Z"
 }
