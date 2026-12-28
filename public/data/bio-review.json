@@ -1,42 +1,112 @@
 {
-  "reviewedAt": "2026-12-21T14:19:59.699Z",
-  "model": "claude-fable-5",
+  "reviewedAt": "2026-12-28T15:40:31.960Z",
+  "model": "claude-opus-5-6",
   "effort": "medium",
-  "summary": "Tightened the prose, replaced the vague description of the Meta paper's finding with its own quantified results, downgraded the unsupported policy-impact and 'extensive coverage' claims to what the authoritative biography states, moved concluded project roles to the past tense, and added the omitted doctorate and rapporteur facts.",
+  "summary": "The prose was tightened and inflated or unsupported claims about teaching, project leadership and European impact were replaced with documented roles, the European Commission written question and the working paper's own 72% figure, while omitted facts were flagged rather than added.",
   "flags": [
     {
-      "claim": "This research informed European policy discussions",
-      "issue": "The authoritative biography supports only that the paper was cited in a written question to the European Commission (E-10-2026-000086). A broader claim that it 'informed European policy discussions' is a third-party-impact claim no source states; the Open article's mention of a bipartisan law is a web mention and cannot support it. Rewritten to state only the citation.",
+      "claim": "have informed institutional inquiries at the European level",
+      "issue": "The authoritative biography states only that the 2025 working paper was cited in a written question to the European Commission (E-10-2026-000086). It does not say that any inquiry was informed by or followed from the work. Replaced with the citation itself.",
+      "severity": "unsupported"
+    },
+    {
+      "claim": "equipping students to critically evaluate algorithmically curated environments through empirical methods",
+      "issue": "No source describes the aims or outcomes of his teaching. The authoritative biography only names the two subjects. Removed.",
+      "severity": "unsupported"
+    },
+    {
+      "claim": "advanced modules",
+      "issue": "No source gives the level of these courses. The authoritative biography says only that his teaching has included them. Removed 'advanced' and matched the tense.",
+      "severity": "unsupported"
+    },
+    {
+      "claim": "his recent work has shaped key European collaborative efforts against disinformation",
+      "issue": "The authoritative biography supports specific roles (WP4 Leader of vera.ai, Partner on PROMPT), not a claim that his work shaped European efforts. Replaced with the roles.",
       "severity": "overstated"
     },
     {
-      "claim": "which demonstrated significant reach suppression among elected officials",
-      "issue": "The paper itself quantifies the effect (72.1% peak-to-trough decline for re-elected MPs, 24.3% for extremists, who grew total reach by posting more often). The vague intensifier was replaced with the paper's own quantification per the precision rule.",
+      "claim": "he directed a sequence of externally funded investigations",
+      "issue": "The authoritative biography lists him as PI on only some MINE sub-projects. He was Co-I on the German election project (PI: Nicola Righetti), WP4 Leader on vera.ai and Partner on PROMPT. Reworded to reflect the mix of roles.",
       "severity": "overstated"
     },
     {
-      "claim": "received extensive coverage across Italian news outlets",
-      "issue": "The authoritative biography states 'national media coverage' in Italy between January and April 2026 in named outlets; 'extensive' asserts more than the source. Rewritten as national media coverage.",
+      "claim": "Beyond national initiatives",
+      "issue": "This implies that vera.ai and PROMPT sit outside MINE, but the authoritative biography lists both as MINE sub-projects. Reframed accordingly.",
       "severity": "overstated"
     },
     {
-      "claim": "participating as a partner in the PROMPT consortium",
-      "issue": "PROMPT concluded in February 2026 per the authoritative biography; the present-participle framing suggests an ongoing role. Rewritten in the past tense (likewise vera.ai, concluded October 2025).",
+      "claim": "tracking cross-border narrative diffusion",
+      "issue": "The authoritative biography describes PROMPT as monitoring disinformation narratives in Europe; it does not specify cross-border diffusion. Corrected.",
       "severity": "overstated"
     },
     {
-      "claim": "serving as an evaluator for EACEA",
-      "issue": "The authoritative biography states he was appointed evaluator and rapporteur; the biography dropped the rapporteur role. Added, without naming any call, topic or contract number.",
+      "claim": "related independent packages such as <em>CooRTweet</em> continue to be advanced separately by other scholars",
+      "issue": "The authoritative biography names only one such package, and its latest recorded release is from March 2025, so neither the plural nor the claim of ongoing development is supported. Reworded to say that CooRTweet builds on the methodology and was created by others.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "MINE persists as his primary intellectual framework",
+      "issue": "The authoritative biography calls MINE the institutional umbrella for his research line, which is a narrower, organisational description. Corrected.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "how coordinated activity influences the digital public sphere",
+      "issue": "The authoritative biography gives his focus as information disorders and coordinated behaviour on social media; it does not assert an established influence on the public sphere. Reworded to the documented focus.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "how platform policy shifts alter the digital exposure of political figures",
+      "issue": "This is vaguer and more general than OWN RESEARCH FINDINGS, which concern one Meta policy and Italian politicians on Facebook. Replaced with the paper's own figure: a 72% peak-to-trough decline in mean weekly views per post for re-elected MPs.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "he participates actively in professional communities",
+      "issue": "The authoritative biography records memberships and past board service, not the level of his participation. Replaced with the plain facts.",
+      "severity": "overstated"
+    },
+    {
+      "claim": "Beyond national initiatives, his recent work has shaped key European collaborative efforts",
+      "issue": "The biography omits his membership of the Joint Research Centre expert group on systemic risks of very large online platforms, which contributed to the European Centre for Algorithmic Transparency. The authoritative biography says he provided scientific oversight, monitored data-access requests and authored summary reports delivered in 2026. Not added, because the revision was not to introduce new facts; recommended for inclusion.",
       "severity": "omission"
     },
     {
-      "claim": "Fabio Giglietto is Full Professor of Internet Studies in the Department of Communication Sciences, Humanities and International Studies at the University of Urbino Carlo Bo.",
-      "issue": "The authoritative biography notes he earned his doctorate at the same institution, a relevant fact the biography omitted. Added in the revision.",
+      "claim": "contributed as a partner to the European Commission-supported <em>PROMPT</em> initiative",
+      "issue": "The biography omits his appointment as evaluator and rapporteur for the European Education and Culture Executive Agency, recorded in the authoritative biography as running to September 2026. Not added. If included, use the past tense once that date has passed, and do not name the call or programme or give a contract number.",
       "severity": "omission"
     },
     {
-      "claim": "Beyond his academic posts, he is active in several international professional networks",
-      "issue": "Filler phrasing ('Beyond his academic posts', 'active in several international professional networks') adds no information; tightened in the revision.",
+      "claim": "the co-development of <em>CooRnet</em>",
+      "issue": "The co-developers, Nicola Righetti and Luca Rossi, are named in the authoritative biography but not here. Not added; consider crediting them.",
+      "severity": "omission"
+    },
+    {
+      "claim": "Through MINE, he directed a sequence of externally funded investigations",
+      "issue": "The funders named in the authoritative biography are missing, including the Open Society Foundations, the Social Science Research Council, the Italian MUR, the Gates Foundation and the Media Authority of North Rhine-Westphalia. Not added; consider naming a few.",
+      "severity": "omission"
+    },
+    {
+      "claim": "attracted reporting across major Italian outlets, including <em>Il Resto del Carlino</em> and <em>L'Espresso</em>",
+      "issue": "Both outlets are supported: Il Resto del Carlino by the authoritative biography and a web mention, L'Espresso by a web mention dated 14 January 2026. The authoritative biography also lists Il Sole 24 Ore, Open and Lumsanews, which are not mentioned. Not added.",
+      "severity": "omission"
+    },
+    {
+      "claim": "Fabio Giglietto is Full Professor of Internet Studies",
+      "issue": "The biography does not mention that he earned his doctorate at the University of Urbino, as stated in the authoritative biography. Not added.",
+      "severity": "omission"
+    },
+    {
+      "claim": "engineers digital solutions focused on civic engagement, social innovation, and scientific outreach",
+      "issue": "The authoritative biography also lists sustainability among Digit Srl's areas, and it is missing here. Not added.",
+      "severity": "omission"
+    },
+    {
+      "claim": "Committed to practical knowledge transfer",
+      "issue": "This is promotional filler that attributes a motive no source states. Removed.",
+      "severity": "style"
+    },
+    {
+      "claim": "the umbrella initiative for his sustained research trajectory exploring online news ecosystems, public opinion dynamics, and electoral communication",
+      "issue": "The phrase stacks abstract nouns and hides what MINE studies. Rewritten using the scope given in the authoritative biography: Italian media coverage and the impact of social media on elections, public opinion and health information.",
       "severity": "style"
     }
   ]
