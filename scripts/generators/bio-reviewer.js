@@ -75,7 +75,7 @@ function buildPrompt(html, sources) {
   return `You are reviewing a biography generated for an academic's personal website before it is published. You have no web access: the SOURCES below are the complete evidence base.
 
 THE SOURCING RULE — this is the point of the review, and it overrides everything else:
-**Assert nothing that is not stated in his own publications (OWN RESEARCH FINDINGS), his own social media posts, or the AUTHORITATIVE BIOGRAPHY.**
+**Assert nothing that is not stated in his own publications (OWN RESEARCH FINDINGS), his own social media posts, FUNDED PROJECTS, or the AUTHORITATIVE BIOGRAPHY.**
 
 A web mention supports exactly one kind of statement: that the named outlet published something about him, on that date. It does NOT support any claim about a THIRD PARTY's actions — that a broadcast featured or cited his work, that an institution acted on it, that legislation or an inquiry followed from it. Outlets assert such things loosely and are demonstrably wrong: one article credited a Rai 3 Report episode with featuring this research when the programme attributed the analysis to someone else entirely. Such a claim may be made ONLY if the authoritative biography states it. Otherwise write that the work was covered, name the outlet, and stop.
 
@@ -103,7 +103,8 @@ Do two things.
    - "style": prose problems worth a human's attention.
 
 Rules:
-- The AUTHORITATIVE BIOGRAPHY section is ground truth for status, dates, roles, affiliations and tool authorship. OWN RESEARCH FINDINGS is ground truth for everything the research shows. Never let a web mention override either.
+- FUNDED PROJECTS is ground truth for which projects exist, their status and his role in them, and outranks the authoritative biography there. A project listed as not yet started must be described as upcoming. A sentence saying that his projects have all concluded is "unsupported" while any is under way or upcoming.
+- For everything else, the AUTHORITATIVE BIOGRAPHY section is ground truth for status, dates, roles, affiliations and tool authorship. OWN RESEARCH FINDINGS is ground truth for everything the research shows. Never let a web mention override either.
 - Prefer his paper's own precision to a rounded paraphrase: if the paper quantifies an effect, keep the quantification rather than replacing it with a vague intensifier.
 - Do not remove a claim just because you would not have written it; flag it and leave it in, unless it is outright unsupported by any source.
 - Fix factual problems you are certain of directly in revised_html, and still flag what you changed.
