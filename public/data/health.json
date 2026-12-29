@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T17:27:27.002Z",
-  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/52347136619",
+  "updatedAt": "2026-12-29T13:23:55.453Z",
+  "runUrl": "https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions/runs/52529507724",
   "checks": {
     "orcid": {
       "kind": "source",
@@ -9,7 +9,7 @@
       "count": 159,
       "lastOkCount": 159,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -19,7 +19,7 @@
       "status": "failed",
       "count": null,
       "lastOkCount": 164,
-      "consecutiveBad": 1,
+      "consecutiveBad": 2,
       "consecutiveOk": 0,
       "degraded": false,
       "since": null
@@ -31,7 +31,7 @@
       "count": 1,
       "lastOkCount": 1,
       "consecutiveBad": 0,
-      "consecutiveOk": 18,
+      "consecutiveOk": 19,
       "degraded": false,
       "since": null
     },
@@ -42,7 +42,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 71,
+      "consecutiveOk": 72,
       "degraded": false,
       "since": null
     },
@@ -53,7 +53,7 @@
       "count": 10,
       "lastOkCount": 10,
       "consecutiveBad": 0,
-      "consecutiveOk": 105,
+      "consecutiveOk": 106,
       "degraded": false,
       "since": null
     },
@@ -61,10 +61,10 @@
       "kind": "source",
       "label": "Web mentions",
       "status": "ok",
-      "count": 15,
-      "lastOkCount": 15,
+      "count": 16,
+      "lastOkCount": 16,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -75,7 +75,7 @@
       "count": 21,
       "lastOkCount": 21,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -86,7 +86,7 @@
       "count": 25,
       "lastOkCount": 25,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -97,7 +97,7 @@
       "count": 105,
       "lastOkCount": 105,
       "consecutiveBad": 0,
-      "consecutiveOk": 16,
+      "consecutiveOk": 17,
       "degraded": false,
       "since": null
     },
@@ -108,7 +108,7 @@
       "count": 343,
       "lastOkCount": 343,
       "consecutiveBad": 0,
-      "consecutiveOk": 7,
+      "consecutiveOk": 8,
       "degraded": false,
       "since": null
     },
@@ -118,7 +118,7 @@
       "status": "dropped",
       "count": 2,
       "lastOkCount": 109,
-      "consecutiveBad": 75,
+      "consecutiveBad": 76,
       "consecutiveOk": 0,
       "degraded": true,
       "since": "2026-11-28T15:56:50.959Z"
@@ -130,7 +130,7 @@
       "count": 252,
       "lastOkCount": 252,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -141,7 +141,7 @@
       "count": 391,
       "lastOkCount": 391,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -152,7 +152,7 @@
       "count": 30,
       "lastOkCount": 30,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -163,7 +163,7 @@
       "count": 169,
       "lastOkCount": 169,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
       "degraded": false,
       "since": null
     },
@@ -174,7 +174,18 @@
       "count": null,
       "lastOkCount": null,
       "consecutiveBad": 0,
-      "consecutiveOk": 125,
+      "consecutiveOk": 126,
+      "degraded": false,
+      "since": null
+    },
+    "bioUpdate": {
+      "kind": "source",
+      "label": "Bio update (the published bio is out of date)",
+      "status": "ok",
+      "count": null,
+      "lastOkCount": null,
+      "consecutiveBad": 0,
+      "consecutiveOk": 1,
       "degraded": false,
       "since": null
     }

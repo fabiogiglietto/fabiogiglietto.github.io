@@ -1,11 +1,12 @@
 {
-  "totalEntries": 219,
-  "lastUpdated": "2026-12-28T17:25:36.858Z",
+  "totalEntries": 220,
+  "lastUpdated": "2026-12-29T13:21:50.723Z",
   "dateRange": {
     "earliest": "2025-06-10T06:45:26.015Z",
-    "latest": "2026-12-26T12:27:53.594Z"
+    "latest": "2026-12-29T13:21:50.684Z"
   },
   "byDate": {
+    "2026-12-29": 1,
     "2026-12-26": 1,
     "2026-12-23": 2,
     "2026-12-13": 1,
@@ -14,8 +15,7 @@
     "2026-08-17": 1,
     "2026-08-10": 1,
     "2026-08-09": 1,
-    "2026-08-07": 1,
-    "2026-08-04": 2
+    "2026-08-07": 1
   },
   "bySource": {
     "vertexaisearch.cloud.google.com": 52,
@@ -30,11 +30,18 @@
     "snurblog.org": 4
   },
   "byRelevanceScore": {
-    "high": 195,
+    "high": 196,
     "medium": 24,
     "low": 0
   },
   "recentHighQuality": [
+    {
+      "title": "\"Dici a me?\" speciale live: come nutrire fiducia nell’era dei social e dell’IA",
+      "url": "https://www.bergamonews.it/2026/12/23/dici-a-me-speciale-live-come-nutrire-fiducia-nellera-dei-social-e-dellia/945755/",
+      "source": "bergamonews.it",
+      "relevanceScore": 0.85,
+      "collectedAt": "2026-12-29T13:21:50.684Z"
+    },
     {
       "title": "\"Dici a me?\" speciale live: come nutrire fiducia nell'era dei social e dell'IA",
       "url": "https://www.bergamonews.it/2026/12/23/dici-a-me-speciale-live-come-nutrire-fiducia-nellera-dei-social-e-dellia/759492/",
@@ -62,13 +69,6 @@
       "source": "ilsole24ore.com",
       "relevanceScore": 0.95,
       "collectedAt": "2026-10-31T11:45:49.646Z"
-    },
-    {
-      "title": "Research Radio on Apple Podcasts",
-      "url": "https://podcasts.apple.com/us/podcast/research-radio/id1772648792",
-      "source": "podcasts.apple.com",
-      "relevanceScore": 0.95,
-      "collectedAt": "2026-09-05T10:02:37.170Z"
     }
   ]
 }

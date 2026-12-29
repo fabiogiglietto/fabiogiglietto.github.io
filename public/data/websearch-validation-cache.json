@@ -170,14 +170,15 @@
   },
   "snurb.info/index.php/node/3619": {
     "v": 1,
-    "cachedAt": "2026-07-08T10:23:44.366Z",
+    "cachedAt": "2026-12-29T13:21:50.681Z",
+    "pageRead": true,
     "verdict": {
       "isRelevant": false,
-      "mentionedByName": false,
-      "relevanceScore": 0.1,
-      "reason": "The provided title, URL, and context do not contain any mention of Fabio Giglietto, and no text snippet was provided to verify a mention.",
-      "description": "A web page on snurb.info with no available snippet or content to verify if Fabio Giglietto is mentioned.",
-      "personMatch": "not_mentioned",
+      "mentionedByName": true,
+      "relevanceScore": 0.5,
+      "reason": "The blog post notes a conference presentation from a past academic conference (not within the last 6 months).",
+      "description": "Axel Bruns covers a conference presentation involving Fabio Giglietto analyzing how Facebook's algorithmic adjustments impacted engagement with news URLs over time.",
+      "personMatch": "confirmed",
       "isRecent": false
     }
   },
@@ -7912,6 +7913,20 @@
       "relevanceScore": 0.95,
       "reason": "Validated as relevant",
       "description": "An in-depth article by Domani covering Fabio Giglietto's investigation ('A Pretty Blunt Approach') into the impact of Meta's content suppression filters on political discourse and fringe extremist visibility during elections.",
+      "personMatch": "confirmed",
+      "isRecent": true
+    }
+  },
+  "bergamonews.it/2026/12/23/dici-a-me-speciale-live-come-nutrire-fiducia-nellera-dei-social-e-dellia/945755": {
+    "v": 1,
+    "cachedAt": "2026-12-29T13:21:47.861Z",
+    "pageRead": true,
+    "verdict": {
+      "isRelevant": true,
+      "mentionedByName": true,
+      "relevanceScore": 0.85,
+      "reason": "Validated as relevant",
+      "description": "An article detailing a live special episode of the vodcast 'Dici a me?' focused on trust, algorithms, and disinformation in the age of social media and AI, featuring expert Fabio Giglietto.",
       "personMatch": "confirmed",
       "isRecent": true
     }
