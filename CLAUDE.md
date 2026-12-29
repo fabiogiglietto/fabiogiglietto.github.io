@@ -59,8 +59,9 @@ The site uses the look of the MINE × Uniurb slide template: palette, fonts and
 map-grid variables sit at the top of `assets/css/main.css`. Gold and light blue
 are for nodes and arcs only, never text on a light ground; red is never used for
 small text. On publication lists a red and gold node marks a paper with a podcast
-episode (`has-podcast`). The logos in `assets/images/logos/` must not be
-recoloured or cropped.
+episode (`has-podcast`). The site is Fabio's personal, experimental presence, kept
+separate from the institution: do not add the Uniurb or MINE logos to its
+masthead, footer or other site branding.
 
 ### CI/CD
 GitHub Actions workflow (`.github/workflows/`) runs daily at 06:00 UTC:

@@ -2268,27 +2268,6 @@ body:not(.is-home) .site-content {
   margin: -8px 0 0;
 }
 
-/* Footer */
-
-.footer-logos {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.footer-logos a {
-  display: block;
-}
-
-.footer-logos a + a {
-  border-left: 1px solid var(--rule);
-  padding-left: 1.5rem;
-}
-
-.footer-logos img {
-  display: block;
-}
-
 @media (max-width: 1080px) {
 
   .dateline {
@@ -2469,29 +2448,6 @@ body:not(.is-home) .site-content {
 
   .footer-social {
     margin-left: -10px;
-  }
-}
-
-@media (max-width: 400px) {
-
-  .footer-logos {
-    gap: 1rem;
-  }
-
-  .footer-logos a + a {
-    padding-left: 1rem;
-  }
-
-  .footer-logos img {
-    height: auto;
-  }
-
-  .footer-logos a:first-child img {
-    width: 125px;
-  }
-
-  .footer-logos a:last-child img {
-    width: 150px;
   }
 }
 
