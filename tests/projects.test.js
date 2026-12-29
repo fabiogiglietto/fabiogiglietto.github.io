@@ -1,10 +1,8 @@
 /**
- * Tests for scripts/helpers/projects.js and its place in the bio prompts.
+ * Tests for scripts/helpers/projects.js.
  */
 
-const { readProjects, formatProjects, projectState } = require('../scripts/helpers/projects');
-const { _testing: about } = require('../scripts/generators/about-generator');
-const { _testing: reviewer } = require('../scripts/generators/bio-reviewer');
+const { readProjects, projectState, projectName, warnIfOverdue } = require('../scripts/helpers/projects');
 
 const NOW = new Date('2026-12-29T00:00:00Z');
 
@@ -29,41 +27,29 @@ describe('projectState', () => {
   });
 });
 
-describe('formatProjects', () => {
+describe('warnIfOverdue', () => {
   test('warns when a planned project has reached its start year', () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    formatProjects([{ title: 'X', status: 'Planned', start: 2027 }], NOW);
+    warnIfOverdue({ title: 'X', status: 'Planned', start: 2027 }, NOW);
     expect(warn).not.toHaveBeenCalled();
-    formatProjects([{ title: 'X', status: 'Planned', start: 2027 }], new Date('2027-02-01T00:00:00Z'));
+    warnIfOverdue({ title: 'X', status: 'Planned', start: 2027 }, new Date('2027-02-01T00:00:00Z'));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('set it to Active'));
     warn.mockRestore();
   });
-
-  test('returns nothing without projects', () => {
-    expect(formatProjects(null)).toBe('');
-    expect(formatProjects([])).toBe('');
-  });
 });
 
-describe('projects in the bio', () => {
-  test('every project on the projects page reaches the prompt data', () => {
+describe('projects.yml', () => {
+  test('every project has a title and a known state', () => {
     const projects = readProjects();
-    const block = about.formatDataForPrompt({ projects });
     expect(projects.length).toBeGreaterThan(0);
-    for (const { title } of projects) expect(block).toContain(title);
+    for (const p of projects) {
+      expect(projectName(p)).toBeTruthy();
+      expect(projectState(p, NOW)).not.toBe('status unknown');
+    }
   });
 
-  test('the block is left out when the file cannot be read', () => {
-    expect(about.formatDataForPrompt({ projects: null })).not.toContain('FUNDED PROJECTS');
-  });
-
-  test('the reviewer ranks the project list above the fact sheet', () => {
-    expect(reviewer.buildPrompt('<p>x</p>', 'y')).toMatch(/FUNDED PROJECTS is ground truth.*outranks/);
-  });
-
-  test('no prompt hardcodes a project status', () => {
-    const fs = require('fs');
-    const source = fs.readFileSync(require.resolve('../scripts/generators/about-generator'), 'utf8');
-    expect(source).not.toMatch(/no external grant|\(concluded \d{4}\)/i);
+  test('the short name is the part before the dash', () => {
+    expect(projectName({ title: 'BRIDGE — Building Resilient Insights' })).toBe('BRIDGE');
+    expect(projectName({ title: 'No dash here' })).toBe('No dash here');
   });
 });

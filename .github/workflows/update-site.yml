@@ -62,19 +62,25 @@ jobs:
           # 403s. The job token only reads public profile/repo data here, so
           # the permissions block above needs no extra scope for it.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SKIP_ABOUT_GENERATION: 'true'
           SKIP_TEACHING_GENERATION: 'true'
         run: |
           npm run collect
           
-      - name: Update bio (weekly on Monday)
-        if: github.event.schedule && github.event_name == 'schedule'
+      # The bio is updated when its facts change, on whatever run notices it, and
+      # not on a schedule. The check is local and free.
+      - name: Check whether the bio needs an update
+        id: bio
+        continue-on-error: true
+        run: npm run update-bio -- --check
+
+      - name: Update bio
+        if: steps.bio.outputs.needed == 'true'
+        continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Workload Identity Federation for the bio reviewer. No secret is
-          # stored: the SDK exchanges the OIDC token fetched below. Leave
-          # ANTHROPIC_API_KEY unset — it outranks federation in the SDK's
-          # credential precedence and would silently shadow it.
+          # Workload Identity Federation: no secret is stored, the SDK exchanges
+          # the OIDC token minted below. Leave ANTHROPIC_API_KEY unset — it
+          # outranks federation in the SDK's credential precedence and would
+          # silently shadow it.
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
@@ -84,29 +90,12 @@ jobs:
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/anthropic-oidc-jwt
         run: |
-          if [ $(date +%u) -eq 1 ]; then
-            echo "Monday detected - updating bio"
-            # Fetched here rather than at job start: the GitHub OIDC token
-            # expires ~5 minutes after issuance and the collect step above runs
-            # long. Non-fatal — the reviewer degrades to "skipped" and the bio
-            # still publishes if this fails.
-            if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] && [ -n "$ANTHROPIC_FEDERATION_RULE_ID" ]; then
-              # Minted immediately before the process that exchanges it: the
-              # assertion is single use (Anthropic burns its `jti` on first
-              # exchange and rejects a replay with `jti_reused`), so a token
-              # minted once per job is replayed by any second consumer. Still
-              # non-fatal — the reviewer degrades to "skipped" and the bio
-              # still publishes.
-              bash .github/scripts/mint-oidc-token.sh \
-                || echo "OIDC token fetch failed - bio reviewer will be skipped"
-            else
-              echo "Federation not configured - bio reviewer will be skipped"
-            fi
-            npm run generate-about
-          else
-            echo "Not Monday - skipping bio update"
-          fi
-          
+          # Minted right before the process that uses it: the token is single use
+          # and expires after about 5 minutes. If it fails, the update records
+          # the error, the published bio stays, and the next run tries again.
+          bash .github/scripts/mint-oidc-token.sh || echo "OIDC token fetch failed"
+          npm run update-bio
+
       - name: Update teaching (monthly on 1st)
         if: github.event.schedule && github.event_name == 'schedule'
         env:
@@ -143,15 +132,16 @@ jobs:
           
           # Build commit message based on what was updated
           UPDATES=""
-          CURRENT_DAY=$(date +%u)  # 1=Monday, 7=Sunday
           CURRENT_DATE=$(date +%d)
           
           # Always include core data
           UPDATES="core data"
           
-          # Add weekly updates (Mondays)
-          if [ "$CURRENT_DAY" -eq 1 ]; then
+          # Add the bio when it was rewritten
+          BIO_LINE=""
+          if ! git diff --staged --quiet -- _includes/generated-about.html; then
             UPDATES="$UPDATES, AI biography"
+            BIO_LINE="- Biography update"
           fi
           
           # Add monthly updates (1st of month)  
@@ -166,7 +156,7 @@ jobs:
           - Social media activity and insights  
           - Reading list from research papers
           - Web mentions and citations
-          $([ "$CURRENT_DAY" -eq 1 ] && echo "- AI-generated biography refresh")
+          $BIO_LINE
           $([ "$CURRENT_DATE" = "01" ] && echo "- Teaching data update")
           
           🤖 Generated with [GitHub Actions](https://github.com/fabiogiglietto/fabiogiglietto.github.io/actions)
@@ -179,7 +169,7 @@ jobs:
           # files are regenerated wholesale, so they conflict on a plain rebase;
           # `-X theirs` keeps THIS run's freshly collected data (in a rebase
           # "theirs" = the commit being replayed). Non-conflicting upstream
-          # changes (e.g. a schedule run's weekly bio) are preserved.
+          # changes (e.g. a bio update) are preserved.
           for attempt in 1 2 3 4 5; do
             if git push; then
               echo "✅ Pushed on attempt $attempt"

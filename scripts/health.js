@@ -153,6 +153,22 @@ function contentChecks(rootDir = ROOT) {
     count: null,
     detail: problems.join('; ') || undefined,
   };
+
+  // Written by generators/bio-updater.js. Counted like a source, so an update that
+  // fails once and works on the next run is not reported.
+  const bioState = readJson(path.join(rootDir, 'public/data/bio-state.json'));
+  if (bioState) {
+    const failed = bioState.rejected
+      ? `the draft failed its checks: ${bioState.rejected.problems.join(' ')}`.slice(0, 600)
+      : bioState.error && `the update did not run: ${bioState.error.reason}`;
+    obs.bioUpdate = {
+      kind: 'source',
+      label: 'Bio update (the published bio is out of date)',
+      status: failed ? 'bad' : 'ok',
+      count: null,
+      detail: failed || undefined,
+    };
+  }
   return obs;
 }
 

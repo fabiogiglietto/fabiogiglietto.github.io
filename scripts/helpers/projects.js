@@ -50,21 +50,15 @@ function readProjects() {
   }
 }
 
-/** One line per project, or '' when there are none. */
-function formatProjects(projects, now = new Date()) {
-  if (!Array.isArray(projects)) return '';
-  return projects
-    .filter(p => p && p.title)
-    .map(p => {
-      if (p.status === 'Planned' && Number(String(p.start ?? '').slice(0, 4)) <= now.getUTCFullYear()) {
-        console.warn(`projects.yml: "${p.title}" is still marked Planned but was due to start in ${p.start} — set it to Active once it has started`);
-      }
-      const facts = [`status: ${projectState(p, now)}`];
-      if (p.role) facts.push(`his role: ${p.role}`);
-      if (p.funder) facts.push(`funder: ${p.funder}`);
-      return `- ${p.title} [${facts.join('; ')}]\n  ${p.description || ''}\n`;
-    })
-    .join('');
+/** The short name used in prose: "BRIDGE" for "BRIDGE — Building Resilient ...". */
+function projectName(project) {
+  return String(project.title).split(' — ')[0].trim();
 }
 
-module.exports = { readProjects, formatProjects, projectState };
+function warnIfOverdue(project, now = new Date()) {
+  if (project.status === 'Planned' && project.start && Number(String(project.start).slice(0, 4)) <= now.getUTCFullYear()) {
+    console.warn(`projects.yml: "${project.title}" is still marked Planned but was due to start in ${project.start} — set it to Active once it has started`);
+  }
+}
+
+module.exports = { readProjects, projectState, projectName, warnIfOverdue };

@@ -31,7 +31,6 @@ const ownPaperClaimsCollector = require('./collectors/own-paper-claims');
 const health = require('./health');
 
 // Import generators
-const aboutGenerator = require('./generators/about-generator');
 const teachingGenerator = require('./generators/teaching-generator');
 const publicationsGenerator = require('./generators/publications-generator');
 const bibtexGenerator = require('./generators/bibtex-generator');
@@ -231,23 +230,6 @@ async function collectAll() {
     } catch (socialError) {
       console.error('Error aggregating social media posts:', socialError.message);
       // Continue execution even if social media aggregation fails
-    }
-    
-    // Generate About Me section using Gemini API (weekly or on-demand)
-    if (process.env.SKIP_ABOUT_GENERATION !== 'true') {
-      try {
-        const aboutGenerated = await aboutGenerator.generateAboutMe();
-        if (aboutGenerated) {
-          console.log('About Me section generated successfully');
-        } else {
-          console.log('About Me section generation skipped or failed');
-        }
-      } catch (genError) {
-        console.error('Error generating About Me section:', genError);
-        // Continue execution even if the generation fails
-      }
-    } else {
-      console.log('Skipping About Me generation (will be handled separately)');
     }
     
     // Generate Teaching data (monthly or on-demand)

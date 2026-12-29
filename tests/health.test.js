@@ -161,6 +161,21 @@ describe('contentChecks (published bio)', () => {
     expect(contentChecks(dir).bio.detail).toMatch(/only \d+ characters/);
   });
 
+  test('a failed bio update is reported only when it keeps failing', () => {
+    writeBio(`<p>${longText}</p>`);
+    expect(contentChecks(dir).bioUpdate).toBeUndefined();
+    fs.mkdirSync(path.join(dir, 'public/data'), { recursive: true });
+    const write = state => fs.writeFileSync(path.join(dir, 'public/data/bio-state.json'), JSON.stringify(state));
+
+    write({ factsHash: 'a' });
+    expect(contentChecks(dir).bioUpdate.status).toBe('ok');
+    write({ factsHash: 'a', error: { reason: 'HTTP 401' } });
+    const { bioUpdate } = contentChecks(dir);
+    expect(bioUpdate).toMatchObject({ kind: 'source', status: 'bad', detail: expect.stringContaining('HTTP 401') });
+    write({ factsHash: 'a', rejected: { problems: ['Missing: CooRnet.'] } });
+    expect(contentChecks(dir).bioUpdate.detail).toContain('Missing: CooRnet.');
+  });
+
   test('the bio published today passes', () => {
     expect(contentChecks(path.join(__dirname, '..')).bio.status).toBe('ok');
   });
