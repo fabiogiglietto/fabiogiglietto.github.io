@@ -200,6 +200,13 @@ guards the publish path: shared 12-word runs above `MAX_SEED_OVERLAP` (0.3)
 trigger one retry that names the failure, then the fallback. Measured, a dump
 scores ~88% and a genuine generation under 1%.
 
+**Projects come from `_data/projects.yml`, not from the seed.** The generator and
+the reviewer both receive it (`scripts/helpers/projects.js`), and it outranks the
+seed on which projects exist, their status and his role. A new grant, or one that
+starts, is a one-line edit there. Never write a project's status into a prompt:
+"no external grant is currently active" was hardcoded, so the bio kept saying
+every project had concluded after new ones were funded.
+
 The stamp is maintained by hand — nothing in the pipeline refreshes it.
 `readBioSeed()` checks it on every read and logs in the Actions log: a warning at
 6 months, an error at 12 ("no longer verified"). When either fires, review the

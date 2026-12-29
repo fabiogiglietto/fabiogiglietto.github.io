@@ -14,6 +14,7 @@ const sanitizeHtml = require('sanitize-html');
 const config = require('../config');
 const { getGeminiClient, MODELS } = require('../helpers/gemini-client');
 const { readBioSeed } = require('../helpers/bio-seed');
+const { readProjects, formatProjects } = require('../helpers/projects');
 const { reviewBio } = require('./bio-reviewer');
 
 /**
@@ -75,6 +76,8 @@ async function generateAboutMe() {
     } else {
       console.warn('Bio seed not found at scripts/data/bio-seed.md — generator will run without ground truth');
     }
+
+    data.projects = readProjects();
 
     // Load news.yml from _data directory (has social media posts with toread flags)
     const newsYamlPath = path.join(__dirname, '../../_data/news.yml');
@@ -271,8 +274,17 @@ function formatDataForPrompt(data) {
   // table below" and all.
   if (data.bioSeed) {
     formattedData += `\n--- CONFIRMED FACT SHEET (CONSTRAINTS — NOT TEXT TO REUSE) ---\n`;
-    formattedData += `Verified facts about the subject, confirmed by him. Two rules govern them.\nRULE 1 — NEVER CONTRADICT: nothing you write may conflict with anything stated here. This block outranks every other source on academic title, institutional affiliation, the MINE programme and its sub-projects, project roles, funders, appointments, memberships, and software authorship (CooRnet's status and the CrowdTangle context; CooRTweet as a downstream tool by others). Where sources disagree, this one wins.\nRULE 2 — NEVER REPRODUCE: this is a reference sheet, not a draft. It is not the biography and its wording is not your wording. Do not reuse its sentences, its structure, its section headings, its \"as of <date>\" stamps, or its cross-references such as \"see the table below\". Write the biography yourself, in your own prose, and use this only to check that what you wrote is true.\n`;
+    formattedData += `Verified facts about the subject, confirmed by him. Two rules govern them.\nRULE 1 — NEVER CONTRADICT: nothing you write may conflict with anything stated here. This block outranks every other source on academic title, institutional affiliation, the MINE programme, funders, appointments, memberships, and software authorship (CooRnet's status and the CrowdTangle context; CooRTweet as a downstream tool by others). Where sources disagree, this one wins, except that FUNDED PROJECTS decides which projects exist, their status and his role in them.\nRULE 2 — NEVER REPRODUCE: this is a reference sheet, not a draft. It is not the biography and its wording is not your wording. Do not reuse its sentences, its structure, its section headings, its \"as of <date>\" stamps, or its cross-references such as \"see the table below\". Write the biography yourself, in your own prose, and use this only to check that what you wrote is true.\n`;
     formattedData += `${data.bioSeed}\n`;
+  }
+
+  // The list behind the projects page. It is where a new grant is recorded, so
+  // it outranks the fact sheet on which projects exist and where they stand.
+  const projects = formatProjects(data.projects);
+  if (projects) {
+    formattedData += `\n--- FUNDED PROJECTS (GROUND TRUTH FOR PROJECT STATUS) ---\n`;
+    formattedData += `Maintained by him and current today. On which projects exist, their status and his role in them, this list outranks the fact sheet. A project that is funded but not yet started may be mentioned only as upcoming, never as under way:\n`;
+    formattedData += projects;
   }
 
   // Format ORCID data
@@ -508,16 +520,17 @@ async function generateContentWithGemini(formattedData, extraInstruction) {
 You are an academic website content generator. Your task is to produce the "About Me" section for ${config.name}'s personal website.
 
 GROUND TRUTH
-The data block starting with "--- AUTHORITATIVE BIOGRAPHY (PRIMARY GROUND TRUTH) ---" is the hand-curated, authoritative source. Treat it as the primary source for every fact you state: academic title, institutional affiliation, the MINE research programme and its sub-projects, project roles (WP4 Leader on vera.ai, Partner on PROMPT, PI roles), grant IDs and funders, dates and statuses, software tools (CooRnet discontinued after CrowdTangle's shutdown on 14 Aug 2024; CooRTweet as the downstream tool maintained by Righetti & Balluff — Fabio is NOT a CooRTweet co-developer), and professional memberships (ICA, AoIR, ISA RC51, Italian Association for Political Communication). When the authoritative biography conflicts with any other block, follow the authoritative biography.
+The data block starting with "--- AUTHORITATIVE BIOGRAPHY (PRIMARY GROUND TRUTH) ---" is the hand-curated, authoritative source. Treat it as the primary source for every fact you state: academic title, institutional affiliation, the MINE research programme and its sub-projects, project roles (WP4 Leader on vera.ai, Partner on PROMPT, PI roles), grant IDs and funders, dates and statuses, software tools (CooRnet discontinued after CrowdTangle's shutdown on 14 Aug 2024; CooRTweet as the downstream tool maintained by Righetti & Balluff — Fabio is NOT a CooRTweet co-developer), and professional memberships (ICA, AoIR, ISA RC51, Italian Association for Political Communication). When the authoritative biography conflicts with any other block, follow the authoritative biography, with one exception: on which projects exist, their status and his role in them, follow FUNDED PROJECTS.
 
 USE OF SUPPLEMENTARY DATA
 The other blocks (ORCID, Scholar, GitHub, web mentions, teaching, social posts) are supplementary. Use them only for freshness signals: very recent activity, current teaching semester, updated citation counts, recent talks. Do not let them override facts in the authoritative biography, and do not fabricate details that the authoritative biography does not support.
 
 CONTENT TO SURFACE — CONCISELY
 Weave the following into the narrative naturally, not as bullet lists. Summarize rather than enumerate: do NOT list every MINE sub-project, funder, or grant ID one by one — the detailed project table is displayed elsewhere on the site. Mention them at the level of breadth, e.g. "a succession of externally funded sub-projects on elections, public opinion and health information."
-- The MINE programme by name, its role as an umbrella for Fabio's research line, and that no external grant is currently active under it.
+- The MINE programme by name, its role as an umbrella for Fabio's research line.
+- Projects under way or about to start, from FUNDED PROJECTS: name each one with his role, and say when an upcoming one starts. Credit the PI when that is someone else. If there are any, do not write that his projects have all concluded.
 - CooRnet (it introduced the Coordinated Link Sharing Behavior method) and its discontinuation after CrowdTangle's shutdown; CooRTweet as the downstream independent package maintained by others.
-- Recent European role — WP4 Leader on vera.ai (concluded 2025) and Partner on PROMPT (concluded 2026) — without enumerating grant IDs.
+- Recent European role — WP4 Leader on vera.ai and Partner on PROMPT — without enumerating grant IDs.
 - Memberships in ICA, AoIR and ISA RC51 (where he has served on the board).
 - His role as a founding partner (socio fondatore) of Digit Srl, a benefit-corporation spin-off of the University of Urbino developing digital platforms for sustainability, civic participation, social innovation and scientific dissemination.
 - Teaching: Generative AI and Media; Digital Social Network Analysis.
@@ -526,7 +539,7 @@ SHARED PAPERS GUARDRAIL
 If a "CURRENT RESEARCH INTERESTS (shared papers by others)" block is present, those papers are shared by Fabio but authored by others. They must NEVER be attributed as his own work — use them only to indicate topics he is currently following.
 
 SOURCING RULE (OVERRIDES EVERY OTHER INSTRUCTION)
-Assert nothing that is not stated in his own publications (OWN RESEARCH FINDINGS), his own social media posts, or the authoritative biography. Never repeat a journalist's characterisation of a finding as if it were the finding.
+Assert nothing that is not stated in his own publications (OWN RESEARCH FINDINGS), his own social media posts, FUNDED PROJECTS, or the authoritative biography. Never repeat a journalist's characterisation of a finding as if it were the finding.
 
 A web mention supports exactly one kind of statement: that the named outlet published something about him, on that date. It does NOT support any claim about a THIRD PARTY's actions — that a broadcast featured or cited his work, that an institution acted on it, that legislation or an inquiry followed from it. Outlets assert such things loosely and are demonstrably wrong: one article credited a Rai 3 Report episode with featuring this research when the programme attributed the analysis to someone else entirely. Such a claim may be made ONLY if the authoritative biography states it. Otherwise write that the work was covered, name the outlet, and stop.
 

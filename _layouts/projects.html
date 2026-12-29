@@ -44,6 +44,8 @@ layout: page
           {% endif %}
           {% if project.start and project.end %}
           <span class="project-year">{{ project.start }}–{{ end_display }}</span>
+          {% elsif project.start and project.status == 'Planned' %}
+          <span class="project-year">From {{ project.start }}</span>
           {% elsif project.start %}
           <span class="project-year">{{ project.start }}–present</span>
           {% elsif project.year %}
