@@ -1,0 +1,43 @@
+# What the published bio must and must not contain. Maintained by hand.
+#
+# must_mention: one sentence of the bio has to contain every word in the list.
+#   "a|b" means either will do. Upper and lower case do not matter.
+#   Projects under way or upcoming in _data/projects.yml are always required and
+#   need no line here.
+# must_not_contain: the bio may never contain this text.
+#
+# Editing this file makes the next website update rewrite the bio.
+
+must_mention:
+  - what: current title
+    words: ["Full Professor of Internet Studies", "Urbino"]
+  - what: doctorate from Urbino
+    words: ["doctorate|doctoral|PhD"]
+  - what: founder of MINE
+    words: ["founded|founder", "Mapping Italian News"]
+  - what: CooRnet
+    words: ["CooRnet"]
+  - what: vera.ai role
+    words: ["vera.ai", "led|leader"]
+  - what: PROMPT
+    words: ["PROMPT"]
+  - what: Joint Research Centre expert group
+    words: ["Joint Research Centre", "expert group"]
+  - what: evaluator and rapporteur for EACEA
+    words: ["European Education and Culture Executive Agency|EACEA", "evaluator|rapporteur"]
+  - what: Meta paper cited in a written question to the European Commission
+    words: ["written question", "European Commission"]
+  - what: memberships
+    words: ["International Communication Association", "Association of Internet Researchers", "Italian Association for Political Communication"]
+  - what: Digit Srl
+    words: ["Digit Srl"]
+
+must_not_contain:
+  - text: "11824"
+    why: EU expert-contract numbers are not published
+  - text: "Rai 3"
+    why: the Report episode did not credit this research
+  - text: "table below"
+    why: the page has no table
+  - text: "fact sheet"
+    why: the source is not part of the bio

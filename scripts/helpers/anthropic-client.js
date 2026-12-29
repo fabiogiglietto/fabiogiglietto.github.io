@@ -14,8 +14,8 @@
 
 const MODELS = {
   // Opus 5.6: thinking is always on and bills as output, so every call site must
-  // pass an explicit output_config.effort — see REVIEW_CALL_CONFIG.
-  REVIEWER: 'claude-opus-5-6',
+  // pass an explicit output_config.effort — see CALL_CONFIG in bio-updater.js.
+  BIO: 'claude-opus-5-6',
 };
 
 /**
@@ -45,8 +45,8 @@ function getAnthropicClient() {
   if (!source) return null;
 
   try {
-    // Required lazily so a missing optional dependency degrades to "no reviewer"
-    // rather than breaking the generator at import time.
+    // Required lazily so a missing optional dependency degrades to "no
+    // credentials" rather than breaking the caller at import time.
     const mod = require('@anthropic-ai/sdk');
     const Anthropic = mod.default || mod.Anthropic || mod;
     // Zero-arg: the SDK resolves the API key or performs the WIF token exchange

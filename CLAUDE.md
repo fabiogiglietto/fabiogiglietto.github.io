@@ -13,10 +13,11 @@ Jekyll-based GitHub Pages academic website for Fabio Giglietto. Integrates autom
 - **Tests**: `npm test` (Jest, tests in `tests/`), `npm run test:watch`, `npm run test:coverage`
 - **Lint**: `npm run lint` (ESLint on `scripts/` and `tests/`), `npm run lint:fix`
 - **Format**: `npm run format:check` (Prettier), `npm run format`
-- **Individual generators**: `npm run generate-about`, `npm run generate-teaching`, `npm run generate-bibtex`
+- **Bio**: `npm run update-bio` (paid, only runs when a fact changed); `-- --check` and `-- --prompt` are free
+- **Individual generators**: `npm run generate-teaching`, `npm run generate-bibtex`
 
 ## API Keys (`.env` file)
-- `GEMINI_API_KEY`: Required for AI content generation and web search grounding. Model IDs live in `scripts/helpers/gemini-client.js` (`MODELS.FLASH`, `MODELS.FLASH_LATEST`) — reference those rather than hardcoding a version here.
+- `GEMINI_API_KEY`: Required for AI content generation and web search grounding. Model IDs live in `scripts/helpers/gemini-client.js` (`MODELS.FLASH`) — reference those rather than hardcoding a version here.
 - `WOS_API_KEY`, `SCOPUS_API_KEY`, `S2_API_KEY`: Publication citation sources
 - `LINKEDIN_ACCESS_TOKEN`, `MASTODON_ACCESS_TOKEN`: Social media collection. `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` are optional and used only to check when the LinkedIn token expires — see [LinkedIn posts](#linkedin-posts)
 - All collectors handle missing keys gracefully (return `null`, don't throw)
@@ -36,7 +37,7 @@ The pipeline runs in phases:
 1. **Phase 1 — Parallel collection**: All collectors in `scripts/collectors/` run via `Promise.all`, each fetching from an external API. Output saved to `public/data/*.json`.
 2. **Phase 2 — Publications aggregation**: `publications-aggregator.js` merges and deduplicates publications from ORCID, Scholar, WoS, Scopus, Semantic Scholar, Crossref, and ORA into `aggregated-publications.json`.
 3. **Phase 3 — Social media aggregation**: Merges social posts into `_data/news.yml` with AI-powered deduplication.
-4. **Phase 4 — AI generation**: Generators produce HTML/JSON using the Gemini API, ungrounded — recency comes from the mentions `websearch.js` collected in Phase 1; see [Gemini cost controls](#gemini-cost-controls). Output goes to `_includes/generated-*.html` and `public/data/`.
+4. **Phase 4 — Generation**: Generators write HTML/JSON to `public/data/` and `_data/`. Teaching uses the Gemini API, ungrounded. The bio is not part of `collect-all.js`; see [The bio](#the-bio).
 
 ### Collector Interface
 All collectors export `{ collect: async () => data | null }`. See `scripts/collectors/README.md` for the full standard and how to add new collectors. Register new collectors in `collect-all.js`.
@@ -64,9 +65,9 @@ recoloured or cropped.
 ### CI/CD
 GitHub Actions workflow (`.github/workflows/`) runs daily at 06:00 UTC:
 - Core data collection runs every day
-- About/bio generation runs weekly (Mondays only)
+- The bio is updated on any run that finds one of its facts changed; see [The bio](#the-bio)
 - Teaching generation runs monthly (1st of month only)
-- Environment variables `SKIP_ABOUT_GENERATION` and `SKIP_TEACHING_GENERATION` control skipping in `collect-all.js`
+- The environment variable `SKIP_TEACHING_GENERATION` controls skipping in `collect-all.js`
 
 ### Failure alerting (#pipeline-ops)
 Two paths, both ending in `ops-autofix.yml` (Claude triage → fix PR, or an
@@ -143,8 +144,8 @@ integration was built on them and no LinkedIn post ever reached `news.yml`.
 run node 20. There it still loads at runtime (node 20.19 supports
 `require(ESM)`), but it breaks Jest's CJS transform: `require('sanitize-html')`
 throws `Cannot use import statement outside a module`, which fails
-`tests/about-generator.test.js` as a whole and silently drops the suite from
-179 tests to 144. A caret range would let a plain `npm install` reintroduce
+`tests/bio-updater.test.js` as a whole and silently drops its tests from the
+count. A caret range would let a plain `npm install` reintroduce
 that; `npm ci` alone would not catch it. Lift the pin when
 `.github/workflows/update-site.yml` moves `node-version` to 22.
 
@@ -157,10 +158,9 @@ Thinking tokens are billed as **output** (~6x the input rate) on every call.
 
 - **Only `websearch.js` may enable `googleSearch`** — one call site, TTL-cached
   (below). Every other call site, including every retry, runs ungrounded. Google
-  News RSS and Crossref Event Data cover fresh mentions for free. Generators that
-  need recency read the validated mentions in `public/data/websearch.json` rather
-  than issuing a grounded call of their own; `about-generator.js` is the worked
-  example.
+  News RSS and Crossref Event Data cover fresh mentions for free. A generator
+  that needs recency reads the validated mentions in `public/data/websearch.json`
+  rather than issuing a grounded call of its own.
 - Grounded discovery runs at most once per `WEBSEARCH_DISCOVERY_TTL_HOURS`
   (default 72), cached in `public/data/websearch-discovery-cache.json`. Set
   `FORCE_WEBSEARCH_DISCOVERY=1` to bypass the cache.
@@ -177,7 +177,7 @@ Thinking tokens are billed as **output** (~6x the input rate) on every call.
   billing. Run it by hand when bumping `@google/genai`: nothing runs on
   `pull_request`, so Dependabot will not run it for you.
 - Retries must not re-issue grounding — the failed call may already have been
-  billed for its searches (see `about-generator.js`).
+  billed for its searches.
 - The collector logs a `[cost]` line per grounded call (grounding chunks + token
   counts); check it in the Actions log rather than waiting for the monthly bill.
   Its `search queries reported` figure is usually 0 — the API often omits
@@ -185,27 +185,47 @@ Thinking tokens are billed as **output** (~6x the input rate) on every call.
   grounding chunks as the reliable signals; the query count only ever confirms
   searches happened, never that they didn't.
 
+### The bio
+`scripts/generators/bio-updater.js` updates `_includes/generated-about.html` with
+one Claude call, and only when a fact has changed. It replaced a weekly Gemini
+rewrite, a second-model review and the guards around them (2026-12): a full
+rewrite lost different facts every week, and the Monday schedule was skipped
+whenever GitHub started the run late.
+
+1. **Facts** (`scripts/helpers/bio-facts.js`): title and department from
+   `config.js`, the fact sheet, `_data/projects.yml`, this year's courses, his
+   latest papers. Each has an id. Their hash is kept in
+   `public/data/bio-state.json`; same hash, no call. An end date in
+   `projects.yml` or a month named in the fact sheet passing changes the hash.
+   Add a source only if it moves when he does something: citation counts, web
+   mentions and social posts change by themselves and are left out on purpose.
+2. **Update**: Claude gets the published text and the facts, keeps what is still
+   right word for word, and names the facts behind each sentence.
+3. **Checks in code** (`scripts/helpers/bio-checks.js`): every sentence names real
+   facts; numbers appear in those facts; names appear in some fact; projects under
+   way or upcoming are mentioned, the latter with their start year; and everything
+   in `scripts/data/bio-checks.yml` is there. That file is maintained by hand:
+   **to make sure the bio always mentions something, add a line to it**.
+4. A failed draft gets one correction. If that fails, the published bio stays, the
+   same facts are not paid for again for 7 days, and site health reports "Bio
+   update". API errors are retried on the next run. **Never add a fallback text.**
+
+The checks prove a sentence points at real facts, not that its paraphrase is
+right. `bio-state.json` lists each sentence with its facts for a human to compare.
+Thinking bills as output and counts against `max_tokens`, so **every Anthropic
+call must pass explicit `max_tokens` and `output_config.effort`**
+(`tests/bio-updater.test.js` asserts it).
+
 ### `bio-seed.md` is a fact sheet, not a draft
-`scripts/data/bio-seed.md` holds **confirmed facts that generated prose may never
-contradict** — it is not a biography to reuse. The prompt block is labelled
-`CONFIRMED FACT SHEET (CONSTRAINTS — NOT TEXT TO REUSE)` and carries two rules:
-never contradict it (it outranks every other source on titles, roles, funders,
-appointments, memberships and software authorship), and never reproduce it.
+`scripts/data/bio-seed.md` holds confirmed facts, not text to reuse. It decides
+titles, roles, funders, appointments, memberships and software authorship. Both
+kastens read it too, so do not move it or change its format.
 
-That second rule is load-bearing. While the block was labelled "AUTHORITATIVE
-BIOGRAPHY (PRIMARY GROUND TRUTH)" the model treated it as finished copy and
-published it verbatim — headings, `as of <date>` stamps and a "see the table
-below" pointing at a table the web page does not have. `seedOverlapRatio()`
-guards the publish path: shared 12-word runs above `MAX_SEED_OVERLAP` (0.3)
-trigger one retry that names the failure, then the fallback. Measured, a dump
-scores ~88% and a genuine generation under 1%.
-
-**Projects come from `_data/projects.yml`, not from the seed.** The generator and
-the reviewer both receive it (`scripts/helpers/projects.js`), and it outranks the
-seed on which projects exist, their status and his role. A new grant, or one that
-starts, is a one-line edit there. Never write a project's status into a prompt:
-"no external grant is currently active" was hardcoded, so the bio kept saying
-every project had concluded after new ones were funded.
+**Projects come from `_data/projects.yml`, not from the fact sheet**
+(`scripts/helpers/projects.js`); its projects table is skipped. A new grant, or one
+that starts, is a one-line edit in `projects.yml`. Never write a project's status
+into a prompt: "no external grant is currently active" was hardcoded, so the bio
+kept saying every project had concluded after new ones were funded.
 
 The stamp is maintained by hand — nothing in the pipeline refreshes it.
 `readBioSeed()` checks it on every read and logs in the Actions log: a warning at
@@ -289,25 +309,7 @@ into `public/data/own-paper-claims.json`. Own papers are found by intersecting
 confirming `kind: own` in the note frontmatter — so only ~26 notes are fetched,
 not all ~278, and note bodies are cached by the kasten's `content_hash`.
 
-Both the generator and the reviewer receive this block, ranked above web mentions.
-
-### Anthropic (bio reviewer)
-`scripts/generators/bio-reviewer.js` runs a second-model pass over the generated
-biography before it is published — a **source-consistency check, not a
-fact-check**: the call is ungrounded, so it can only verify the bio against the
-sources it is handed, never against the world.
-
-- Thinking bills as **output** here too, and on Opus 5.6 it is always on:
-  omitting `output_config.effort` leaves it to the model's default. **Every Anthropic
-  call must pass explicit `max_tokens` and `output_config.effort`**;
-  `tests/bio-reviewer.test.js` asserts it. Thinking also counts against
-  `max_tokens`, and a cap hit discards a review already paid for.
-- The reviewer **fails open** in every path — no credentials, refusal, cap hit,
-  malformed revision — and publishes the Gemini output unchanged. A rewriter in
-  a publish path must never make the result worse than not running. Look for one
-  of `reviewer skipped` / `reviewer ran` / `reviewer failed` in the Actions log.
-- Flags are written to `public/data/bio-review.json` as well as the log, since
-  Actions logs age out and the flags are the half a human needs to read.
+The bio gets this block and no web mentions at all.
 
 ### Anthropic auth (Workload Identity Federation)
 CI holds **no `ANTHROPIC_API_KEY`**. The workflow mints a GitHub OIDC token and
@@ -327,5 +329,5 @@ not credentials): `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`,
 - The workflow's `permissions:` block must keep `contents: write` enumerated
   alongside `id-token: write` — declaring the block drops every scope not listed,
   and the auto-commit step needs write access.
-- The OIDC token is fetched inside the Monday bio step, not at job start: it
+- The OIDC token is fetched inside the bio step, not at job start: it
   expires ~5 minutes after issuance and `npm run collect` runs long before it.

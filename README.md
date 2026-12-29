@@ -1,14 +1,13 @@
 # Fabio Giglietto's Academic Website
 
-A Jekyll-powered academic portfolio that writes itself. Pulls from ORCID, Google Scholar, Scopus, Web of Science, GitHub, and social feeds - then uses Gemini AI to synthesize a dynamic "About Me" that reflects what you're teaching, reading, and discussing right now. Automated web mentions discovery finds where you're cited in the wild. Your research presence, always current, zero maintenance.
+A Jekyll-powered academic portfolio that writes itself. Pulls from ORCID, Google Scholar, Scopus, Web of Science, GitHub, and social feeds - then keeps an "About Me" up to date with your projects, roles, teaching and papers. Automated web mentions discovery finds where you're cited in the wild. Your research presence, always current, zero maintenance.
 
 🌐 **Live Site**: [fabiogiglietto.github.io](https://fabiogiglietto.github.io)
 
 ## ✨ Key Features
 
 ### 🤖 AI-Powered Content Generation
-- **Dynamic Biography**: Weekly AI-generated bio synthesizing publications, teaching, #toread list, social posts, and web mentions into a cohesive narrative
-- **Live Research Footprint**: Bio reflects current courses, recent reading interests, and active social media discussions
+- **Biography**: Updated by Claude when a project, role, course or paper changes, and checked in code against those facts before it is published
 - **Web Mentions Discovery**: Real-time discovery of third-party research references via Google Search grounding
 - **Smart Content Curation**: Intelligent filtering, deduplication, and anti-repetition across all content
 
@@ -26,7 +25,7 @@ A Jekyll-powered academic portfolio that writes itself. Pulls from ORCID, Google
 
 ### ⚡ Automated Workflows
 - **Daily Updates**: Core data collection (publications, social media, web mentions)
-- **Weekly Bio Refresh**: AI-generated biography updates every Monday
+- **Bio Updates**: On the first run after one of its facts changes
 - **Monthly Teaching Updates**: Course and academic information refresh on the 1st
 - **Smart Scheduling**: Optimized API usage with conditional execution
 
@@ -88,7 +87,7 @@ A Jekyll-powered academic portfolio that writes itself. Pulls from ORCID, Google
 
 | Service | Purpose | Frequency |
 |---------|---------|-----------|
-| **Google Gemini** | Biography generation with web search | Weekly/Daily |
+| **Google Gemini** | Web mentions, news deduplication, teaching data | Daily/Monthly |
 | **Scopus** | Academic publication data | Daily |
 | **Web of Science** | Publication metrics | Daily |
 | **Semantic Scholar** | Citation data | Daily |
@@ -138,9 +137,8 @@ Add these secrets to your repository settings:
 - Web mentions discovery and filtering
 - Social media insights generation
 
-### Weekly Updates (Monday 6 AM UTC)
-- AI-generated biography refresh using latest research data
-- About Me section content update
+### When a fact changes
+- Biography update
 
 ### Monthly Updates (1st of month, 6 AM UTC)
 - Teaching data regeneration
@@ -176,7 +174,7 @@ All workflows can be triggered manually via GitHub Actions interface for immedia
 ```bash
 # Data Collection
 npm run collect                    # Full data collection
-npm run generate-about            # AI biography generation
+npm run update-bio                # Update the biography if its facts changed
 npm run generate-teaching         # Teaching data generation
 
 # Development

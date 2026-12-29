@@ -13,7 +13,6 @@ const MODELS = {
   // 'minimal' is an error), not thinkingBudget, and send no temperature/topP/topK.
   // Thinking counts against maxOutputTokens, so even a one-word answer needs room.
   FLASH: 'gemini-3.8-flash',
-  FLASH_LATEST: 'gemini-flash-latest',
 };
 
 let client = null;
