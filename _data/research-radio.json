@@ -3023,6 +3023,18 @@
       "author": "Zhen Tan, Dawei Li, Song Wang, Alimohammad Beigi, Bohan Jiang, Amrita Bhattacharjee, Mansooreh Karami, Jundong Li, Lu Cheng, Huan Liu",
       "doi": null,
       "own": false
+    },
+    {
+      "id": "bibtex:Gillespie2026-bw",
+      "bibtexKey": "Gillespie2026-bw",
+      "title": "Who Is \"We\" in an AI Society?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGillespie, T. (2026). This is not an AI society. https://doi.org/10.1177/29768640261516920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gillespie2026-bw.mp3",
+      "pubDate": "2027-01-29T08:16:59.853831+00:00",
+      "duration": "11:53",
+      "author": "Tarleton Gillespie",
+      "doi": "10.1177/29768640261516920",
+      "own": false
     }
   ],
   "episodesByBibtexKey": {
@@ -6049,6 +6061,18 @@
       "author": "Zhen Tan, Dawei Li, Song Wang, Alimohammad Beigi, Bohan Jiang, Amrita Bhattacharjee, Mansooreh Karami, Jundong Li, Lu Cheng, Huan Liu",
       "doi": null,
       "own": false
+    },
+    "Gillespie2026-bw": {
+      "id": "bibtex:Gillespie2026-bw",
+      "bibtexKey": "Gillespie2026-bw",
+      "title": "Who Is \"We\" in an AI Society?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGillespie, T. (2026). This is not an AI society. https://doi.org/10.1177/29768640261516920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gillespie2026-bw.mp3",
+      "pubDate": "2027-01-29T08:16:59.853831+00:00",
+      "duration": "11:53",
+      "author": "Tarleton Gillespie",
+      "doi": "10.1177/29768640261516920",
+      "own": false
     }
   },
   "episodesByDoi": {
@@ -8403,9 +8427,21 @@
       "author": "Angela Lai, Megan Brown, James Bisbee, Richard Bonneau, Joshua Aaron Tucker, Jonathan Nagler",
       "doi": "10.2139/ssrn.4088828",
       "own": false
+    },
+    "10.1177/29768640261516920": {
+      "id": "bibtex:Gillespie2026-bw",
+      "bibtexKey": "Gillespie2026-bw",
+      "title": "Who Is \"We\" in an AI Society?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGillespie, T. (2026). This is not an AI society. https://doi.org/10.1177/29768640261516920",
+      "audioUrl": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gillespie2026-bw.mp3",
+      "pubDate": "2027-01-29T08:16:59.853831+00:00",
+      "duration": "11:53",
+      "author": "Tarleton Gillespie",
+      "doi": "10.1177/29768640261516920",
+      "own": false
     }
   },
-  "totalEpisodes": 252,
-  "lastUpdated": "2026-12-30T10:11:39.085Z",
+  "totalEpisodes": 253,
+  "lastUpdated": "2026-12-30T10:53:37.352Z",
   "source": "https://fabiogiglietto.github.io/research-radio/"
 }
