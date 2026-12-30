@@ -1,23 +1,26 @@
-- date: '2026-11-30'
-  content: >-
-    A two-year postdoctoral research position has opened at the University of
-    Urbino Carlo Bo (DISCUI) within the Mapping Italian News initiative. The
-    project, titled "Beyond the Campaign: Threats to Civic Discourse and
-    Electoral Integrity in a Multi-Country Comparative Perspective," focuses on
-    analyzing national elections between 2026 and 2028 through comparative
-    monitoring and computational methods.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7533158628355338240
-  platforms:
-    - LinkedIn
 - date: '2026-12-22'
   content: >-
-    A novel detection framework, TempGT-LLM, identifies coordinated inauthentic
-    behavior on social media by tracking the co-evolution of narrative content
-    and network structure over time. Published in IEEE Transactions on
-    Computational Social Systems, the methodology bypasses scarce labeled
-    datasets to spot structural misalignments, offering stronger resilience
-    against adversarial evasion.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7541117273583910912
+    A new framework named TempGT-LLM has been introduced in IEEE Transactions on
+    Computational Social Systems to detect coordinated inauthentic behavior on
+    social media. By modeling how narrative content and network structure evolve
+    together over time, the method detects unnatural misalignments without
+    relying on scarce labeled data, offering strong resilience against
+    adversarial evasion.
+  url: https://doi.org/10.1109/tcss.2026.3758239
+  platforms:
+    - BlueSky
+    - LinkedIn
+    - Mastodon
+  toread: true
+- date: '2026-12-18'
+  content: >-
+    Writing in Nature Communications, researchers argue for integrating
+    observational and experimental approaches to better understand social
+    media's complex societal effects. The perspective illustrates how
+    individual-level experiments fail to capture systemic feedback loops and
+    spillover effects, highlighting the need for novel methodologies to evaluate
+    platform-wide impacts.
+  url: https://doi.org/10.1038/s41467-026-79963-y
   platforms:
     - BlueSky
     - LinkedIn
@@ -25,13 +28,12 @@
   toread: true
 - date: '2026-12-17'
   content: >-
-    Independent digital research faces systematic barriers due to corporate
-    control over data and methodologies, according to a recent commentary in
-    Nature. The authors call for a new compact between scientific institutions
-    and technology platforms, noting that over 80% of digital researchers
-    encounter severe access hurdles that impair reproducibility and public
-    accountability.
-  url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7539217970770681857
+    A policy perspective published in Nature calls for a new compact between
+    independent science and technology companies. Documenting widespread
+    barriers to platform data access that prevent replication across
+    three-quarters of platform studies, the authors stress the critical need for
+    institutionalized access frameworks to study online harms reliably.
+  url: https://doi.org/10.1038/d41586-026-04047-2
   platforms:
     - BlueSky
     - LinkedIn
@@ -39,12 +41,28 @@
   toread: true
 - date: '2026-12-15'
   content: >-
-    A three-round Delphi forecast involving 63 cross-disciplinary experts warns
-    that autonomous AI swarms—coordinated, multi-agent networks operating across
-    platforms—are likely to erode public trust and degrade civic discourse
-    within two years. The report highlights that viable, effective
-    countermeasures remain scarce due to structural and political incentives.
+    A multi-round Delphi study engaging 63 international experts across eight
+    disciplines forecasts the rising risks posed by autonomous AI swarms to
+    democratic institutions. While consensus suggests coordinated agent networks
+    will degrade information ecosystems within two years rather than directly
+    flip elections, experts noted a severe deficit of feasible technical and
+    political countermeasures.
   url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538547919768088577
+  platforms:
+    - BlueSky
+    - LinkedIn
+    - Mastodon
+  toread: true
+- date: '2026-12-01'
+  content: >-
+    Countering prevalent concerns around generative AI disruption, an empirical
+    analysis of over 5.5 million messages during the 2024 Indian elections
+    reveals that AI-generated imagery accounted for barely 1.1% of visual
+    content on WhatsApp. Published in The International Journal of
+    Press/Politics, the study shows these tools were predominantly used for
+    routine political greetings and cultural imagery rather than malicious
+    disinformation campaigns.
+  url: https://doi.org/10.1177/19401612261494396
   platforms:
     - BlueSky
     - LinkedIn
