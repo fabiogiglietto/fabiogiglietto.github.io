@@ -67,6 +67,13 @@ describe('selectPublishedMentions', () => {
     expect(selectPublishedMentions([bare], ok(bare))).toEqual([]);
   });
 
+  test('leaves out headlines the owner asked to hide, from any address', () => {
+    const title = "La schedatura dei docenti, l'antifascismo e il tarlo della scuola del '68";
+    const direct = mention({ title: 'serenoregis.org' });
+    expect(selectPublishedMentions([googleNews({ title: `${title} - Centro Studi Sereno Regis` })], {})).toEqual([]);
+    expect(selectPublishedMentions([direct], { [direct.url]: { status: 'ok', title } })).toEqual([]);
+  });
+
   test('sorts newest first and respects the limit', () => {
     const older = mention({ title: 'Older story entirely', url: 'https://b.it/x', searchEngine: 'crossref-events', date: daysAgo(90) });
     const cache = { ...ok(older), ...ok(mention()) };

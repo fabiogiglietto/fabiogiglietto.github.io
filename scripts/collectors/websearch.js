@@ -688,6 +688,12 @@ function hostOf(url) {
   }
 }
 
+/** Whether the owner asked to keep this headline out of the published list. */
+function isHiddenMention(mention) {
+  const key = titleKey(mention);
+  return config.hiddenMentions.some(title => key.startsWith(titleKey({ title })));
+}
+
 /** Whether a link leads to an outlet's page that can be fetched and read. */
 function isCheckableUrl(url) {
   return /^https?:\/\//i.test(url || '') && !isGoogleNewsUrl(url) &&
@@ -758,7 +764,7 @@ function selectPublishedMentions(archive, pageCache, limit = PUBLISHED_LIMIT) {
     const date = trustedDate(mention, page);
     const isCut = /(\.\.\.|…)$/.test(mention.title);
     const title = isBareDomain(mention.title) ? page?.title : (isCut && page?.title) || mention.title;
-    if (!title) continue;
+    if (!title || isHiddenMention({ ...mention, title })) continue;
     const source = /vertexaisearch/.test(mention.source || '') ? hostOf(mention.url) : mention.source;
     const copy = { page, date, mention: { ...mention, title, source, date: date?.date || null } };
 

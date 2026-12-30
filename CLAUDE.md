@@ -269,6 +269,8 @@ applied when publishing:
   listings, course pages, social networks and his own projects' sites. To hide
   another kind of page, extend `NOT_NEWS_HOSTS` / `NOT_NEWS_PATH`; do not edit the
   archive.
+- **Named but not the subject.** A page can name him only in a photo credit. Add
+  its headline to `config.hiddenMentions`.
 - **No guessed dates.** `trustedDate()` accepts the Google News feed date, the
   date the page states, or the one in its address. Model estimates and
   `Last-Modified` headers once dated a January 2026 article May 2025; an item with

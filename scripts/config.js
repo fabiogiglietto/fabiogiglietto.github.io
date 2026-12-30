@@ -23,6 +23,12 @@ const config = {
   universityProfileUrl: 'https://www.uniurb.it/persone/fabio-giglietto',
 
   // Research
+  // Headlines kept out of the published web mentions, for pages that name him
+  // without being about him. Punctuation, capitals and the outlet are ignored.
+  hiddenMentions: [
+    // Centro Studi Sereno Regis, 2026-01-29: only credits him for a photo.
+    'La schedatura dei docenti, l’antifascismo e il tarlo della scuola del ’68'
+  ],
   // Bing News search (scripts/collectors/websearch.js). Off until the owner
   // accepts its terms: the feed is licensed for display in an RSS aggregator for
   // personal, non-commercial use, and using it counts as acceptance.
