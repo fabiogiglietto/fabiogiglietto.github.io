@@ -1,11 +1,23 @@
+- date: '2026-12-30'
+  content: >-
+    A critical perspective published in Dialogues on Digital Society challenges
+    the notion of an "AI society," arguing that while generative AI extends
+    existing platform logics, framing contemporary society entirely around AI
+    obscures alternative social dynamics, extractive labor structures, and
+    marginalized populations.
+  url: https://doi.org/10.1177/29768640261516920
+  platforms:
+    - BlueSky
+    - LinkedIn
+    - Mastodon
+  toread: true
 - date: '2026-12-22'
   content: >-
-    A new framework named TempGT-LLM has been introduced in IEEE Transactions on
-    Computational Social Systems to detect coordinated inauthentic behavior on
-    social media. By examining how narrative content and network structure
-    co-evolve over time, the approach captures unnatural misalignments between
-    messaging and structural shifts, offering stronger resilience against
-    adversarial evasion.
+    A novel framework named TempGT-LLM introduces temporal dynamics to uncover
+    coordinated inauthentic behavior on social media. Published in IEEE
+    Transactions on Computational Social Systems, the methodology bypasses
+    scarce labeled data by tracking narrative-structural co-evolution to expose
+    adversarial misalignment resistant to evasion.
   url: https://doi.org/10.1109/tcss.2026.3758239
   platforms:
     - BlueSky
@@ -14,11 +26,11 @@
   toread: true
 - date: '2026-12-18'
   content: >-
-    New research in Nature Communications advocates for pairing observational
-    data with experimental designs to better understand social media ecosystems.
-    Highlighting how individual-level causal estimates can diverge dramatically
-    from macro-level societal impacts, the authors demonstrate why complex
-    platform dynamics require integrative empirical methods.
+    Writing in Nature Communications, researchers advocate for integrating
+    observational and experimental methods to evaluate the societal impact of
+    social media, showing that traditional individual-level experiments overlook
+    collective feedback loops and can drastically underestimate platform-wide
+    effects.
   url: https://doi.org/10.1038/s41467-026-79963-y
   platforms:
     - BlueSky
@@ -27,12 +39,11 @@
   toread: true
 - date: '2026-12-17'
   content: >-
-    A Nature commentary calls for a fundamental reset between independent
-    science and tech companies, highlighting severe barriers to platform data
-    access that leave three-quarters of platform studies unreproducible. The
-    piece argues that vital evidence on digital harms currently relies too
-    heavily on whistleblowers and litigation rather than independent empirical
-    inquiry.
+    A policy-oriented analysis in Nature calls for a new compact between
+    independent researchers and tech platforms. The commentary highlights
+    systemic barriers in digital research, noting that over 80% of scientists
+    encounter severe data access restrictions and three-quarters of platform
+    studies cannot be replicated independently.
   url: https://doi.org/10.1038/d41586-026-04047-2
   platforms:
     - BlueSky
@@ -41,27 +52,12 @@
   toread: true
 - date: '2026-12-15'
   content: >-
-    A multi-disciplinary Delphi forecast across 63 experts warns that
-    multi-agent 'AI swarms' will likely degrade public information ecosystems
-    and trust within the next two years. Published on arXiv, the consensus study
-    notes that while direct election disruption remains unlikely, effective
-    institutional countermeasures are severely hindered by political and
-    incentive bottlenecks.
+    An expert consensus study involving 63 cross-disciplinary specialists warns
+    of emerging threats posed by autonomous AI swarms. While unlikely to
+    directly sway election outcomes, persistent multi-platform agent networks
+    are projected to substantially degrade information integrity and civic trust
+    within the next two years.
   url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538547919768088577
-  platforms:
-    - BlueSky
-    - LinkedIn
-    - Mastodon
-  toread: true
-- date: '2026-12-01'
-  content: >-
-    An empirical analysis of over 5.5 million messages and 2 million images from
-    WhatsApp groups during India's 2024 elections counters prevalent alarms
-    around generative AI. Published in The International Journal of
-    Press/Politics, the study shows synthetic images made up just 1.1% of visual
-    content and were predominantly used for mundane greetings rather than
-    deceptive political operations.
-  url: https://doi.org/10.1177/19401612261494396
   platforms:
     - BlueSky
     - LinkedIn
