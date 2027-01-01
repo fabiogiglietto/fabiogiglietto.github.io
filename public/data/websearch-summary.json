@@ -1,11 +1,12 @@
 {
-  "totalEntries": 220,
-  "lastUpdated": "2026-12-31T15:01:00.136Z",
+  "totalEntries": 222,
+  "lastUpdated": "2027-01-01T14:31:23.771Z",
   "dateRange": {
     "earliest": "2025-06-10T06:45:26.015Z",
-    "latest": "2026-12-29T13:21:50.684Z"
+    "latest": "2027-01-01T14:31:23.745Z"
   },
   "byDate": {
+    "2027-01-01": 2,
     "2026-12-29": 1,
     "2026-12-26": 1,
     "2026-12-23": 2,
@@ -14,8 +15,7 @@
     "2026-09-05": 1,
     "2026-08-17": 1,
     "2026-08-10": 1,
-    "2026-08-09": 1,
-    "2026-08-07": 1
+    "2026-08-09": 1
   },
   "bySource": {
     "vertexaisearch.cloud.google.com": 52,
@@ -30,11 +30,25 @@
     "snurblog.org": 4
   },
   "byRelevanceScore": {
-    "high": 196,
+    "high": 198,
     "medium": 24,
     "low": 0
   },
   "recentHighQuality": [
+    {
+      "title": "Dentro il mondo degli influencer IA del benessere che dispensano rimedi privi di valore scientifico | Facta",
+      "url": "https://www.facta.news/articoli/influencer-ia-rimedi-benessere",
+      "source": "facta.news",
+      "relevanceScore": 0.85,
+      "collectedAt": "2027-01-01T14:31:23.745Z"
+    },
+    {
+      "title": "La guerriglia cognitiva delle sette nell'era dell'intelligenza artificiale",
+      "url": "https://inoltre.news/la-guerriglia-cognitiva-delle-sette-nellera-dellintelligenza-artificiale/",
+      "source": "inoltre.news",
+      "relevanceScore": 0.85,
+      "collectedAt": "2027-01-01T14:31:23.745Z"
+    },
     {
       "title": "\"Dici a me?\" speciale live: come nutrire fiducia nell’era dei social e dell’IA",
       "url": "https://www.bergamonews.it/2026/12/23/dici-a-me-speciale-live-come-nutrire-fiducia-nellera-dei-social-e-dellia/945755/",
@@ -55,20 +69,6 @@
       "source": "bergamonews.it",
       "relevanceScore": 0.95,
       "collectedAt": "2026-12-23T10:18:48.630Z"
-    },
-    {
-      "title": "Research Radio Podcast by Fabio Giglietto, Claude & Gemini",
-      "url": "https://podcastaddict.com",
-      "source": "podcastaddict.com",
-      "relevanceScore": 0.9,
-      "collectedAt": "2026-12-13T22:37:22.536Z"
-    },
-    {
-      "title": "Meno contenuti politici nei feed, la stretta di Meta è stata meno efficace contro gli estremisti",
-      "url": "https://www.ilsole24ore.com/art/meno-contenuti-politici-feed-stretta-meta-e-stata-meno-efficace-contro-estremisti-AGR9W14C",
-      "source": "ilsole24ore.com",
-      "relevanceScore": 0.95,
-      "collectedAt": "2026-10-31T11:45:49.646Z"
     }
   ]
 }

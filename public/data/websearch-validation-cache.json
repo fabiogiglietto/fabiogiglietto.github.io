@@ -7930,5 +7930,47 @@
       "personMatch": "confirmed",
       "isRecent": true
     }
+  },
+  "facta.news/articoli/influencer-ia-rimedi-benessere": {
+    "v": 1,
+    "cachedAt": "2027-01-01T14:31:19.700Z",
+    "pageRead": true,
+    "verdict": {
+      "isRelevant": true,
+      "mentionedByName": true,
+      "relevanceScore": 0.85,
+      "reason": "Validated as relevant",
+      "description": "An investigation by Facta examining AI-generated wellness influencers and coordinated health misinformation, quoting Professor Fabio Giglietto on digital media and information disorder dynamics.",
+      "personMatch": "confirmed",
+      "isRecent": true
+    }
+  },
+  "bergamonews.it/2026/09/25/dici-a-me-al-kilometro-rosso-un-episodio-live-del-vodcast/923498": {
+    "v": 1,
+    "cachedAt": "2027-01-01T14:31:21.966Z",
+    "pageRead": true,
+    "verdict": {
+      "isRelevant": false,
+      "mentionedByName": true,
+      "relevanceScore": 0.4,
+      "reason": "The content appears to have an anomalous future/invalid date (September 2026 / BergamoScienza event) or cannot be confirmed as recent within the standard 6-month window, and serves primarily as an event announcement rather than substantial coverage of his research.",
+      "description": "An announcement for a live episode of a university web radio vodcast at BergamoScienza exploring trust, data, and academic perspectives.",
+      "personMatch": "confirmed",
+      "isRecent": false
+    }
+  },
+  "inoltre.news/la-guerriglia-cognitiva-delle-sette-nellera-dellintelligenza-artificiale": {
+    "v": 1,
+    "cachedAt": "2027-01-01T14:31:23.740Z",
+    "pageRead": true,
+    "verdict": {
+      "isRelevant": true,
+      "mentionedByName": true,
+      "relevanceScore": 0.85,
+      "reason": "Validated as relevant",
+      "description": "An analysis exploring cognitive warfare, cult movements, artificial intelligence, and disinformation dynamics, citing Fabio Giglietto's research on information disorder and consensus fabrication.",
+      "personMatch": "confirmed",
+      "isRecent": true
+    }
   }
 }
