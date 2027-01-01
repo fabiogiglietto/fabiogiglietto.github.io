@@ -1,9 +1,11 @@
 - date: '2026-12-30'
   content: >-
-    A new commentary by Tarleton Gillespie in Dialogues on Digital Society
-    challenges the notion of an "AI society," arguing that such totalizing
-    framing obscures competing social dynamics, alternative societal models, and
-    the extractive labor underpinning digital technologies.
+    A compelling perspective on the social implications of artificial
+    intelligence warns against framing the current era as an all-encompassing
+    'AI society.' In a commentary for Dialogues on Digital Society, Tarleton
+    Gillespie argues that while generative AI logics extend from existing
+    platform paradigms, treating them as totalizing obscures alternative social
+    logics, extractive labor foundations, and marginalized communities.
   url: https://doi.org/10.1177/29768640261516920
   platforms:
     - BlueSky
@@ -12,24 +14,13 @@
   toread: true
 - date: '2026-12-22'
   content: >-
-    Innovative detection frameworks continue to advance in computational social
-    science: TempGT-LLM, introduced in IEEE Transactions on Computational Social
-    Systems, identifies coordinated inauthentic behavior by tracking unnatural
-    temporal misalignments between evolving narrative content and social network
-    structures.
+    New computational methods offer stronger defenses against coordinated
+    inauthentic behavior on digital platforms. Published in IEEE Transactions on
+    Computational Social Systems, research by Zeng, Shao, and Xu introduces
+    TempGT-LLM, a framework analyzing the co-evolution of narrative content and
+    network structures to flag coordinated manipulation without requiring
+    extensive labeled training data.
   url: https://doi.org/10.1109/tcss.2026.3758239
-  platforms:
-    - BlueSky
-    - LinkedIn
-    - Mastodon
-  toread: true
-- date: '2026-12-18'
-  content: >-
-    In Nature Communications, a multi-institutional team argues for integrating
-    observational and experimental methods in social media research,
-    demonstrating that individual-level causal estimates frequently fail to
-    capture complex, society-wide feedback loops and emergent digital phenomena.
-  url: https://doi.org/10.1038/s41467-026-79963-y
   platforms:
     - BlueSky
     - LinkedIn
@@ -37,10 +28,12 @@
   toread: true
 - date: '2026-12-17'
   content: >-
-    Data access constraints facing independent researchers prompted a call in
-    Nature for a "new deal" between science and tech platforms, highlighting
-    that widespread corporate gatekeeping compromises reproducibility and
-    obscures systematic assessments of algorithmic harms.
+    Independent digital science faces structural crises amid corporate
+    gatekeeping. In Nature, researchers Matias, Tromble, Nelson, and Lazer call
+    for a new compact between academia and major technology firms, reporting
+    that over 80% of digital researchers encounter platform data restrictions
+    and three-quarters of platform studies remain unreproducible due to
+    proprietary constraints.
   url: https://doi.org/10.1038/d41586-026-04047-2
   platforms:
     - BlueSky
@@ -49,11 +42,26 @@
   toread: true
 - date: '2026-12-15'
   content: >-
-    A cross-disciplinary Delphi study published on arXiv synthesizes forecasts
-    from 63 experts on the democratic threats posed by autonomous "AI swarms,"
-    warning that persistent multi-agent influence operations will severely
-    degrade the public information ecosystem within two years.
+    An extensive Delphi forecast involving 63 cross-disciplinary experts
+    evaluates the emerging threat of autonomous AI swarms to democratic
+    institutions. While the consensus suggests persistent multi-agent swarms
+    will substantially degrade information ecosystems and public trust within
+    two years, political and structural hurdles continue to prevent the adoption
+    of feasible countermeasures.
   url: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538547919768088577
+  platforms:
+    - BlueSky
+    - LinkedIn
+    - Mastodon
+  toread: true
+- date: '2026-12-08'
+  content: >-
+    The methodological foundations of public opinion polling face rapid
+    disruption from generative artificial intelligence. A Nature analysis by
+    Hillygus et al. assesses how synthetic respondents and automated survey
+    design challenge established empirical practices, evaluating both emerging
+    analytical risks and adaptive strategies across social research.
+  url: https://doi.org/10.1038/s41586-026-11396-5
   platforms:
     - BlueSky
     - LinkedIn
